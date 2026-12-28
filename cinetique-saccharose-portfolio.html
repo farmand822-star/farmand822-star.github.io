@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio Laboratoire · Cinétique d’hydrolyse du saccharose par polarimétrie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Utilitarian · Analytical Chemistry Lab Portfolio · Answer-first compact hero with 3-metric strip ·
+   Section order: Hero/KPIs → Biot Validation & Protocol → Kinetic Scatter + Table + Replicate Bars → Diagnostics & CAPA → Lab Competencies ·
+   Fonts: Space Grotesk + IBM Plex Sans + IBM Plex Mono · Palette: Crisp White (#FFFFFF) + Cobalt (#075985/#0284C7) + Emerald (#065F46/#059669) + Amber (#92400E/#D97706) ·
+   Image radius: 0 · Emphasis moment: Headline + 3-metric inline KPI strip · Signature element: Raw-data kinetic scatter & regression SVG · Chart types: Scatter+Regression SVG, Horizontal Replicate Bar SVG */
+
+:root {
+  --paper: #FFFFFF;
+  --ink: #0F172A;
+  --ink2: #334155;
+  --mute: #475569;
+  --hair: #CBD5E1;
+  --accent: #0284C7;
+  --accent-text: #075985;
+  --accent-2: #059669;
+  --accent-2-text: #065F46;
+  --pad-x: clamp(24px, 10.4vw, 112px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  padding: 56px var(--pad-x) 84px;
+  background: var(--paper);
+}
+
+main {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+}
+
+.hero {
+  grid-column: 1 / -1;
+  padding-bottom: 28px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.hero h1 {
+  margin: 0 0 14px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(32px, 4.2vw, 48px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.deck {
+  margin: 0 0 24px;
+  max-width: 68ch;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink2);
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-bottom: 26px;
+  font-size: 13.5px;
+  color: var(--accent-text);
+  font-weight: 500;
+}
+
+.tag-row span::before {
+  content: "· ";
+  color: var(--hair);
+  margin-right: 4px;
+}
+
+.tag-row span:first-child::before {
+  content: "";
+  margin-right: 0;
+}
+
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  padding-top: 22px;
+  border-top: 1px solid var(--hair);
+}
+
+.kpi-item .kpi-val {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--accent-text);
+  white-space: nowrap;
+}
+
+.kpi-item .kpi-desc {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink2);
+}
+
+.sec-s {
+  grid-column: 1 / -1;
+  margin-top: 64px;
+}
+
+h2 {
+  margin: 0 0 18px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+h3 {
+  margin: 0 0 8px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+p {
+  margin: 0 0 14px;
+  color: var(--ink2);
+  max-width: 68ch;
+}
+
+strong { color: var(--ink); font-weight: 600; }
+
+.split {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.split-left { grid-column: 1 / 8; }
+.split-right {
+  grid-column: 8 / 13;
+  border-left: 2px solid var(--accent);
+  padding-left: 20px;
+}
+
+.eq-line {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 14.5px;
+  color: var(--ink);
+  margin: 10px 0 14px;
+  line-height: 1.5;
+}
+
+.eq-note {
+  font-size: 13.5px;
+  color: var(--mute);
+  margin: 0;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin: 22px 0 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+}
+
+thead th {
+  text-align: left;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mute);
+  padding: 10px 12px 10px 0;
+  border-bottom: 2px solid var(--ink);
+  vertical-align: bottom;
+}
+
+tbody td {
+  padding: 11px 12px 11px 0;
+  border-bottom: 1px solid var(--hair);
+  color: var(--ink2);
+  vertical-align: top;
+}
+
+tbody tr:last-child td {
+  border-bottom: 1px solid var(--ink);
+}
+
+td.num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13.5px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+td.hi {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--accent-text);
+  white-space: nowrap;
+}
+
+figure {
+  margin: 28px 0 32px;
+  padding: 0;
+}
+
+.fig-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 0 0 12px;
+  text-wrap: pretty;
+}
+
+figcaption {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--mute);
+  max-width: 78ch;
+}
+
+svg .pt circle {
+  transition: r 0.15s ease, opacity 0.15s ease;
+  cursor: pointer;
+}
+
+svg .pt:hover circle {
+  r: 6.2;
+}
+
+svg .bar-row {
+  transition: opacity 0.15s ease;
+}
+
+svg:hover .bar-row:not(:hover) {
+  opacity: 0.65;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px;
+  padding-top: 22px;
+  border-top: 1px solid var(--hair);
+}
+
+.clean-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.clean-list li {
+  position: relative;
+  padding-left: 18px;
+  margin-bottom: 12px;
+  color: var(--ink2);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.clean-list li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.capa-list li::before {
+  color: var(--accent-2-text);
+}
+
+.band {
+  grid-column: 1 / -1;
+  margin-top: 64px;
+  margin-inline: calc(-1 * var(--pad-x));
+  padding: 40px var(--pad-x);
+  background: #F4F7FA;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+}
+
+.three-col {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 18px;
+}
+
+.col-item {
+  border-top: 1px solid var(--hair);
+  padding-top: 14px;
+}
+
+.col-item p {
+  font-size: 14.5px;
+  margin-bottom: 0;
+}
+
+
+.status-ok {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent-2-text);
+  white-space: nowrap;
+}
+
+.status-note {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent-text);
+  white-space: nowrap;
+}
+
+.ref-list {
+  margin: 12px 0 0;
+  padding-left: 20px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--mute);
+  max-width: 78ch;
+}
+
+.ref-list li {
+  margin-bottom: 8px;
+}
+
+a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--ink);
+}
+
+footer {
+  grid-column: 1 / -1;
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hair);
+  font-size: 13px;
+  color: var(--mute);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+@media screen and (max-width: 820px) {
+  .kpi-strip, .two-col, .three-col { grid-template-columns: 1fr; gap: 20px; }
+  .split-left, .split-right { grid-column: 1 / -1; }
+  .split-right { border-left: none; border-top: 2px solid var(--accent); padding-left: 0; padding-top: 16px; }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  *:not(.img-wrap) { overflow: visible !important; }
+  * { white-space: normal !important; }
+  section, .sec, .sec-s { margin-top: 32px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child), .kpi-strip, .two-col, .three-col { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <h1>La polarimétrie valide une cinétique de pseudo-premier ordre et met en évidence l’effet Hammett-thermique sous HCl concentré</h1>
+    <p class="deck">Projet de laboratoire #1 (Chimie physique et analytique, 2<sup>e</sup> année) — Validation de la loi de Biot sur le saccharose et modélisation cinétique de son hydrolyse acide sur 6 essais instrumentaux (polarimètre Vernier Go Direct, 589 nm, 23 °C).</p>
+    <div class="tag-row">
+      <span>Polarimétrie (589 nm)</span>
+      <span>Cinétique chimique</span>
+      <span>Manipulation HCl 6 M</span>
+      <span>Propagation d’incertitudes</span>
+      <span>Analyse de cause profonde (CAPA)</span>
+    </div>
+    <div class="kpi-strip">
+      <div class="kpi-item">
+        <div class="kpi-val">+65,3 ± 3,3°</div>
+        <div class="kpi-desc">Rotation spécifique mesurée pour S1 (écart de 1,9 % vs +66,5° en littérature).</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-val">R² ≥ 0,962</div>
+        <div class="kpi-desc">Linéarité confirmée sur les 6 essais (3 conditions × 2 répliques) pour l’ordre 1.</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-val">× 4,17</div>
+        <div class="kpi-desc">Accélération apparente en doublant [HCl], diagnostiquée via la chaleur de dilution.</div>
+      </div>
+    </div>
+  </header>
+
+  <section class="sec-s">
+    <h2>La méthode polarimétrique valide la loi de Biot dans l’intervalle d’incertitude</h2>
+    <div class="split">
+      <div class="split-left">
+        <p>Avant de suivre l’inversion du saccharose en D-glucose (+52,7°) et D-fructose (−92,4°), l’instrument (trajet optique <em>l</em> = 0,8 ± 0,04 dm, raie D du sodium à 589 nm, méthode d’ajustement <em>Cosine Squared</em>) a été étalonné à l’eau distillée puis vérifié sur deux solutions mères préparées en fioles jaugées (S1 à 20 % p/v et S2 à 40 % p/v).</p>
+        <p>L’incertitude relative sur le volume transféré (20 mL mesurés au cylindre gradué de 100 mL, ±1,0 mL soit 5 %) domine nettement la précision instrumentale (±0,10°). Sur deux séances indépendantes enregistrées dans le jeu de données brut, S1 donne +67,2° puis +65,3 ± 3,3° (moyenne inter-séances +66,2°, soit −0,4 % par rapport à +66,5°), confirmant la répétabilité de la méthode.</p>
+      </div>
+      <div class="split-right">
+        <h3>Relations analytiques clés</h3>
+        <div class="eq-line">[α]<sub>D</sub> = α<sub>obs</sub> / (l · c)</div>
+        <div class="eq-line">ln |α<sub>t</sub> − α<sub>∞</sub>| = −k<sub>obs</sub> · t + ln |α<sub>0</sub> − α<sub>∞</sub>|</div>
+        <p class="eq-note">Traitement cinétique : exclusion systématique du dernier point asymptotique lorsque |α<sub>t</sub> − α<sub>∞</sub>| approche la limite de résolution instrumentale (±0,1°), évitant la divergence logarithmique.</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Solution mère</th>
+            <th>Préparation (fiole jaugée)</th>
+            <th>Conc. c (g/mL)</th>
+            <th>α<sub>obs</sub> (°)</th>
+            <th>[α]<sub>D</sub> mesuré (°)</th>
+            <th>Écart vs +66,5°</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>S1 (20 % p/v)</strong></td>
+            <td>10,0 g dans 50 mL d’eau distillée</td>
+            <td class="num">0,200</td>
+            <td class="num">+10,44 ± 0,10</td>
+            <td class="hi">+65,3 ± 3,3</td>
+            <td class="num">1,9 %</td>
+          </tr>
+          <tr>
+            <td><strong>S2 (40 % p/v)</strong></td>
+            <td>10,0 g dans 25 mL d’eau distillée</td>
+            <td class="num">0,400</td>
+            <td class="num">+19,88 ± 0,10</td>
+            <td class="num">+62,1 ± 3,1</td>
+            <td class="num">6,6 %</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec-s">
+    <h2>Doubler le sucre préserve k<sub>obs</sub>, confirmant un mécanisme S<sub>N</sub>1 unimoléculaire</h2>
+    <p>Six essais cinétiques (10 mL de solution sucrée + 10 mL de HCl mesurés en cylindres de 10 mL, acquisition toutes les 15 à 30 s au démarrage puis 2 à 5 min jusqu’à stabilisation de α<sub>∞</sub>) ont été menés sous trois régimes. Les données brutes issues des acquisitions polarimétriques confirment une décroissance linéaire de ln |α<sub>t</sub> − α<sub>∞</sub>| pour chaque condition.</p>
+
+    <figure>
+      <div class="fig-title">Doubler l’acide quadruple la pente cinétique (k<sub>C</sub> = 0,2072 min⁻¹), alors que doubler le saccharose maintient le même ordre de grandeur</div>
+      <svg viewBox="0 0 720 430" width="100%" role="img" aria-label="Courbes cinétiques ln|alpha_t - alpha_inf| en fonction du temps pour les conditions A, B et C">
+<line x1="72" y1="349.4" x2="538" y2="349.4" stroke="#E2E8F0" stroke-width="1"/>
+<text x="62" y="353.9" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">-1,0</text>
+<line x1="72" y1="303.1" x2="538" y2="303.1" stroke="#E2E8F0" stroke-width="1"/>
+<text x="62" y="307.6" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">-0,5</text>
+<line x1="72" y1="256.7" x2="538" y2="256.7" stroke="#94A3B8" stroke-width="1.2"/>
+<text x="62" y="261.2" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0,0</text>
+<line x1="72" y1="210.3" x2="538" y2="210.3" stroke="#E2E8F0" stroke-width="1"/>
+<text x="62" y="214.8" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0,5</text>
+<line x1="72" y1="163.9" x2="538" y2="163.9" stroke="#E2E8F0" stroke-width="1"/>
+<text x="62" y="168.4" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">1,0</text>
+<line x1="72" y1="117.5" x2="538" y2="117.5" stroke="#E2E8F0" stroke-width="1"/>
+<text x="62" y="122.0" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">1,5</text>
+<line x1="72" y1="71.1" x2="538" y2="71.1" stroke="#E2E8F0" stroke-width="1"/>
+<text x="62" y="75.6" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">2,0</text>
+<line x1="72.0" y1="368" x2="72.0" y2="374" stroke="#94A3B8" stroke-width="1"/>
+<text x="72.0" y="391" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0</text>
+<line x1="125.0" y1="368" x2="125.0" y2="374" stroke="#94A3B8" stroke-width="1"/>
+<text x="125.0" y="391" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">5</text>
+<line x1="177.9" y1="368" x2="177.9" y2="374" stroke="#94A3B8" stroke-width="1"/>
+<text x="177.9" y="391" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">10</text>
+<line x1="230.9" y1="368" x2="230.9" y2="374" stroke="#94A3B8" stroke-width="1"/>
+<text x="230.9" y="391" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">15</text>
+<line x1="283.8" y1="368" x2="283.8" y2="374" stroke="#94A3B8" stroke-width="1"/>
+<text x="283.8" y="391" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">20</text>
+<line x1="336.8" y1="368" x2="336.8" y2="374" stroke="#94A3B8" stroke-width="1"/>
+<text x="336.8" y="391" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">25</text>
+<line x1="389.7" y1="368" x2="389.7" y2="374" stroke="#94A3B8" stroke-width="1"/>
+<text x="389.7" y="391" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">30</text>
+<line x1="442.7" y1="368" x2="442.7" y2="374" stroke="#94A3B8" stroke-width="1"/>
+<text x="442.7" y="391" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">35</text>
+<line x1="495.6" y1="368" x2="495.6" y2="374" stroke="#94A3B8" stroke-width="1"/>
+<text x="495.6" y="391" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">40</text>
+<line x1="72" y1="34" x2="72" y2="368" stroke="#64748B" stroke-width="1.2"/>
+<line x1="72" y1="368" x2="538" y2="368" stroke="#64748B" stroke-width="1.2"/>
+<text x="305.0" y="418" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#334155">Temps (min)</text>
+<text x="20" y="201.0" text-anchor="middle" transform="rotate(-90 20 201.0)" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#334155">ln |αt − α∞|</text>
+<g class="series">
+<line x1="72.0" y1="121.5" x2="506.2" y2="289.1" stroke="#0284C7" stroke-width="2.4" stroke-linecap="round"/>
+<g class="pt"><title>Condition A · Essai 1 — t = 0 min : ln|αt − α∞| = 1.38</title><circle cx="72.0" cy="129.0" r="4.2" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition A · Essai 1 — t = 2 min : ln|αt − α∞| = 1.28</title><circle cx="93.2" cy="138.1" r="4.2" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition A · Essai 1 — t = 4 min : ln|αt − α∞| = 1.19</title><circle cx="114.4" cy="145.9" r="4.2" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition A · Essai 1 — t = 6 min : ln|αt − α∞| = 1.17</title><circle cx="135.5" cy="148.2" r="4.2" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition A · Essai 1 — t = 8 min : ln|αt − α∞| = 1.08</title><circle cx="156.7" cy="156.9" r="4.2" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition A · Essai 1 — t = 10 min : ln|αt − α∞| = 1.00</title><circle cx="177.9" cy="164.2" r="4.2" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition A · Essai 1 — t = 12 min : ln|αt − α∞| = 0.92</title><circle cx="199.1" cy="171.7" r="4.2" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition A · Essai 1 — t = 14 min : ln|αt − α∞| = 0.88</title><circle cx="220.3" cy="175.4" r="4.2" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition A · Essai 1 — t = 16 min : ln|αt − α∞| = 0.81</title><circle cx="241.5" cy="181.8" r="4.2" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition A · Essai 1 — t = 18 min : ln|αt − α∞| = 0.71</title><circle cx="262.6" cy="190.5" r="4.2" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition A · Essai 1 — t = 20 min : ln|αt − α∞| = 0.71</title><circle cx="283.8" cy="190.5" r="4.2" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition A · Essai 1 — t = 22 min : ln|αt − α∞| = 0.67</title><circle cx="305.0" cy="194.7" r="4.2" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition A · Essai 1 — t = 24 min : ln|αt − α∞| = 0.50</title><circle cx="326.2" cy="210.2" r="4.2" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition A · Essai 1 — t = 26 min : ln|αt − α∞| = 0.39</title><circle cx="347.4" cy="220.9" r="4.2" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition A · Essai 1 — t = 31 min : ln|αt − α∞| = 0.13</title><circle cx="400.3" cy="244.5" r="4.2" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition A · Essai 1 — t = 36 min : ln|αt − α∞| = -0.20</title><circle cx="453.3" cy="275.1" r="4.2" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition A · Essai 1 — t = 41 min : ln|αt − α∞| = -0.62</title><circle cx="506.2" cy="313.8" r="4.2" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.3"/></g>
+</g>
+<g class="series">
+<line x1="72.0" y1="62.5" x2="310.3" y2="184.9" stroke="#059669" stroke-width="2.4" stroke-linecap="round"/>
+<g class="pt"><title>Condition B · Essai 2 — t = 0 min : ln|αt − α∞| = 2.11</title><circle cx="72.0" cy="61.3" r="4.2" fill="#059669" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition B · Essai 2 — t = 0.5 min : ln|αt − α∞| = 2.09</title><circle cx="77.3" cy="62.6" r="4.2" fill="#059669" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition B · Essai 2 — t = 1 min : ln|αt − α∞| = 2.04</title><circle cx="82.6" cy="67.4" r="4.2" fill="#059669" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition B · Essai 2 — t = 1.5 min : ln|αt − α∞| = 1.99</title><circle cx="87.9" cy="72.4" r="4.2" fill="#059669" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition B · Essai 2 — t = 2 min : ln|αt − α∞| = 1.97</title><circle cx="93.2" cy="73.6" r="4.2" fill="#059669" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition B · Essai 2 — t = 2.5 min : ln|αt − α∞| = 1.92</title><circle cx="98.5" cy="78.1" r="4.2" fill="#059669" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition B · Essai 2 — t = 4.5 min : ln|αt − α∞| = 1.80</title><circle cx="119.7" cy="89.7" r="4.2" fill="#059669" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition B · Essai 2 — t = 6.5 min : ln|αt − α∞| = 1.72</title><circle cx="140.8" cy="97.5" r="4.2" fill="#059669" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition B · Essai 2 — t = 8.5 min : ln|αt − α∞| = 1.57</title><circle cx="162.0" cy="111.1" r="4.2" fill="#059669" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition B · Essai 2 — t = 10.5 min : ln|αt − α∞| = 1.48</title><circle cx="183.2" cy="119.3" r="4.2" fill="#059669" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition B · Essai 2 — t = 12.5 min : ln|αt − α∞| = 1.42</title><circle cx="204.4" cy="124.9" r="4.2" fill="#059669" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition B · Essai 2 — t = 17.5 min : ln|αt − α∞| = 1.08</title><circle cx="257.3" cy="156.8" r="4.2" fill="#059669" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition B · Essai 2 — t = 22.5 min : ln|αt − α∞| = 0.75</title><circle cx="310.3" cy="187.2" r="4.2" fill="#059669" stroke="#FFFFFF" stroke-width="1.3"/></g>
+</g>
+<g class="series">
+<line x1="72.0" y1="98.4" x2="215.0" y2="347.2" stroke="#D97706" stroke-width="2.4" stroke-linecap="round"/>
+<g class="pt"><title>Condition C · Essai 1 — t = 0 min : ln|αt − α∞| = 1.83</title><circle cx="72.0" cy="86.5" r="4.2" fill="#D97706" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition C · Essai 1 — t = 0.25 min : ln|αt − α∞| = 1.70</title><circle cx="74.6" cy="98.9" r="4.2" fill="#D97706" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition C · Essai 1 — t = 0.5 min : ln|αt − α∞| = 1.62</title><circle cx="77.3" cy="106.8" r="4.2" fill="#D97706" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition C · Essai 1 — t = 0.75 min : ln|αt − α∞| = 1.59</title><circle cx="79.9" cy="109.1" r="4.2" fill="#D97706" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition C · Essai 1 — t = 1 min : ln|αt − α∞| = 1.54</title><circle cx="82.6" cy="113.8" r="4.2" fill="#D97706" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition C · Essai 1 — t = 1.25 min : ln|αt − α∞| = 1.46</title><circle cx="85.2" cy="121.2" r="4.2" fill="#D97706" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition C · Essai 1 — t = 1.5 min : ln|αt − α∞| = 1.40</title><circle cx="87.9" cy="126.7" r="4.2" fill="#D97706" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition C · Essai 1 — t = 1.75 min : ln|αt − α∞| = 1.39</title><circle cx="90.5" cy="127.7" r="4.2" fill="#D97706" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition C · Essai 1 — t = 2 min : ln|αt − α∞| = 1.29</title><circle cx="93.2" cy="137.1" r="4.2" fill="#D97706" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition C · Essai 1 — t = 2.25 min : ln|αt − α∞| = 1.18</title><circle cx="95.8" cy="146.9" r="4.2" fill="#D97706" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition C · Essai 1 — t = 2.5 min : ln|αt − α∞| = 1.07</title><circle cx="98.5" cy="157.7" r="4.2" fill="#D97706" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition C · Essai 1 — t = 3.5 min : ln|αt − α∞| = 0.96</title><circle cx="109.1" cy="167.5" r="4.2" fill="#D97706" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition C · Essai 1 — t = 4.5 min : ln|αt − α∞| = 0.76</title><circle cx="119.7" cy="185.7" r="4.2" fill="#D97706" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition C · Essai 1 — t = 5.5 min : ln|αt − α∞| = 0.65</title><circle cx="130.2" cy="196.7" r="4.2" fill="#D97706" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition C · Essai 1 — t = 6.5 min : ln|αt − α∞| = 0.42</title><circle cx="140.8" cy="218.1" r="4.2" fill="#D97706" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition C · Essai 1 — t = 7.5 min : ln|αt − α∞| = 0.21</title><circle cx="151.4" cy="237.1" r="4.2" fill="#D97706" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition C · Essai 1 — t = 8.5 min : ln|αt − α∞| = -0.11</title><circle cx="162.0" cy="266.6" r="4.2" fill="#D97706" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition C · Essai 1 — t = 9.5 min : ln|αt − α∞| = -0.06</title><circle cx="172.6" cy="262.5" r="4.2" fill="#D97706" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition C · Essai 1 — t = 11.5 min : ln|αt − α∞| = -0.67</title><circle cx="193.8" cy="319.0" r="4.2" fill="#D97706" stroke="#FFFFFF" stroke-width="1.3"/></g>
+<g class="pt"><title>Condition C · Essai 1 — t = 13.5 min : ln|αt − α∞| = -0.85</title><circle cx="215.0" cy="335.6" r="4.2" fill="#D97706" stroke="#FFFFFF" stroke-width="1.3"/></g>
+</g>
+<line x1="317.3" y1="184.9" x2="547.0" y2="184.9" stroke="#059669" stroke-width="1" stroke-dasharray="3,3" opacity="0.7"/>
+<text x="552.0" y="182.9" font-family="IBM Plex Sans, sans-serif" font-size="13.5" font-weight="600" fill="#065F46">Cond. B · Double sucre</text>
+<text x="552.0" y="199.9" font-family="IBM Plex Mono, monospace" font-size="12" fill="#475569">k = 0,0587 · R² = 0,996</text>
+<line x1="513.2" y1="289.1" x2="547.0" y2="285.1" stroke="#0284C7" stroke-width="1" stroke-dasharray="3,3" opacity="0.7"/>
+<text x="552.0" y="283.1" font-family="IBM Plex Sans, sans-serif" font-size="13.5" font-weight="600" fill="#075985">Cond. A · Standard</text>
+<text x="552.0" y="300.1" font-family="IBM Plex Mono, monospace" font-size="12" fill="#475569">k = 0,0441 · R² = 0,962</text>
+<line x1="222.0" y1="347.2" x2="547.0" y2="349.2" stroke="#D97706" stroke-width="1" stroke-dasharray="3,3" opacity="0.7"/>
+<text x="552.0" y="347.2" font-family="IBM Plex Sans, sans-serif" font-size="13.5" font-weight="600" fill="#92400E">Cond. C · Double acide</text>
+<text x="552.0" y="364.2" font-family="IBM Plex Mono, monospace" font-size="12" fill="#475569">k = 0,1986 · R² = 0,991</text>
+</svg>
+      <figcaption>Données brutes recalculées depuis les acquisitions Vernier (Essai 1 pour A et C, Essai 2 pour B) sans troncature artificielle de la fenêtre temporelle : la pente complète de A1 (0,0441 min⁻¹, R² = 0,962) est cohérente avec le bilan global. Survolez un point pour lire les coordonnées exactes.</figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Condition (10 mL + 10 mL)</th>
+            <th>Milieu final</th>
+            <th>k<sub>obs</sub> Essai 1 (min⁻¹)</th>
+            <th>k<sub>obs</sub> Essai 2 (min⁻¹)</th>
+            <th>Moyenne k<sub>obs</sub> (min⁻¹)</th>
+            <th>R² (E1 / E2)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Condition A (Standard)</strong></td>
+            <td>10 % sucre · 1,5 M HCl</td>
+            <td class="num">0,0441</td>
+            <td class="num">0,0552</td>
+            <td class="hi">0,0497</td>
+            <td class="num">0,9617 / 0,9674</td>
+          </tr>
+          <tr>
+            <td><strong>Condition B (Double sucre)</strong></td>
+            <td>20 % sucre · 1,5 M HCl</td>
+            <td class="num">0,0696</td>
+            <td class="num">0,0587</td>
+            <td class="hi">0,0642</td>
+            <td class="num">0,9876 / 0,9963</td>
+          </tr>
+          <tr>
+            <td><strong>Condition C (Double acide)</strong></td>
+            <td>10 % sucre · 3,0 M HCl</td>
+            <td class="num">0,1986</td>
+            <td class="num">0,2158</td>
+            <td class="hi">0,2072</td>
+            <td class="num">0,9912 / 0,9727</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <figure>
+      <div class="fig-title">Les répliques encadrent étroitement chaque moyenne et isolent l’effet catalytique de HCl</div>
+      <svg viewBox="0 0 720 250" width="100%" role="img" aria-label="Comparaison des constantes apparentes de vitesse k_obs moyennes et des deux répliques par condition">
+<line x1="175.0" y1="22" x2="175.0" y2="202" stroke="#E2E8F0" stroke-width="1"/>
+<text x="175.0" y="222" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0,00</text>
+<line x1="264.0" y1="22" x2="264.0" y2="202" stroke="#E2E8F0" stroke-width="1"/>
+<text x="264.0" y="222" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0,05</text>
+<line x1="352.9" y1="22" x2="352.9" y2="202" stroke="#E2E8F0" stroke-width="1"/>
+<text x="352.9" y="222" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0,10</text>
+<line x1="441.9" y1="22" x2="441.9" y2="202" stroke="#E2E8F0" stroke-width="1"/>
+<text x="441.9" y="222" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0,15</text>
+<line x1="530.8" y1="22" x2="530.8" y2="202" stroke="#E2E8F0" stroke-width="1"/>
+<text x="530.8" y="222" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0,20</text>
+<line x1="175" y1="22" x2="175" y2="202" stroke="#64748B" stroke-width="1.2"/>
+<text x="388.5" y="244" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13.5" fill="#334155">Constante de vitesse apparente k_obs (min⁻¹)</text>
+<g class="bar-row">
+<title>Condition A (10 % sucre · 1,5 M HCl) — Moyenne : 0.0497 min⁻¹ (Essai 1 : 0.0441, Essai 2 : 0.0552)</title>
+<text x="161" y="49" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" fill="#075985">Condition A</text>
+<text x="161" y="66" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="12" fill="#475569">10 % sucre · 1,5 M HCl</text>
+<rect x="175" y="40.0" width="88.4" height="22" fill="#0284C7" opacity="0.22" rx="3"/>
+<line x1="263.4" y1="38.0" x2="263.4" y2="64.0" stroke="#0284C7" stroke-width="3" stroke-linecap="round"/>
+<line x1="253.5" y1="51.0" x2="273.2" y2="51.0" stroke="#075985" stroke-width="1.8"/>
+<circle cx="253.5" cy="51.0" r="4.8" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.5"><title>Condition A · Essai 1 : 0.0441 min⁻¹</title></circle>
+<circle cx="273.2" cy="51.0" r="4.8" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.5"><title>Condition A · Essai 2 : 0.0552 min⁻¹</title></circle>
+<text x="285.2" y="56" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="600" fill="#075985">0,0497 min⁻¹</text>
+</g>
+<g class="bar-row">
+<title>Condition B (20 % sucre · 1,5 M HCl) — Moyenne : 0.0642 min⁻¹ (Essai 1 : 0.0696, Essai 2 : 0.0587)</title>
+<text x="161" y="107" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" fill="#065F46">Condition B</text>
+<text x="161" y="124" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="12" fill="#475569">20 % sucre · 1,5 M HCl</text>
+<rect x="175" y="98.0" width="114.2" height="22" fill="#059669" opacity="0.22" rx="3"/>
+<line x1="289.2" y1="96.0" x2="289.2" y2="122.0" stroke="#059669" stroke-width="3" stroke-linecap="round"/>
+<line x1="279.4" y1="109.0" x2="298.8" y2="109.0" stroke="#065F46" stroke-width="1.8"/>
+<circle cx="298.8" cy="109.0" r="4.8" fill="#059669" stroke="#FFFFFF" stroke-width="1.5"><title>Condition B · Essai 1 : 0.0696 min⁻¹</title></circle>
+<circle cx="279.4" cy="109.0" r="4.8" fill="#059669" stroke="#FFFFFF" stroke-width="1.5"><title>Condition B · Essai 2 : 0.0587 min⁻¹</title></circle>
+<text x="310.8" y="114" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="600" fill="#065F46">0,0642 min⁻¹</text>
+</g>
+<g class="bar-row">
+<title>Condition C (10 % sucre · 3,0 M HCl) — Moyenne : 0.2072 min⁻¹ (Essai 1 : 0.1986, Essai 2 : 0.2158)</title>
+<text x="161" y="165" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" fill="#92400E">Condition C</text>
+<text x="161" y="182" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="12" fill="#475569">10 % sucre · 3,0 M HCl</text>
+<rect x="175" y="156.0" width="368.6" height="22" fill="#D97706" opacity="0.22" rx="3"/>
+<line x1="543.6" y1="154.0" x2="543.6" y2="180.0" stroke="#D97706" stroke-width="3" stroke-linecap="round"/>
+<line x1="528.3" y1="167.0" x2="558.9" y2="167.0" stroke="#92400E" stroke-width="1.8"/>
+<circle cx="528.3" cy="167.0" r="4.8" fill="#D97706" stroke="#FFFFFF" stroke-width="1.5"><title>Condition C · Essai 1 : 0.1986 min⁻¹</title></circle>
+<circle cx="558.9" cy="167.0" r="4.8" fill="#D97706" stroke="#FFFFFF" stroke-width="1.5"><title>Condition C · Essai 2 : 0.2158 min⁻¹</title></circle>
+<text x="570.9" y="172" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="600" fill="#92400E">0,2072 min⁻¹</text>
+</g>
+</svg>
+      <figcaption>Barres : moyenne k<sub>obs</sub> par condition ; points : valeurs individuelles des deux répliques indépendantes. L’indépendance relative entre A et B valide l’ordre 1 par rapport au saccharose (étape déterminante : clivage unimoléculaire de la liaison α-1,2-glycosidique protonée).</figcaption>
+    </figure>
+  </section>
+
+
+  <section class="sec-s">
+    <h2>Littérature comparée : nos résultats concordent avec les références cinétiques et confirment la reproductibilité</h2>
+    <p>Un contrôle de cohérence croisé avec la littérature de référence valide la fiabilité de la manipulation : la rotation spécifique moyenne inter-séances s’aligne à 0,4 % près avec <a href="https://pubchem.ncbi.nlm.nih.gov/compound/5988" target="_blank" rel="noopener noreferrer">PubChem (CID 5988)</a>, l’ordre 1 et la sur-accélération en HCl concentré rejoignent le mécanisme unimoléculaire régi par la fonction d’acidité de Hammett décrit par <a href="https://www.tau.ac.il/~phchlab/Files/Acid-Catalyzed%20Hydrolysis%20of%20Sucrose.pdf" target="_blank" rel="noopener noreferrer">Dawber, Brown et Reed (1966)</a>, et la sensibilité thermique cadre avec l’énergie d’activation de 105–108 kJ/mol rapportée en polarimétrie et RMN (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3324600/" target="_blank" rel="noopener noreferrer">PMC3324600</a> ; <a href="https://brewingscience.de/index.php/brewingscience/article/download/400/302/722" target="_blank" rel="noopener noreferrer">BrewingScience</a>).</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Indicateur contrôlé</th>
+            <th>Nos données (vérifiées)</th>
+            <th>Référence littérature</th>
+            <th>Verdict</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Rotation spécifique [α]<sub>D</sub> (S1, 20 %)</strong></td>
+            <td class="num">+65,3 ± 3,3° (S2) · +67,2° (S1)<br>Moy. inter-séances : +66,2°</td>
+            <td>+66,5° (20 °C, 589 nm)<br>PubChem CID 5988</td>
+            <td class="status-ok">Validé (−0,4 %)</td>
+          </tr>
+          <tr>
+            <td><strong>Ordre vs saccharose &amp; t<sub>1/2</sub></strong></td>
+            <td class="num">R² = 0,962–0,996 (6 essais)<br>t<sub>1/2</sub> = 14,0 min (A) · 10,8 min (B)</td>
+            <td>Pseudo-ordre 1 (mécanisme S<sub>N</sub>1)<br>Dawber et al. (1966)</td>
+            <td class="status-ok">Validé</td>
+          </tr>
+          <tr>
+            <td><strong>Effet substrat (k<sub>B</sub> / k<sub>A</sub>, 20 % vs 10 %)</strong></td>
+            <td class="num">× 1,29 (0,0642 vs 0,0497 min⁻¹)</td>
+            <td>Légère accélération connue à forte teneur en sucre (activité de l’eau réduite)</td>
+            <td class="status-ok">Cohérent</td>
+          </tr>
+          <tr>
+            <td><strong>Effet catalyseur (k<sub>C</sub> / k<sub>A</sub>, 3,0 vs 1,5 M)</strong></td>
+            <td class="num">× 4,17 (n<sub>app</sub> = 2,06)<br>t<sub>1/2</sub> = 3,35 min (C)</td>
+            <td>Loi de Hammett (−H<sub>0</sub>) &gt; × 2 + Arrhenius (E<sub>a</sub> ≈ 107–108 kJ/mol)</td>
+            <td class="status-note">Expliqué (H<sub>0</sub> + ΔT)</td>
+          </tr>
+          <tr>
+            <td><strong>Reproductibilité inter-répliques (CV)</strong></td>
+            <td class="num">5,9 % (C) · 12,1 % (B) · 15,9 % (A)</td>
+            <td>Dispersion attendue en verrerie graduée non thermostatée (~5–15 %)</td>
+            <td class="status-ok">Reproductible</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec-s">
+    <h2>Diagnostic des déviations expérimentales et plan d’amélioration (CAPA)</h2>
+    <div class="two-col">
+      <div>
+        <h3>Causes profondes identifiées</h3>
+        <ul class="clean-list">
+          <li><strong>Effet conjugué acidité de Hammett (H<sub>0</sub>) et dérive thermique (n<sub>app</sub> = 2,06) :</strong> passer de 1,5 M à 3,0 M HCl multiplie k<sub>obs</sub> par 4,17. En milieu acide fort concentré, la vitesse d’un mécanisme S<sub>N</sub>1 suit la fonction d’acidité de Hammett (−H<sub>0</sub>) qui croît plus vite que [H⁺], effet amplifié ici par la chaleur exothermique de dilution de HCl 6 M (avec E<sub>a</sub> ≈ 107 kJ/mol, un échauffement de +5 °C double déjà k<sub>obs</sub>).</li>
+          <li><strong>Source d’erreur dominante sur la verrerie :</strong> le transfert de 20 mL au cylindre gradué de 100 mL introduit à lui seul 5 % d’incertitude relative sur le trajet optique, contre ~0,1 % pour les fioles jaugées et ~1 % pour l’angle polarimétrique.</li>
+          <li><strong>Limites cinétiques au démarrage :</strong> le ratio [H⁺]/[saccharose] (5,2 en A ; 2,6 en B) reste inférieur au facteur 10 idéal, et l’absence d’agitation mécanique crée une dispersion optique durant les 5 premières minutes avant homogénéisation par diffusion.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Correctifs opérationnels proposés</h3>
+        <ul class="clean-list capa-list">
+          <li><strong>Contrôle thermique actif :</strong> pré-équilibrer les réactifs et maintenir la cellule sous bain-marie thermostaté (ou polarimètre régulé en température) afin de dissocier l’effet de [H⁺] de la dérive thermique.</li>
+          <li><strong>Verrerie volumétrique classe A :</strong> remplacer les cylindres gradués par des pipettes jaugées ou burettes pour ramener l’incertitude sur le trajet optique sous 1 %.</li>
+          <li><strong>Détermination rigoureuse de α<sub>∞</sub> :</strong> accélérer l’inversion totale d’un aliquote témoin au bain-marie à 60 °C (sans ébullition pour éviter la caramélisation du fructose), puis refroidir exactement à 23 °C avant mesure.</li>
+          <li><strong>Extension comparative :</strong> élargir le protocole à un catalyseur enzymatique (invertase, EC 3.2.1.26) ou à d’autres disaccharides (maltose) pour comparer les énergies d’activation.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <h2>Compétences de laboratoire démontrées sur ce projet</h2>
+    <div class="three-col">
+      <div class="col-item">
+        <h3>Instrumentation &amp; sécurité</h3>
+        <p>Étalonnage et conduite d’un polarimètre Vernier Go Direct (589 nm), préparation quantitative de solutions mères en fioles jaugées, manipulation sécuritaire d’acide fort (HCl 6 M) et gestion conforme des déchets acides.</p>
+      </div>
+      <div class="col-item">
+        <h3>Analyse quantitative</h3>
+        <p>Traitement de séries temporelles, régressions linéaires sur 6 répliques, filtrage justifié des points proches de la limite de détection et calcul complet de propagation d’incertitudes.</p>
+      </div>
+      <div class="col-item">
+        <h3>Rigueur QC / R&amp;D</h3>
+        <p>Validation de méthode contre une valeur de référence (1,9 % d’écart), identification lucide des biais expérimentaux (thermique, mélange, verrerie) et formulation d’un plan CAPA actionnable.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="sec-s">
+    <h2>Références</h2>
+    <ol class="ref-list">
+      <li>National Center for Biotechnology Information. <a href="https://pubchem.ncbi.nlm.nih.gov/compound/5988" target="_blank" rel="noopener noreferrer">PubChem Compound Summary for CID 5988: Sucrose</a> (rotation spécifique de référence [α]<sub>D</sub> = +66,5°).</li>
+      <li>Dawber, J. G.; Brown, D. R.; Reed, R. A. <a href="https://www.tau.ac.il/~phchlab/Files/Acid-Catalyzed%20Hydrolysis%20of%20Sucrose.pdf" target="_blank" rel="noopener noreferrer">Acid-Catalyzed Hydrolysis of Sucrose: A Student Study of a Reaction Mechanism</a>, <em>J. Chem. Educ.</em> 1966, 43, 34 (mécanisme S<sub>N</sub>1 et corrélation de Hammett H<sub>0</sub> pour HCl 0,25–3,0 M).</li>
+      <li>Barclay, T. et al. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3324600/" target="_blank" rel="noopener noreferrer">Analysis of the hydrolysis of inulin using real time ¹H NMR spectroscopy</a>, <em>Carbohydr. Res.</em> (PMC3324600 : E<sub>a</sub> = 107,0 ± 1,7 kJ/mol pour le saccharose ; 108,0 kJ/mol par polarimétrie).</li>
+      <li><em>BrewingScience</em>. <a href="https://brewingscience.de/index.php/brewingscience/article/download/400/302/722" target="_blank" rel="noopener noreferrer">Determination of the Kinetic Parameters of a Time-Temperature Integrator Based on Acid Hydrolysis of Sucrose</a> (E<sub>a</sub> = 105–108 kJ/mol sous HCl 0,5–4,6 M et effet de la concentration en saccharose).</li>
+    </ol>
+  </section>
+
+  <footer>
+    <span>Projet #1 · Chimie physique et analytique (2<sup>e</sup> année) — Réalisé en binôme (préparation, acquisition polarimétrique, traitement statistique et analyse critique).</span>
+    <span>Format web statique 0 $ (prêt pour GitHub Pages et export PDF A4 sans filigrane).</span>
+  </footer>
+</main>
+</body>
+</html>

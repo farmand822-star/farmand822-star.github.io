@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio Laboratoire · Chimie physique &amp; analytique | Lab Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Utilitarian · Bilingual Chemistry Lab Portfolio Home (FR/EN) · Answer-first compact hero with direct project links ·
+   Section order: Hero/Profile + Quick Nav → Featured Project #1 (FR & EN links) → Upcoming Projects Pipeline (#2–#4) → Core Lab Competencies Band → Contact & Deployment Footer ·
+   Fonts: Space Grotesk + IBM Plex Sans + IBM Plex Mono · Palette: Crisp White (#FFFFFF) + Cobalt (#075985/#0284C7) + Emerald (#065F46/#059669) + Slate Band (#F4F7FA) ·
+   Image radius: 0 · Emphasis moment: Headline + Featured Project #1 metrics · Signature element: Bilingual open-canvas project index · Chart types: none (hub page) */
+
+:root {
+  --paper: #FFFFFF;
+  --ink: #0F172A;
+  --ink2: #334155;
+  --mute: #475569;
+  --hair: #CBD5E1;
+  --accent: #0284C7;
+  --accent-text: #075985;
+  --accent-2: #059669;
+  --accent-2-text: #065F46;
+  --pad-x: clamp(24px, 10.4vw, 112px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 48px var(--pad-x) 84px;
+  background: var(--paper);
+}
+
+main {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+}
+
+/* Top navigation bar (open hairline, 0 boxes) */
+.topnav {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px 24px;
+  padding-bottom: 18px;
+  margin-bottom: 36px;
+  border-bottom: 1px solid var(--hair);
+}
+
+.brand {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.nav-links a {
+  color: var(--ink2);
+  text-decoration: none;
+}
+
+.nav-links a:hover {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Hero */
+.hero {
+  grid-column: 1 / -1;
+  padding-bottom: 32px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.hero h1 {
+  margin: 0 0 16px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(32px, 4.4vw, 50px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.bilingual-deck {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 18px;
+}
+
+.deck-col p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.58;
+  color: var(--ink2);
+  max-width: 60ch;
+}
+
+.lang-tag {
+  display: inline-block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-text);
+  margin-bottom: 6px;
+}
+
+.profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hair);
+  font-size: 14.5px;
+  font-weight: 500;
+}
+
+.profile-links a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.profile-links a:hover {
+  color: var(--ink);
+}
+
+/* Sections */
+.sec-s {
+  grid-column: 1 / -1;
+  margin-top: 64px;
+}
+
+h2 {
+  margin: 0 0 18px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+h3 {
+  margin: 0 0 8px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+p {
+  margin: 0 0 14px;
+  color: var(--ink2);
+  max-width: 68ch;
+}
+
+strong { color: var(--ink); font-weight: 600; }
+
+/* Featured Project #1 (Open asymmetric split, 0 cards) */
+.featured {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 28px;
+  padding: 26px 0 30px;
+  border-top: 2px solid var(--accent);
+  border-bottom: 1px solid var(--hair);
+}
+
+.feat-main {
+  grid-column: 1 / 8;
+}
+
+.feat-meta {
+  grid-column: 8 / 13;
+  border-left: 1px solid var(--hair);
+  padding-left: 24px;
+}
+
+.proj-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-2-text);
+  margin-bottom: 8px;
+}
+
+.feat-title {
+  margin: 0 0 10px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(21px, 2.2vw, 26px);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.feat-sub {
+  margin: 0 0 16px;
+  font-size: 15px;
+  color: var(--mute);
+  font-style: italic;
+}
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  margin-top: 20px;
+}
+
+.cta-primary {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--accent-text);
+  text-decoration: none;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 2px;
+}
+
+.cta-primary:hover {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+.cta-secondary {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--accent-2-text);
+  text-decoration: none;
+  border-bottom: 2px solid var(--accent-2);
+  padding-bottom: 2px;
+}
+
+.cta-secondary:hover {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+.metric-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.metric-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--hair);
+  font-size: 14px;
+  color: var(--ink2);
+}
+
+.metric-list li:first-child { padding-top: 0; }
+.metric-list li:last-child { border-bottom: none; padding-bottom: 0; }
+
+.metric-list .m-val {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent-text);
+  margin-bottom: 2px;
+}
+
+/* Pipeline of Upcoming Projects (Open 3-column strip) */
+.pipeline {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 18px;
+}
+
+.pipe-item {
+  border-top: 1px solid var(--hair);
+  padding-top: 16px;
+}
+
+.pipe-status {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--mute);
+  margin-bottom: 8px;
+}
+
+.pipe-item p {
+  font-size: 14.5px;
+  line-height: 1.55;
+  margin-bottom: 8px;
+}
+
+.pipe-en {
+  font-size: 13.5px;
+  color: var(--mute);
+  margin-bottom: 0;
+}
+
+/* Full-bleed Band (max 1) for Lab Competencies */
+.band {
+  grid-column: 1 / -1;
+  margin-top: 64px;
+  margin-inline: calc(-1 * var(--pad-x));
+  padding: 40px var(--pad-x);
+  background: #F4F7FA;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+}
+
+.three-col {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 18px;
+}
+
+.col-item {
+  border-top: 1px solid var(--hair);
+  padding-top: 14px;
+}
+
+.col-item p {
+  font-size: 14.5px;
+  margin-bottom: 8px;
+}
+
+.col-item p:last-child {
+  margin-bottom: 0;
+  color: var(--mute);
+  font-size: 13.5px;
+}
+
+footer {
+  grid-column: 1 / -1;
+  margin-top: 44px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hair);
+  font-size: 13px;
+  color: var(--mute);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+@media screen and (max-width: 820px) {
+  .bilingual-deck, .pipeline, .three-col { grid-template-columns: 1fr; gap: 22px; }
+  .feat-main, .feat-meta { grid-column: 1 / -1; }
+  .feat-meta { border-left: none; border-top: 1px solid var(--hair); padding-left: 0; padding-top: 18px; }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  *:not(.img-wrap) { overflow: visible !important; }
+  * { white-space: normal !important; }
+  section, .sec, .sec-s { margin-top: 32px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child), .bilingual-deck, .featured, .pipeline, .three-col { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+}
+</style>
+</head>
+<body>
+<main>
+  <!-- PERSONNALISATION : Remplacez "Votre Nom" et les liens (#) ci-dessous par vos vraies coordonnées avant publication sur GitHub Pages -->
+  <nav class="topnav" aria-label="Navigation principale">
+    <div class="brand">Votre Nom · Chimie &amp; Laboratoire / Chemistry Lab Portfolio</div>
+    <div class="nav-links">
+      <a href="#projets">Projets / Projects</a>
+      <a href="#competences">Compétences / Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <h1>Rigueur expérimentale, validation analytique et diagnostic de laboratoire</h1>
+    <div class="bilingual-deck">
+      <div class="deck-col">
+        <span class="lang-tag">FR · Profil</span>
+        <p>Étudiant en 2<sup>e</sup> année de chimie (Ottawa–Gatineau, Canada). Ce portfolio rassemble mes études de cas expérimentales : validation de méthodes instrumentales, traitement quantitatif des données brutes, analyse d’incertitudes et propositions CAPA orientées contrôle qualité et R&amp;D.</p>
+      </div>
+      <div class="deck-col">
+        <span class="lang-tag">EN · Profile</span>
+        <p>2<sup>nd</sup>-year Chemistry student (Ottawa–Gatineau, Canada). This portfolio showcases hands-on laboratory case studies covering instrumental method validation, quantitative raw-data analysis, error propagation, and QC/R&amp;D-focused root-cause troubleshooting.</p>
+      </div>
+    </div>
+    <div class="profile-links" id="contact">
+      <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn (à remplacer)</a>
+      <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub (à remplacer)</a>
+      <a href="mailto:votre.email@exemple.com">votre.email@exemple.com</a>
+    </div>
+  </header>
+
+  <section class="sec-s" id="projets">
+    <h2>Projet publié · Featured Case Study</h2>
+    <article class="featured">
+      <div class="feat-main">
+        <div class="proj-num">Projet #01 · Disponible / Live (FR &amp; EN)</div>
+        <h3 class="feat-title">Cinétique d’hydrolyse acide du saccharose par polarimétrie (589 nm)</h3>
+        <p class="feat-sub">Acid-Catalyzed Sucrose Hydrolysis Kinetics &amp; Biot’s Law Validation by Polarimetry</p>
+        <p>Validation de la loi de Biot sur deux solutions mères, suivi cinétique de 6 essais instrumentaux (3 conditions × 2 répliques) sous HCl 1,5 M et 3,0 M, vérification par littérature comparée (Hammett H<sub>0</sub> &amp; Arrhenius) et plan d’amélioration CAPA.</p>
+        <p><em>Method validation against PubChem benchmarks, 6 kinetic runs recalculated directly from raw polarimeter acquisitions, literature cross-check, and structured CAPA recommendations.</em></p>
+        <div class="cta-row">
+          <a class="cta-primary" href="cinetique-saccharose-portfolio.html">Lire l’étude de cas (Français) →</a>
+          <a class="cta-secondary" href="sucrose-kinetics-portfolio-en.html">Read Case Study (English) →</a>
+        </div>
+      </div>
+      <div class="feat-meta">
+        <ul class="metric-list">
+          <li>
+            <span class="m-val">+65,3 ± 3,3° (moy. +66,2°)</span>
+            Rotation spécifique S1 — écart −0,4 % inter-séances vs +66,5° (PubChem).
+          </li>
+          <li>
+            <span class="m-val">R² = 0,962 – 0,996</span>
+            Linéarité de pseudo-premier ordre confirmée sur les 6 répliques (mécanisme S<sub>N</sub>1).
+          </li>
+          <li>
+            <span class="m-val">× 4,17 (n<sub>app</sub> = 2,06)</span>
+            Effet conjugué acidité de Hammett (H<sub>0</sub>) et chaleur de dilution de HCl 6 M.
+          </li>
+          <li>
+            <span class="m-val">RSD : 5,9 % – 15,9 %</span>
+            Reproductibilité mesurée et validée face à la littérature de référence.
+          </li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <section class="sec-s">
+    <h2>Projets à venir · Upcoming Portfolio Pipeline</h2>
+    <p>Structure évolutive conçue pour intégrer de nouvelles études de cas au fil des sessions de laboratoire — dupliquer simplement le gabarit HTML du Projet #01 et activer le lien ci-dessous.</p>
+    <div class="pipeline">
+      <div class="pipe-item">
+        <div class="pipe-status">Projet #02 · En préparation / Planned</div>
+        <h3>Chimie analytique &amp; spectroscopie</h3>
+        <p>Étalonnage quantitatif (UV-Vis, IR ou titrage potentiométrique), limite de détection (LOD/LOQ) et validation d’exactitude.</p>
+        <p class="pipe-en">Quantitative calibration (UV-Vis, FTIR, or potentiometric titration), LOD/LOQ evaluation, and accuracy validation.</p>
+      </div>
+      <div class="pipe-item">
+        <div class="pipe-status">Projet #03 · En préparation / Planned</div>
+        <h3>Synthèse organique &amp; caractérisation</h3>
+        <p>Optimisation de rendement, purification (recristallisation / chromatographie) et contrôle de pureté (CCM, point de fusion, RMN/IR).</p>
+        <p class="pipe-en">Yield optimization, purification (recrystallization / chromatography), and purity verification (TLC, melting point, NMR/IR).</p>
+      </div>
+      <div class="pipe-item">
+        <div class="pipe-status">Projet #04 · En préparation / Planned</div>
+        <h3>Automatisation &amp; analyse de données</h3>
+        <p>Traitement reproductible de fichiers instrumentaux bruts en Python (régressions, incertitudes et rapports automatisés).</p>
+        <p class="pipe-en">Reproducible Python pipelines for raw instrumental datasets (regressions, error propagation, and automated QC charts).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="competences">
+    <h2>Compétences clés de laboratoire · Core Lab Competencies</h2>
+    <div class="three-col">
+      <div class="col-item">
+        <h3>Instrumentation &amp; paillasse</h3>
+        <p>Polarimétrie (589 nm), préparation quantitative en verrerie jaugée, manipulation sécuritaire de réactifs corrosifs (HCl 6 M) et gestion des déchets dangereux.</p>
+        <p>Polarimetry (589 nm), volumetric stock preparation, safe concentrated-acid handling (6 M HCl), and compliant hazardous waste disposal.</p>
+      </div>
+      <div class="col-item">
+        <h3>Traitement &amp; statistiques</h3>
+        <p>Modélisation cinétique de séries temporelles, régressions linéaires sur répliques, calcul de demi-vies, RSD et propagation multivariable d’incertitudes.</p>
+        <p>Time-series kinetic modelling, replicate linear regression, half-life and RSD analysis, and multivariable uncertainty propagation.</p>
+      </div>
+      <div class="col-item">
+        <h3>Qualité &amp; amélioration (CAPA)</h3>
+        <p>Validation de méthode par littérature comparée, analyse des causes profondes (biais thermique, verrerie, homogénéisation) et rédaction bilingue FR/EN.</p>
+        <p>Literature-benchmarked method validation, root-cause diagnostics (thermal, glassware, mixing biases), and bilingual FR/EN technical reporting.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Portfolio scientifique statique (0 $, hébergé sur GitHub Pages) — Bilingue FR/EN.</span>
+    <span>Dernière mise à jour : 2026 · Prêt pour impression A4 sans filigrane.</span>
+  </footer>
+</main>
+</body>
+</html>
