@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="portfolio:id" content="chg2714-stockage-nucleaire">
+<meta name="portfolio:title" content="Conception thermique d’un stockage sec de combustible nucléaire usé">
+<meta name="portfolio:discipline" content="Génie chimique">
+<meta name="portfolio:discipline_en" content="Chemical Engineering">
+<meta name="portfolio:course" content="CHG 2714 · uOttawa">
+<meta name="portfolio:date" content="2026-04">
+<meta name="portfolio:date_label" content="Hiver 2026">
+<meta name="portfolio:summary" content="Dimensionnement thermique passif de 200 m³ de déchets radioactifs (1,6 kW/m³) sur 40 m × 20 m : conduction multicouche, ailettes annulaires (fonctions de Bessel I/K), optimisation Solver (C1 vs C2) et conformité CCSN/AIEA.">
+<meta name="portfolio:tags" content="Transfert de chaleur, Ailettes annulaires, Fonctions de Bessel, Excel Solver, Sûreté nucléaire CCSN">
+<meta name="portfolio:metrics" content="T_cœur = 233,0 °C (marge 67 °C)|63 conteneurs · 200 m³|η_o = 0,730">
+<title>Armand Fankoua · Conception thermique d’un stockage sec de combustible nucléaire usé</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Utilitarian · Chemical Engineering Heat Transfer Portfolio · Answer-first compact hero with 3-metric strip ·
+   Section order: Hero/KPIs → Thermal Resistance Stack & Model → Design Comparison Table → Site Layout Schematic → Regulatory & Engineering Audit → Competencies → References ·
+   Fonts: Space Grotesk + IBM Plex Sans + IBM Plex Mono · Palette: Crisp White (#FFFFFF) + Cobalt (#075985/#0284C7) + Emerald (#065F46/#059669) + Amber (#92400E/#D97706) ·
+   Image radius: 0 · Emphasis moment: Headline + 3-metric inline KPI strip · Signature element: Thermal Resistance Stack SVG · Chart types: Stacked Horizontal Bar SVG, To-Scale Plot Layout SVG */
+
+:root {
+  --paper: #FFFFFF;
+  --ink: #0F172A;
+  --ink2: #334155;
+  --mute: #475569;
+  --hair: #CBD5E1;
+  --accent: #0284C7;
+  --accent-text: #075985;
+  --accent-2: #059669;
+  --accent-2-text: #065F46;
+  --pad-x: clamp(24px, 10.4vw, 112px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  padding: 44px var(--pad-x) 84px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.back-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 18px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--hair);
+  font-size: 0.9rem;
+}
+
+.back-nav a {
+  color: var(--accent-text);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.back-nav a:hover { text-decoration: underline; }
+
+h1, h2, h3 {
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+h1 {
+  font-size: clamp(2.05rem, 3.8vw, 3.05rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  margin: 0 0 14px 0;
+  max-width: 24ch;
+}
+
+.deck {
+  font-size: 1.06rem;
+  color: var(--ink2);
+  max-width: 68ch;
+  margin: 0 0 28px 0;
+}
+
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px 28px;
+  padding: 20px 0;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--hair);
+}
+
+.kpi-val {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 600;
+  color: var(--accent-text);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.kpi-val.good { color: var(--accent-2-text); }
+.kpi-val.warn { color: #92400E; }
+
+.kpi-lbl {
+  margin-top: 6px;
+  font-size: 0.88rem;
+  color: var(--ink2);
+}
+
+.sec-s {
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hair);
+}
+
+h2 {
+  font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin: 0 0 14px 0;
+}
+
+h3 {
+  font-size: 1.08rem;
+  line-height: 1.3;
+  margin: 0 0 8px 0;
+}
+
+p {
+  margin: 0 0 14px 0;
+  max-width: 68ch;
+  color: var(--ink2);
+}
+
+.eq-line {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.92rem;
+  color: var(--ink);
+  border-left: 3px solid var(--accent);
+  padding: 8px 14px;
+  margin: 16px 0;
+  max-width: 68ch;
+}
+
+figure {
+  margin: 26px 0;
+}
+
+.fig-title {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.22rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 0 0 10px 0;
+  max-width: 64ch;
+}
+
+figcaption {
+  margin-top: 8px;
+  font-size: 0.84rem;
+  color: var(--mute);
+  max-width: 72ch;
+}
+
+svg .pt { transition: opacity 0.15s ease; }
+svg:hover .pt { opacity: 0.65; }
+svg .pt:hover { opacity: 1; }
+
+.table-wrap {
+  overflow-x: auto;
+  margin: 20px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+th {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: left;
+  color: var(--ink);
+  padding: 10px 10px 10px 0;
+  border-bottom: 2px solid var(--ink);
+  vertical-align: bottom;
+}
+
+td {
+  padding: 9px 10px 9px 0;
+  border-bottom: 1px solid var(--hair);
+  color: var(--ink2);
+  vertical-align: top;
+}
+
+td.num, th.num {
+  text-align: right;
+  font-family: "IBM Plex Mono", monospace;
+  white-space: nowrap;
+}
+
+.split-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 36px;
+  margin-top: 16px;
+}
+
+.col-rule {
+  border-top: 1px solid var(--hair);
+  padding-top: 14px;
+}
+
+.cols-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px 28px;
+  margin-top: 16px;
+}
+
+.pull-quote {
+  margin: 24px 0;
+  padding: 14px 0 14px 20px;
+  border-left: 3px solid var(--accent-2);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--ink);
+  max-width: 64ch;
+}
+
+ol.refs {
+  margin: 12px 0 0 0;
+  padding-left: 22px;
+  max-width: 72ch;
+}
+
+ol.refs li {
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  color: var(--ink2);
+}
+
+a { color: var(--accent-text); }
+
+@media screen and (max-width: 760px) {
+  .kpi-strip, .split-2, .cols-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  .back-nav { display: none !important; }
+  *:not(.img-wrap) { overflow: visible !important; }
+  * { white-space: normal !important; }
+  section, .sec, .sec-s { margin-top: 32px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child) { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+}
+
+</style>
+</head>
+<body>
+<nav class="back-nav" aria-label="Navigation">
+  <a href="./index.html">← Retour au portfolio d’Armand Fankoua</a>
+  <a href="./nuclear-dry-cask-portfolio-en.html">English version →</a>
+</nav>
+
+<main>
+  <header>
+    <h1>Réduire le rayon interne de 21 % abaisse le cœur nucléaire à 233 °C et crée une marge de sûreté de 67 °C</h1>
+    <p class="deck">Projet de conception en équipe (CHG 2714 — Transfert de chaleur, Université d’Ottawa, avril 2026, avec Armand Fankoua) : modélisation thermique radiale (conduction multicouche acier/béton, ailettes annulaires par fonctions de Bessel modifiées) et optimisation sous Excel Solver pour stocker passivement 200 m³ de déchets radioactifs sous 300 °C.</p>
+    <div class="kpi-strip">
+      <div>
+        <div class="kpi-val good">233,0 °C</div>
+        <div class="kpi-lbl">Température cœur retenue (C2) — marge de 67,0 °C sous la limite de 300 °C</div>
+      </div>
+      <div>
+        <div class="kpi-val">63 conteneurs</div>
+        <div class="kpi-lbl">201,9 m³ stockés · 15 ailettes/fût · efficacité globale η<sub>o</sub> = 0,730</div>
+      </div>
+      <div>
+        <div class="kpi-val warn">−38 % ΔT<sub>déchets</sub></div>
+        <div class="kpi-lbl">Gain quadratique obtenu en passant de r₁ = 702 mm (C1) à 554 mm (C2)</div>
+      </div>
+    </div>
+  </header>
+
+  <section class="sec-s">
+    <h2>La chute thermique interne dans les déchets gouverne 59 à 69 % de l’élévation de température</h2>
+    <p>Dans un fût cylindrique passif refroidi par air immobile à 60 °C (<em>h</em> = 5 W·m⁻²·K⁻¹, génération volumique <em>q̇</em> = 1 600 W·m⁻³, parois acier 50 mm + béton 100 mm), la température au cœur résulte d’un réseau de résistances radiales en série. L’efficacité des ailettes annulaires en béton (<em>t</em> = 20 mm, <em>L</em> = 100 mm, <em>m</em> = 16,67 m⁻¹) a été résolue analytiquement via les fonctions de Bessel modifiées I₀, I₁, K₀ et K₁ avec correction d’extrémité <em>r</em><sub>4c</sub> = <em>r</em>₄ + <em>t</em>/2.</p>
+    <div class="eq-line">T<sub>cœur</sub> = T<sub>∞</sub> + Q · [ R<sub>conv</sub>(η<sub>o</sub>) + R<sub>béton</sub> + R<sub>acier</sub> ] + q̇ r₁² / (4 k<sub>déchets</sub>) &nbsp;&lt;&nbsp; 300 °C</div>
+    <p>L’audit du bilan thermique montre que le rayon interne <em>r</em>₁ est le levier dominant : réduire <em>r</em>₁ de 21 % (702 mm → 554 mm) fait chuter ΔT<sub>déchets</sub> de 164,3 °C à 102,3 °C (−38 %). À l’inverse, ajouter 25 ailettes supplémentaires en béton (η<sub>f</sub> ≈ 0,50) sur C1 n’abaisse que marginalement la résistance convective tout en alourdissant la dépendance aux ailettes (60,7 % du flux évacué contre 37,0 % pour C2).</p>
+
+    <figure>
+      <div class="fig-title">La conception 2 sécurise une marge de 67 °C alors que la conception 1 frôle la rupture à 299,4 °C</div>
+      <svg viewBox="0 0 700 290" width="100%" role="img" aria-label="Température radiale cumulée du cœur des déchets (°C)"><rect x="140" y="8" width="12" height="12" fill="#64748B"/><text x="157" y="18" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#334155">Air ambiant (T∞)</text><rect x="270" y="8" width="12" height="12" fill="#0284C7"/><text x="287" y="18" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#334155">Convection (ΔT_conv)</text><rect x="400" y="8" width="12" height="12" fill="#0F766E"/><text x="417" y="18" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#334155">Conduction parois</text><rect x="530" y="8" width="12" height="12" fill="#D97706"/><text x="547" y="18" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#334155">Déchets (ΔT_waste)</text><line x1="140.0" y1="42" x2="140.0" y2="228" stroke="#E2E8F0" stroke-width="1"/><text x="140.0" y="248" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0 °C</text><line x1="234.5" y1="42" x2="234.5" y2="228" stroke="#E2E8F0" stroke-width="1"/><text x="234.5" y="248" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">60 °C</text><line x1="329.0" y1="42" x2="329.0" y2="228" stroke="#E2E8F0" stroke-width="1"/><text x="329.0" y="248" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">120 °C</text><line x1="423.5" y1="42" x2="423.5" y2="228" stroke="#E2E8F0" stroke-width="1"/><text x="423.5" y="248" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">180 °C</text><line x1="518.0" y1="42" x2="518.0" y2="228" stroke="#E2E8F0" stroke-width="1"/><text x="518.0" y="248" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">240 °C</text><line x1="612.5" y1="42" x2="612.5" y2="228" stroke="#E2E8F0" stroke-width="1"/><text x="612.5" y="248" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">300 °C</text><line x1="612.5" y1="36" x2="612.5" y2="230" stroke="#B91C1C" stroke-width="2" stroke-dasharray="6 4"/><text x="606.5" y="32" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#B91C1C">Limite 300 °C</text><text x="128" y="84" text-anchor="end" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Conception 1</text><text x="128" y="102" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#475569">34 conteneurs · 40 ailettes</text><g class="pt"><title>Conception 1 — Air ambiant (T∞): 60,0 °C</title><rect x="140.0" y="66" width="94.5" height="42" fill="#64748B" stroke="#FFFFFF" stroke-width="1"/><text x="187.2" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#FFFFFF">60°</text></g><g class="pt"><title>Conception 1 — Convection (ΔT_conv): 45,9 °C</title><rect x="234.5" y="66" width="72.3" height="42" fill="#0284C7" stroke="#FFFFFF" stroke-width="1"/><text x="270.6" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#FFFFFF">+46°</text></g><g class="pt"><title>Conception 1 — Conduction parois: 29,2 °C</title><rect x="306.8" y="66" width="46.0" height="42" fill="#0F766E" stroke="#FFFFFF" stroke-width="1"/><text x="329.8" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#FFFFFF">+29°</text></g><g class="pt"><title>Conception 1 — Déchets (ΔT_waste): 164,3 °C</title><rect x="352.8" y="66" width="258.8" height="42" fill="#D97706" stroke="#FFFFFF" stroke-width="1"/><text x="482.2" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#FFFFFF">+164°</text></g><text x="619.6" y="92" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="600" fill="#92400E">299,4 °C</text><text x="128" y="168" text-anchor="end" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Conception 2 ★</text><text x="128" y="186" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#475569">63 conteneurs · 15 ailettes</text><g class="pt"><title>Conception 2 ★ — Air ambiant (T∞): 60,0 °C</title><rect x="140.0" y="150" width="94.5" height="42" fill="#64748B" stroke="#FFFFFF" stroke-width="1"/><text x="187.2" y="176" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#FFFFFF">60°</text></g><g class="pt"><title>Conception 2 ★ — Convection (ΔT_conv): 48,3 °C</title><rect x="234.5" y="150" width="76.1" height="42" fill="#0284C7" stroke="#FFFFFF" stroke-width="1"/><text x="272.5" y="176" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#FFFFFF">+48°</text></g><g class="pt"><title>Conception 2 ★ — Conduction parois: 22,4 °C</title><rect x="310.6" y="150" width="35.3" height="42" fill="#0F766E" stroke="#FFFFFF" stroke-width="1"/></g><g class="pt"><title>Conception 2 ★ — Déchets (ΔT_waste): 102,3 °C</title><rect x="345.9" y="150" width="161.1" height="42" fill="#D97706" stroke="#FFFFFF" stroke-width="1"/><text x="426.4" y="176" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#FFFFFF">+102°</text></g><text x="515.0" y="176" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="600" fill="#065F46">233,0 °C</text><line x1="511.0" y1="202" x2="608.5" y2="202" stroke="#065F46" stroke-width="2"/><text x="559.7" y="218" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#065F46">Marge 67,0 °C</text><line x1="140" y1="42" x2="140" y2="228" stroke="#0F172A" stroke-width="1.5"/><text x="392.0" y="278" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13.5" fill="#334155">Température radiale cumulée du cœur des déchets (°C)</text></svg>
+      <figcaption>Source : simulateur Excel CHG 2714 vérifié par calcul indépendant Python/SciPy (fonctions de Bessel I/K). Survolez chaque segment pour afficher la contribution exacte en °C.</figcaption>
+    </figure>
+  </section>
+
+  <section class="sec-s">
+    <h2>Arbitrage C1 vs C2 : un surcoût matériel de 17–27 % achète une résilience nucléaire conforme</h2>
+    <p>Deux stratégies d’optimisation sous contraintes strictes (précision au millimètre, <em>H</em> ≤ 3<em>D</em>, <em>L</em> ≤ 5<em>t</em>, <em>N</em><sub>ailettes</sub> ≤ 50, zones sans ailettes 60 cm bas / 40 cm haut) ont été comparées. C1 minimise le nombre de conteneurs (34) mais opère à 0,6 °C du plafond critique ; C2 multiplie les fûts (63) mais offre une marge robuste face au fluage du gainage, à l’écaillage du béton et aux incertitudes de contact thermique.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Paramètre / Indicateur</th>
+            <th class="num">Conception 1 (Cas limite)</th>
+            <th class="num">Conception 2 (Retenue ★)</th>
+            <th class="num">Écart (C2 vs C1)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Diamètre × Hauteur interne</td><td class="num">1 404 × 3 850 mm</td><td class="num">1 108 × 3 324 mm</td><td class="num">−21 % D / −14 % H</td></tr>
+          <tr><td>Nombre de conteneurs (200 m³)</td><td class="num">34 (202,7 m³)</td><td class="num">63 (201,9 m³)</td><td class="num">+85 % fûts</td></tr>
+          <tr><td>Ailettes béton (t = 20, L = 100 mm)</td><td class="num">40 / fût (pas 73,1 mm)</td><td class="num">15 / fût (pas 166,0 mm)</td><td class="num">−62,5 % ailettes/fût</td></tr>
+          <tr><td>Efficacité ailette (η<sub>f</sub>) / globale (η<sub>o</sub>)</td><td class="num">0,503 / 0,625</td><td class="num">0,500 / 0,730</td><td class="num">+16,8 % η<sub>o</sub></td></tr>
+          <tr><td>Température cœur / Marge (&lt; 300 °C)</td><td class="num">299,4 °C (0,6 °C)</td><td class="num">233,0 °C (67,0 °C)</td><td class="num">−66,4 °C</td></tr>
+          <tr><td>Acier total / Béton total (projet)</td><td class="num">29,9 m³ / 81,4 m³</td><td class="num">38,1 m³ / 95,0 m³</td><td class="num">+27 % / +17 %</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec-s">
+    <h2>Implantation sur la parcelle 40 m × 20 m : 63 fûts et 9 couloirs de ventilation</h2>
+    <p>Avec un diamètre extérieur ailettes comprises de 1,608 m et un entraxe minimal <em>S</em> = 2<em>D</em><sub>ext</sub> = 3,216 m, la grille carrée 12 × 6 de la conception 2 offre 72 emplacements sur 37,0 m × 17,7 m. Les 9 positions vacantes sont distribuées au centre de la matrice afin d’alimenter la convection naturelle en air frais et limiter l’accumulation thermique inter-fûts.</p>
+
+    <figure>
+      <div class="fig-title">La grille 12 × 6 loge 63 conteneurs tout en ménageant 9 puits d’appel d’air au cœur du parc</div>
+      <svg viewBox="0 0 700 364" width="100%" role="img" aria-label="Plan à l'échelle de la parcelle 40 m × 20 m (Conception 2)"><rect x="78" y="38" width="560" height="280" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.6" stroke-dasharray="6 4"/><text x="358.0" y="24" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="600" fill="#0F172A">40,0 m</text><text x="34" y="178.0" text-anchor="middle" transform="rotate(-90 34 178.0)" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="600" fill="#0F172A">20,0 m</text><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="110.4" cy="65.4" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="110.4" cy="65.4" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="155.4" cy="65.4" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="155.4" cy="65.4" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="200.4" cy="65.4" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="200.4" cy="65.4" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="245.4" cy="65.4" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="245.4" cy="65.4" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="290.5" cy="65.4" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="290.5" cy="65.4" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="335.5" cy="65.4" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="335.5" cy="65.4" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="380.5" cy="65.4" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="380.5" cy="65.4" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="425.5" cy="65.4" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="425.5" cy="65.4" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="470.6" cy="65.4" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="470.6" cy="65.4" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="515.6" cy="65.4" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="515.6" cy="65.4" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="560.6" cy="65.4" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="560.6" cy="65.4" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="605.6" cy="65.4" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="605.6" cy="65.4" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="110.4" cy="110.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="110.4" cy="110.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="155.4" cy="110.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="155.4" cy="110.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="200.4" cy="110.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="200.4" cy="110.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Position vacante (ventilation)</title><circle cx="245.4" cy="110.5" r="11.3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3 2"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="290.5" cy="110.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="290.5" cy="110.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="335.5" cy="110.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="335.5" cy="110.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="380.5" cy="110.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="380.5" cy="110.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="425.5" cy="110.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="425.5" cy="110.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Position vacante (ventilation)</title><circle cx="470.6" cy="110.5" r="11.3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3 2"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="515.6" cy="110.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="515.6" cy="110.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="560.6" cy="110.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="560.6" cy="110.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="605.6" cy="110.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="605.6" cy="110.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="110.4" cy="155.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="110.4" cy="155.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="155.4" cy="155.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="155.4" cy="155.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="200.4" cy="155.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="200.4" cy="155.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="245.4" cy="155.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="245.4" cy="155.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="290.5" cy="155.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="290.5" cy="155.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Position vacante (ventilation)</title><circle cx="335.5" cy="155.5" r="11.3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3 2"/></g><g class="pt"><title>Position vacante (ventilation)</title><circle cx="380.5" cy="155.5" r="11.3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3 2"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="425.5" cy="155.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="425.5" cy="155.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="470.6" cy="155.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="470.6" cy="155.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="515.6" cy="155.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="515.6" cy="155.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="560.6" cy="155.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="560.6" cy="155.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="605.6" cy="155.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="605.6" cy="155.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="110.4" cy="200.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="110.4" cy="200.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Position vacante (ventilation)</title><circle cx="155.4" cy="200.5" r="11.3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3 2"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="200.4" cy="200.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="200.4" cy="200.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Position vacante (ventilation)</title><circle cx="245.4" cy="200.5" r="11.3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3 2"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="290.5" cy="200.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="290.5" cy="200.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="335.5" cy="200.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="335.5" cy="200.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="380.5" cy="200.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="380.5" cy="200.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="425.5" cy="200.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="425.5" cy="200.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Position vacante (ventilation)</title><circle cx="470.6" cy="200.5" r="11.3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3 2"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="515.6" cy="200.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="515.6" cy="200.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="560.6" cy="200.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="560.6" cy="200.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="605.6" cy="200.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="605.6" cy="200.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="110.4" cy="245.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="110.4" cy="245.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="155.4" cy="245.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="155.4" cy="245.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="200.4" cy="245.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="200.4" cy="245.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="245.4" cy="245.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="245.4" cy="245.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="290.5" cy="245.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="290.5" cy="245.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Position vacante (ventilation)</title><circle cx="335.5" cy="245.5" r="11.3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3 2"/></g><g class="pt"><title>Position vacante (ventilation)</title><circle cx="380.5" cy="245.5" r="11.3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3 2"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="425.5" cy="245.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="425.5" cy="245.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="470.6" cy="245.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="470.6" cy="245.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="515.6" cy="245.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="515.6" cy="245.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="560.6" cy="245.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="560.6" cy="245.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="605.6" cy="245.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="605.6" cy="245.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="110.4" cy="290.6" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="110.4" cy="290.6" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="155.4" cy="290.6" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="155.4" cy="290.6" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="200.4" cy="290.6" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="200.4" cy="290.6" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="245.4" cy="290.6" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="245.4" cy="290.6" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="290.5" cy="290.6" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="290.5" cy="290.6" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="335.5" cy="290.6" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="335.5" cy="290.6" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="380.5" cy="290.6" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="380.5" cy="290.6" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="425.5" cy="290.6" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="425.5" cy="290.6" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="470.6" cy="290.6" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="470.6" cy="290.6" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="515.6" cy="290.6" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="515.6" cy="290.6" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="560.6" cy="290.6" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="560.6" cy="290.6" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Conteneur C2 (D_ext = 1,608 m, T_cœur = 233,0 °C)</title><circle cx="605.6" cy="290.6" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="605.6" cy="290.6" r="6.2" fill="#E0F2FE"/></g><line x1="110.4" y1="49.4" x2="155.4" y2="49.4" stroke="#065F46" stroke-width="1.6"/><text x="132.9" y="45.4" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#065F46">S = 3,216 m</text><circle cx="88" cy="342" r="7" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><text x="102" y="346" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#334155">63 conteneurs occupés (D_ext = 1,608 m)</text><circle cx="393" cy="342" r="7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3 2"/><text x="407" y="346" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#334155">9 emplacements vacants (circulation d’air)</text></svg>
+      <figcaption>Plan à l’échelle de la Conception 2 sur la parcelle de 40,0 m × 20,0 m (entraxe S = 3,216 m, D_ext = 1,608 m). Survolez un fût ou un emplacement vacant pour afficher ses détails.</figcaption>
+    </figure>
+  </section>
+
+  <section class="sec-s">
+    <h2>Conformité réglementaire et audit critique d’ingénierie</h2>
+    <blockquote class="pull-quote">Selon le document REGDOC-2.11.1 (Tome III) de la CCSN et le guide SSG-15 de l’AIEA, un dossier de sûreté doit démontrer une marge déterministe suffisante face aux incertitudes de vieillissement — une marge de 0,6 °C (C1) est réglementairement irrecevable.</blockquote>
+
+    <div class="split-2">
+      <div class="col-rule">
+        <h3>Hypothèses conservatives validées</h3>
+        <p><strong>Air immobile à 60 °C (h = 5 W·m⁻²·K⁻¹) :</strong> borne supérieure extrême dépassant le climat canadien (35–40 °C max) et intégrant l’ensoleillement sans brise ; une ventilation naturelle réelle abaisse T<sub>cœur</sub> de 20–25 °C.</p>
+        <p><strong>Faces adiabatiques et rayonnement négligé :</strong> forcer 100 % du flux radialement sans perte radiative (à T<sub>surf</sub> ≈ 108 °C) garantit une température calculée supérieure à la température réelle.</p>
+      </div>
+      <div class="col-rule">
+        <h3>Audit critique &amp; pistes d’affinement</h3>
+        <p><strong>Sensibilité au recul périphérique :</strong> la formule d’emprise du rapport place le bord des fûts en limite (72 places). En appliquant strictement un recul axe–clôture égal à <em>S</em> = 3,216 m sur les 4 bords, la capacité passe à 11 × 5 = 55 places : satisfaire cette interprétation stricte imposerait soit d'élargir légèrement la parcelle (≈ 42 × 23 m pour 12 × 6 = 72 places strictes), soit d'opter pour un rayon plus élevé (~36 fûts) au prix d'une marge thermique réduite.</p>
+        <p><strong>Modélisation avancée :</strong> intégrer une résistance de contact acier/béton, une corrélation de convection naturelle (Churchill-Chu) et le couplage radiatif inter-fûts (CFD).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-s">
+    <h2>Compétences en génie chimique démontrées</h2>
+    <div class="cols-3">
+      <div class="col-rule">
+        <h3>Transfert de chaleur analytique</h3>
+        <p>Conduction cylindrique avec génération volumique, surfaces ailetées annulaires (fonctions de Bessel modifiées I/K), bilans de résistances thermiques et analyse de sensibilité.</p>
+      </div>
+      <div class="col-rule">
+        <h3>Simulation &amp; Optimisation</h3>
+        <p>Simulateur Excel entièrement paramétrique (zéro constante en dur), optimisation non linéaire sous contraintes via Solver et arbitrage CAPEX matériaux vs marge de sûreté.</p>
+      </div>
+      <div class="col-rule">
+        <h3>Sûreté &amp; Cadre réglementaire</h3>
+        <p>Application des principes déterministes de la CCSN (REGDOC-2.11.1) et de l’AIEA (SSG-15), gestion du vieillissement thermique et conception d’implantation de site.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-s">
+    <h2>Références</h2>
+    <ol class="refs">
+      <li>Commission canadienne de sûreté nucléaire (CCSN), <a href="https://www.cnsc-ccsn.gc.ca/eng/acts-and-regulations/regulatory-documents/published/html/regdoc2-11-1-vol3-ver2/" target="_blank" rel="noopener noreferrer">REGDOC-2.11.1, Gestion des déchets, tome III : Dossier de sûreté pour le stockage définitif des déchets radioactifs</a>, 2021.</li>
+      <li>Agence internationale de l’énergie atomique (AIEA), <a href="https://www.iaea.org/publications/13516/storage-of-spent-nuclear-fuel" target="_blank" rel="noopener noreferrer">Storage of Spent Nuclear Fuel, IAEA Safety Standards Series No. SSG-15 (Rev. 1)</a>, Vienne, 2020.</li>
+      <li>Ressources naturelles Canada, <a href="https://natural-resources.canada.ca/energy-sources/nuclear-energy-uranium/overview-radioactive-waste-canada" target="_blank" rel="noopener noreferrer">Aperçu des déchets radioactifs au Canada</a>.</li>
+      <li>F. P. Incropera, D. P. DeWitt, T. L. Bergman, A. S. Lavine, <em>Fundamentals of Heat and Mass Transfer</em>, 7e éd., John Wiley &amp; Sons, 2011.</li>
+      <li>AIEA, <em>Long Term Storage of Spent Nuclear Fuel — Survey and Recommendations</em>, IAEA-TECDOC-1293, Vienne, 2002.</li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>

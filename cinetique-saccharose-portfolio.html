@@ -3,6 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="portfolio:id" content="chm2730-saccharose">
+<meta name="portfolio:title" content="Cinétique d’hydrolyse acide du saccharose par polarimétrie">
+<meta name="portfolio:discipline" content="Chimie physique">
+<meta name="portfolio:discipline_en" content="Physical Chemistry">
+<meta name="portfolio:course" content="CHM 2730 · uOttawa">
+<meta name="portfolio:date" content="2026-03">
+<meta name="portfolio:date_label" content="Hiver 2026">
+<meta name="portfolio:summary" content="Suivi polarimétrique (589 nm) de 6 essais cinétiques (3 conditions × 2 réplicats), validation de la loi de Biot, comparaison à la littérature (Dawber 1966, Barclay 2012) et diagnostic CAPA.">
+<meta name="portfolio:tags" content="Polarimétrie, Cinétique 1er ordre, Loi de Biot, Hammett H₀, CAPA">
+<meta name="portfolio:metrics" content="R² = 0,962–0,996|6 essais cinétiques|Erreur Biot 1,9 %">
 <title>Portfolio Laboratoire · Cinétique d’hydrolyse du saccharose par polarimétrie</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -409,9 +419,32 @@ footer {
   p { orphans: 3; widows: 3; }
   main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
 }
+
+.portfolio-top-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid #CBD5E1;
+  font-family: "IBM Plex Sans", -apple-system, sans-serif;
+  font-size: 14px;
+}
+.portfolio-top-nav a { color: #075985; text-decoration: none; font-weight: 500; }
+.portfolio-top-nav a:hover { text-decoration: underline; }
+.portfolio-top-nav .lang-switch { display: flex; gap: 12px; font-family: "IBM Plex Mono", monospace; font-size: 13px; }
+.portfolio-top-nav .lang-switch .active { color: #0F172A; font-weight: 600; border-bottom: 2px solid #075985; padding-bottom: 2px; }
+
 </style>
 </head>
 <body>
+<nav class="portfolio-top-nav" aria-label="Navigation">
+  <a href="index.html">← Retour au portfolio</a>
+  <div class="lang-switch">
+    <span class="active">FR</span>
+    <a href="sucrose-kinetics-portfolio-en.html" lang="en">EN</a>
+  </div>
+</nav>
 <main>
   <header class="hero">
     <h1>La polarimétrie valide une cinétique de pseudo-premier ordre et met en évidence l’effet Hammett-thermique sous HCl concentré</h1>

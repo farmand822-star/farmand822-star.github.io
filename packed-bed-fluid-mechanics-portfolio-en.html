@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="portfolio:id" content="chg2712-reacteur-lit-fixe">
+  <meta name="portfolio:title" content="Hydraulic Design of a Multitubular Catalytic Fixed-Bed Reactor">
+  <meta name="portfolio:discipline" content="Fluid Mechanics">
+  <meta name="portfolio:discipline_en" content="Fluid Mechanics">
+  <meta name="portfolio:course" content="CHG 2712 · uOttawa">
+  <meta name="portfolio:date" content="2025-12">
+  <meta name="portfolio:date_label" content="Fall 2025">
+  <meta name="portfolio:summary" content="End-to-end hydraulic and mechanical sizing of an isothermal liquid-phase catalytic reactor (95% global conversion, 95% recycle): iterative 149-tube bundle optimization, Ergun and Darcy-Weisbach head-loss modelling, Goulds NPE pump selection, and fluidization audit.">
+  <meta name="portfolio:tags" content="Fluid Mechanics, Ergun Equation, Darcy-Weisbach, Centrifugal Pumps, SCH 40 Piping, Fluidization">
+  <meta name="portfolio:metrics" content="149 tubes · ΔP −86%|Pump 1: 4.56 m (Imp. D)|95% conv. · R = 95%">
+  <title>Armand Fankoua · Hydraulic Design of a Multitubular Catalytic Fixed-Bed Reactor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+/* Utilitarian · Fluid Mechanics & Process Design · full-width answer-first hero + 4-KPI strip · PFD → Iterative Reactor Optimization → Piping/Tanks/Pumps → Thermal & Critical Audit → Sources · Space Grotesk + IBM Plex Sans + IBM Plex Mono · Crisp white #FFFFFF + Cobalt/Emerald/Amber · 0px radius · Emphasis: -86% reactor head loss · Signature: Ergun vs pipe head-loss stacked comparison SVG */
+:root {
+  --paper: #FFFFFF;
+  --ink: #0F172A;
+  --ink2: #334155;
+  --mute: #475569;
+  --hair: #CBD5E1;
+  --accent: #0284C7;
+  --accent-text: #075985;
+  --accent-2: #059669;
+  --accent-2-text: #065F46;
+  --warn-text: #92400E;
+  --pad-x: clamp(24px, 10.4vw, 112px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+body {
+  margin: 0;
+  padding: 28px var(--pad-x) 88px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.62;
+}
+a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+a:hover { color: var(--ink); }
+
+.top-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  margin-bottom: 36px;
+  border-bottom: 1px solid var(--hair);
+  font-size: 14px;
+}
+.top-nav a { text-decoration: none; font-weight: 500; }
+.top-nav .lang-switch { display: flex; gap: 12px; font-family: "IBM Plex Mono", monospace; font-size: 13px; }
+.top-nav .lang-switch .active { color: var(--ink); font-weight: 600; border-bottom: 2px solid var(--accent-text); padding-bottom: 2px; }
+
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }
+.sec-s { margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--hair); }
+.measure { max-width: 66ch; }
+
+h1 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(34px, 4.1vw, 48px);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  margin: 0 0 18px;
+  color: var(--ink);
+  max-width: 36ch;
+  text-wrap: pretty;
+}
+.deck { font-size: 17px; line-height: 1.58; color: var(--ink2); margin: 0 0 14px; max-width: 66ch; }
+.byline { font-size: 14px; color: var(--mute); margin: 0; }
+
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 2px solid var(--ink);
+}
+.kpi-val {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.kpi-val.ok { color: var(--accent-2-text); }
+.kpi-val.warn { color: var(--warn-text); }
+.kpi-desc { font-size: 13.5px; color: var(--mute); margin-top: 6px; line-height: 1.4; }
+
+h2 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(24px, 2.5vw, 31px);
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+p { margin: 0 0 16px; color: var(--ink2); }
+.split-left { grid-column: 1 / 5; }
+.split-right { grid-column: 5 / 13; }
+.full { grid-column: 1 / -1; }
+
+figure { margin: 28px 0 12px; padding: 0; }
+.fig-title {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 0 0 14px;
+  text-wrap: pretty;
+}
+figcaption { font-size: 13px; color: var(--mute); margin-top: 10px; line-height: 1.45; }
+svg .mark { transition: opacity 0.15s ease; }
+svg:hover .mark:not(:hover) { opacity: 0.65; }
+
+.table-wrap { overflow-x: auto; margin: 24px 0 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+thead th {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: left;
+  color: var(--ink);
+  padding: 10px 12px 10px 0;
+  border-bottom: 2px solid var(--ink);
+  vertical-align: bottom;
+}
+tbody td {
+  padding: 11px 12px 11px 0;
+  border-bottom: 1px solid var(--hair);
+  color: var(--ink2);
+  vertical-align: top;
+}
+td.num, th.num { text-align: right; font-family: "IBM Plex Mono", monospace; font-size: 13.5px; }
+td.num { white-space: nowrap; color: var(--ink); }
+td.ok { color: var(--accent-2-text); font-weight: 600; }
+td.warn { color: var(--warn-text); font-weight: 600; }
+
+blockquote.verdict {
+  margin: 26px 0;
+  padding: 4px 0 4px 24px;
+  border-left: 3px solid var(--accent-text);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(20px, 2.1vw, 25px);
+  line-height: 1.35;
+  color: var(--ink);
+  max-width: 56ch;
+}
+blockquote.verdict span { color: var(--accent-text); font-weight: 700; }
+
+.eq {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13.5px;
+  color: var(--ink);
+  padding: 10px 0 10px 18px;
+  border-left: 2px solid var(--accent);
+  margin: 16px 0;
+}
+
+ol.refs { padding-left: 20px; margin: 12px 0 0; }
+ol.refs li { margin-bottom: 10px; font-size: 14.5px; color: var(--ink2); line-height: 1.5; }
+
+@media screen and (max-width: 820px) {
+  .split-left, .split-right { grid-column: 1 / -1; }
+  .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  *:not(.img-wrap) { overflow: visible !important; }
+  * { white-space: normal !important; }
+  section, .sec, .sec-s { margin-top: 32px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child), .kpi-strip { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+  .top-nav { display: none; }
+}
+</style>
+</head>
+<body>
+  <nav class="top-nav" aria-label="Navigation">
+    <a href="index.html">← Portfolio · Armand Fankoua</a>
+    <div class="lang-switch">
+      <a href="reacteur-lit-fixe-fluides-portfolio.html">FR</a>
+      <span class="active">EN</span>
+    </div>
+  </nav>
+
+  <main>
+    <header>
+      <h1>Doubling the bundle to 149 tubes cuts bed head loss by 86% and brings Pump 1 on curve</h1>
+      <p class="deck">Hydraulic, mechanical, and thermal sizing of a multitubular catalytic fixed-bed reactor (exothermic liquid-phase A → B, 95% global conversion at 95% recycle): stream balances, stainless steel SCH 40 piping, holdup tanks, fluidization safety check, and Goulds NPE centrifugal pump selection.</p>
+      <p class="byline">Team project (CHG 2712, University of Ottawa, Fall 2025) · Armand Fankoua — lead author for tank and piping sizing, co-lead on results and stream mass balances.</p>
+
+      <div class="kpi-strip">
+        <div>
+          <div class="kpi-val ok">−86%</div>
+          <div class="kpi-desc">Packed bed + mesh head loss reduction (12.07 m → 1.69 m) by lowering <em>u</em><sub>s</sub> from 0.10 to 0.05 m/s</div>
+        </div>
+        <div>
+          <div class="kpi-val">149 tubes</div>
+          <div class="kpi-desc">2.5" OD · 20 BWG (<em>D</em><sub>i</sub> = 61.72 mm), <em>L</em><sub>bed</sub> = 0.694 m, shell <em>D</em> = 1.75 m</div>
+        </div>
+        <div>
+          <div class="kpi-val">4.56 m</div>
+          <div class="kpi-desc">Pump 1 total dynamic head at 4 m³/h → Goulds NPE 1×1¼-6, Impeller D (4¾")</div>
+        </div>
+        <div>
+          <div class="kpi-val warn">1.76 × U<sub>mf</sub></div>
+          <div class="kpi-desc"><em>u</em><sub>s</sub> = 0.050 m/s &gt; <em>U</em><sub>mf</sub> = 0.0284 m/s: pellets fluidize if the downstream screen fails</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="sec-s grid">
+      <div class="split-left">
+        <h2>Stream balances and proof of constant volumetric flow</h2>
+      </div>
+      <div class="split-right measure">
+        <p>The upflow reactor operates isothermally at 298 K on a 4.00 m³/h fresh feed (4.5 vol% reactant A in solvent S). Achieving 95% global conversion with 95% volumetric recycle (<em>Q</em>₄ = 0.95 <em>Q</em>₃) drives an internal reactor flow of <em>Q</em>₂ = <em>Q</em>₃ = 80.0 m³/h and <em>Q</em>₄ = 76.0 m³/h. Reactant A drops from <em>n</em><sub>A,1</sub> = 1.9269 kmol/h to <em>n</em><sub>A,5</sub> = 0.09635 kmol/h, fixing single-pass conversion at <em>X</em><sub>s</sub> = 48.72%, reaction time at <em>t</em><sub>r</sub> = (1/0.12)·ln(1/(1 − 0.4872)) = 5.565 s, and total catalyst bed volume at <em>V</em><sub>bed</sub> = 0.3092 m³ (bed voidage <em>ε</em><sub>bed</sub> = 0.40).</p>
+        <p>Converting 1.8306 kmol/h of A (<em>ρ</em><sub>A</sub> = 835 kg/m³) into B (<em>ρ</em><sub>B</sub> = 865 kg/m³, identical molar mass 78 kg/kmol) yields an exact volumetric contraction of Δ<em>Q</em> = −0.00593 m³/h — just −0.15% of <em>Q</em>₁ and −0.0074% of <em>Q</em>₂, validating the constant-flow residence-time formulation.</p>
+      </div>
+      <div class="full">
+        <figure>
+          <p class="fig-title">A 95% recycle loop multiplies internal reactor flow twentyfold over fresh feed</p>
+          <svg viewBox="0 0 700 340" width="100%" role="img" aria-label="Multitubular Bed PFD">
+  <defs>
+    <marker id="ar-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#075985"/>
+    </marker>
+    <marker id="ar-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <!-- Tank 1 -->
+  <g class="mark">
+    <title>Tank 1 (Feed): V_T = 6.275 m³, 85% fill, 80 min retention</title>
+    <rect x="18" y="138" width="108" height="94" rx="4" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.8"/>
+    <line x1="18" y1="156" x2="126" y2="156" stroke="#0284C7" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="72" y="182" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">Tank 1 (Feed)</text>
+    <text x="72" y="202" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#475569">D=1.32 m · H=4.61 m</text>
+  </g>
+
+  <!-- Pump 1 -->
+  <g class="mark">
+    <title>Pump 1: Goulds NPE 1×1¼-6, Impeller D (4¾")</title>
+    <circle cx="164" cy="212" r="18" fill="#FFFFFF" stroke="#059669" stroke-width="2.2"/>
+    <text x="164" y="216" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#065F46">P1</text>
+    <text x="164" y="248" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12.5" font-weight="600" fill="#065F46">Pump 1</text>
+    <text x="164" y="264" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#475569">4 m³/h · 4.56 m</text>
+  </g>
+
+  <!-- Stream 1 -->
+  <line x1="126" y1="212" x2="146" y2="212" stroke="#075985" stroke-width="2"/>
+  <line x1="182" y1="212" x2="314" y2="212" stroke="#075985" stroke-width="2.2" marker-end="url(#ar-b)"/>
+  <text x="248" y="200" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#075985">1 · 1" SCH 40 (10.64 m)</text>
+
+  <!-- Reactor -->
+  <g class="mark">
+    <title>Multitubular Bed: 149 tubes, V_bed = 0.309 m³, X_s = 48.7%, X_glob = 95%</title>
+    <rect x="336" y="122" width="154" height="122" rx="4" fill="#F8FAFC" stroke="#075985" stroke-width="2.2"/>
+    <line x1="354" y1="138" x2="354" y2="228" stroke="#CBD5E1" stroke-width="1.5"/>
+    <line x1="472" y1="138" x2="472" y2="228" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="413" y="164" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Multitubular Bed</text>
+    <text x="413" y="186" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#075985">149 tubes · 2.5" BWG 20</text>
+    <text x="413" y="206" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#475569">D=1.75 m · L=0.994 m</text>
+  </g>
+
+  <!-- Upflow entry into reactor bottom (Stream 2) -->
+  <polyline points="320,212 320,268 413,268 413,250" fill="none" stroke="#075985" stroke-width="2.2" marker-end="url(#ar-b)"/>
+  <text x="368" y="286" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#075985">2 · 80 m³/h</text>
+
+  <!-- Outlet from reactor top (Stream 3 -> split to 4 and 5) -->
+  <line x1="413" y1="122" x2="413" y2="70" stroke="#075985" stroke-width="2.2"/>
+  <circle cx="413" cy="70" r="4" fill="#075985"/>
+
+  <!-- Recycle Stream 4 with Pump 2 -->
+  <polyline points="413,70 320,70 320,206" fill="none" stroke="#059669" stroke-width="2.4" marker-end="url(#ar-g)"/>
+  <g class="mark">
+    <title>Pump 2 (1.82 m): Q_4 = 76 m³/h, H_P2 = 1.82 m</title>
+    <circle cx="366" cy="70" r="16" fill="#FFFFFF" stroke="#059669" stroke-width="2.2"/>
+    <text x="366" y="74" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#065F46">P2</text>
+  </g>
+  <text x="366" y="30" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12.5" font-weight="700" fill="#065F46">4 · 95% Recycle · 76 m³/h · 4" SCH 40 (1.99 m)</text>
+  <text x="366" y="48" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#475569">Pump 2 (1.82 m)</text>
+
+  <!-- Product Stream 5 to Tank 2 -->
+  <polyline points="413,70 532,70 532,185 568,185" fill="none" stroke="#075985" stroke-width="2.2" marker-end="url(#ar-b)"/>
+  <text x="536" y="58" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#075985">5 · 1" SCH 40 (9.94 m)</text>
+
+  <!-- Tank 2 -->
+  <g class="mark">
+    <title>Tank 2 (Prod.): V_T = 6.275 m³, 95% global conversion A → B</title>
+    <rect x="574" y="138" width="108" height="94" rx="4" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.8"/>
+    <line x1="574" y1="156" x2="682" y2="156" stroke="#0284C7" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="628" y="182" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">Tank 2 (Prod.)</text>
+    <text x="628" y="202" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#475569">D=1.32 m · H=4.61 m</text>
+  </g>
+
+  <!-- Footer heat duty -->
+  <line x1="18" y1="308" x2="682" y2="308" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="18" y="328" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#475569">Heat removed: 1,067.8 kJ/min (17.8 kW)</text>
+</svg>
+          <figcaption>Sized process flowsheet (streams 1–5, stainless steel SCH 40 piping, gate valves on streams 1, 4, and 5). All streams operate at 298 K with atmospheric open retention tanks.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sec-s">
+      <h2>Iterative multitubular bundle optimization and fluidization check</h2>
+      <p class="measure">Three hydrodynamic constraints govern bundle sizing: non-turbulent packed-bed flow (<em>Re</em><sub>pm</sub> &lt; 1,000, setting <em>v</em><sub>max</sub> = 0.216 m/s), <em>D</em><sub>i</sub> / <em>d</em><sub>p</sub> ≥ 20 to prevent wall channeling (<em>D</em><sub>i</sub> ≥ 50 mm for 2.5 mm pellets), and <em>L</em><sub>bed</sub> / <em>D</em><sub>i</sub> &gt; 10 for plug-flow validity. Iteration 1 at <em>u</em><sub>s</sub> ≈ 0.10 m/s (75 tubes of 2.5" OD 20 BWG, <em>L</em><sub>bed</sub> = 1.378 m) satisfied all three constraints but produced 12.07 m of bed + mesh head loss, pushing Pump 1 total head to 15.86 m — well above the 1,750 RPM Goulds NPE curve ceiling.</p>
+      <p class="measure">Halving superficial velocity to <em>u</em><sub>s</sub> = 0.0499 m/s (149 tubes on a 127 mm square pitch, <em>N</em><sub>d</sub> = 62.0 tubes/m²) preserves catalyst volume (0.309 m³) while halving bed length (0.694 m) and cutting bed head loss sevenfold (to 1.69 m). Solving Ergun’s equation at incipient fluidization (<em>ρ</em><sub>p</sub> = 2,000 kg/m³) gives <em>U</em><sub>mf</sub> = 0.0284 m/s: because superficial velocity <em>u</em><sub>s</sub> = 0.0499 m/s exceeds <em>U</em><sub>mf</sub> by 1.76×, pellets will fluidize if the downstream retaining screen fails.</p>
+
+      <figure>
+        <p class="fig-title">Lowering u<sub>s</sub> to 0.05 m/s brings Pump 1 onto the Goulds NPE curve, and 1¼" pipes cut head to 2.58 m</p>
+        <svg viewBox="0 0 680 340" width="100%" role="img" aria-label="Total dynamic head required for Pump 1 at 4 m³/h (meters of liquid)">
+  <!-- Legend -->
+  <rect x="178" y="8" width="12" height="12" fill="#059669"/>
+  <text x="196" y="19" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#334155">Packed bed + meshes (Ergun)</text>
+  <rect x="383" y="8" width="12" height="12" fill="#334155"/>
+  <text x="401" y="19" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#334155">Pipe 1 (feed)</text>
+  <rect x="543" y="8" width="12" height="12" fill="#94A3B8"/>
+  <text x="561" y="19" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#334155">Pipe 5 (discharge)</text>
+
+  <line x1="178.0" y1="54" x2="178.0" y2="262" stroke="#E2E8F0" stroke-width="1"/><text x="178.0" y="284" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0 m</text><line x1="248.3" y1="54" x2="248.3" y2="262" stroke="#E2E8F0" stroke-width="1"/><text x="248.3" y="284" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">3 m</text><line x1="318.7" y1="54" x2="318.7" y2="262" stroke="#E2E8F0" stroke-width="1"/><text x="318.7" y="284" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">6 m</text><line x1="389.0" y1="54" x2="389.0" y2="262" stroke="#E2E8F0" stroke-width="1"/><text x="389.0" y="284" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">9 m</text><line x1="459.3" y1="54" x2="459.3" y2="262" stroke="#E2E8F0" stroke-width="1"/><text x="459.3" y="284" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">12 m</text><line x1="529.7" y1="54" x2="529.7" y2="262" stroke="#E2E8F0" stroke-width="1"/><text x="529.7" y="284" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">15 m</text><line x1="600.0" y1="54" x2="600.0" y2="262" stroke="#E2E8F0" stroke-width="1"/><text x="600.0" y="284" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">18 m</text>
+  
+  <line x1="323.4" y1="54" x2="323.4" y2="262" stroke="#059669" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="323.4" y="44" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#065F46">Imp. D (6.2 m)</text>
+  <line x1="447.6" y1="54" x2="447.6" y2="262" stroke="#92400E" stroke-width="1.6" stroke-dasharray="5 3"/>
+  <text x="447.6" y="44" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#92400E">Goulds NPE ceiling (11.5 m)</text>
+  <line x1="178" y1="54" x2="178" y2="262" stroke="#0F172A" stroke-width="1.2"/>
+  <line x1="178" y1="262" x2="600" y2="262" stroke="#0F172A" stroke-width="1.2"/>
+  
+  <g class="mark">
+    <title>Iteration 1 (75 tubes): Bed=12.07 m, Pipe 1=1.48 m, Pipe 5=2.31 m (Total 15.86 m)</title>
+    <text x="166" y="98" text-anchor="end" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="600" fill="#0F172A">Iteration 1 (75 tubes)</text>
+    <rect x="178" y="76" width="283.0" height="34" fill="#D97706"/>
+    <rect x="461.0" y="76" width="34.7" height="34" fill="#334155"/>
+    <rect x="495.7" y="76" width="54.2" height="34" fill="#94A3B8"/>
+    <text x="557.8" y="98" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#0F172A">15.86 m (exceeds curve)</text>
+  </g>
+  <g class="mark">
+    <title>Final design (149 tubes): Bed=1.69 m, Pipe 1=1.48 m, Pipe 5=1.38 m (Total 4.56 m)</title>
+    <text x="166" y="166" text-anchor="end" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="600" fill="#0F172A">Final design (149 tubes)</text>
+    <rect x="178" y="144" width="39.6" height="34" fill="#059669"/>
+    <rect x="217.6" y="144" width="34.7" height="34" fill="#334155"/>
+    <rect x="252.3" y="144" width="32.4" height="34" fill="#94A3B8"/>
+    <text x="292.7" y="166" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#0F172A">4.56 m (Impeller D)</text>
+  </g>
+  <g class="mark">
+    <title>1¼" SCH 40 pipe upgrade: Bed=1.69 m, Pipe 1=0.52 m, Pipe 5=0.37 m (Total 2.58 m)</title>
+    <text x="166" y="234" text-anchor="end" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="600" fill="#0F172A">1¼" SCH 40 pipe upgrade</text>
+    <rect x="178" y="212" width="39.6" height="34" fill="#0284C7"/>
+    <rect x="217.6" y="212" width="12.2" height="34" fill="#334155"/>
+    <rect x="229.8" y="212" width="8.7" height="34" fill="#94A3B8"/>
+    <text x="246.5" y="234" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#0F172A">2.58 m (Impeller E/F)</text>
+  </g>
+
+  <text x="389.0" y="322" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13.5" fill="#475569">Total dynamic head required for Pump 1 at 4 m³/h (meters of liquid)</text>
+</svg>
+        <figcaption>Total dynamic head breakdown for Pump 1 at 4 m³/h (Ergun + 20% screen allowance, Darcy-Weisbach with stainless steel roughness ε = 1.5 × 10⁻⁶ m and K<sub>L</sub> = 0.13 per gate valve).</figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Reactor parameter</th>
+              <th class="num">Iteration 1 (rejected)</th>
+              <th class="num">Final design</th>
+              <th>Constraint / Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Superficial velocity <em>u</em><sub>s</sub> (m/s)</td>
+              <td class="num">0.0990</td>
+              <td class="num ok">0.0499</td>
+              <td>&lt; 0.216 m/s · <em>Re</em><sub>pm</sub> = 230.3 &lt; 1,000</td>
+            </tr>
+            <tr>
+              <td>Tube count (2.5" OD · 20 BWG, <em>D</em><sub>i</sub> = 61.72 mm)</td>
+              <td class="num">75</td>
+              <td class="num ok">149</td>
+              <td><em>D</em><sub>i</sub> / <em>d</em><sub>p</sub> = 24.7 ≥ 20</td>
+            </tr>
+            <tr>
+              <td>Bed length <em>L</em><sub>bed</sub> / Shell length <em>L</em><sub>vessel</sub> (m)</td>
+              <td class="num">1.378 / 1.678</td>
+              <td class="num ok">0.694 / 0.994</td>
+              <td><em>L</em><sub>bed</sub> / <em>D</em><sub>i</sub> = 11.24 &gt; 10 (plug flow)</td>
+            </tr>
+            <tr>
+              <td>Reactor shell inner diameter <em>D</em><sub>vessel</sub> (m)</td>
+              <td class="num">1.241</td>
+              <td class="num">1.749</td>
+              <td>Square pitch <em>L</em><sub>h</sub> = 2 <em>D</em><sub>o</sub> = 127 mm</td>
+            </tr>
+            <tr>
+              <td>Bed + 20% screen pressure drop (kPa / m)</td>
+              <td class="num warn">105.0 / 12.07</td>
+              <td class="num ok">14.72 / 1.69</td>
+              <td>−86% · Compatible with Goulds NPE</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sec-s">
+      <h2>Piping, retention tanks, and centrifugal pump selection</h2>
+      <p class="measure">Retention tanks 1 and 2 (80 min holdup at 4 m³/h, 85% fill level, <em>H</em>/<em>D</em> = 3.5) require <em>V</em><sub>L</sub> = 5.333 m³ liquid volume and <em>V</em><sub>T</sub> = 6.275 m³ total capacity, yielding <em>D</em> = 1.317 m and <em>H</em> = 4.608 m. Using a 2.0 m/s economic velocity target for the 887 kg/m³ solvent, stainless steel SCH 40 lines were sized via Darcy-Weisbach (Moody correlation) plus gate-valve minor losses (<em>K</em><sub>L</sub> = 0.13).</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Equipment / Stream</th>
+              <th>Selected specification</th>
+              <th class="num">Flow (m³/h)</th>
+              <th class="num">Velocity (m/s)</th>
+              <th class="num">Re</th>
+              <th class="num">Loss / Head (m)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Pipe 1 (feed)</td>
+              <td>1" SCH 40 (<em>D</em><sub>i</sub> = 26.64 mm) · <em>L</em> = 10.64 m</td>
+              <td class="num">4.0</td>
+              <td class="num">2.00</td>
+              <td class="num">98,300</td>
+              <td class="num">1.48</td>
+            </tr>
+            <tr>
+              <td>Pipe 5 (product)</td>
+              <td>1" SCH 40 (<em>D</em><sub>i</sub> = 26.64 mm) · <em>L</em> = 9.94 m</td>
+              <td class="num">4.0</td>
+              <td class="num">2.00</td>
+              <td class="num">98,300</td>
+              <td class="num">1.38</td>
+            </tr>
+            <tr>
+              <td>Pipe 4 (recycle)</td>
+              <td>4" SCH 40 (<em>D</em><sub>i</sub> = 102.26 mm) · <em>L</em> = 1.99 m</td>
+              <td class="num">76.0</td>
+              <td class="num">2.57</td>
+              <td class="num">485,700</td>
+              <td class="num">0.13</td>
+            </tr>
+            <tr>
+              <td>Pump 1 (feed)</td>
+              <td>Goulds NPE 1×1¼-6 (1,750 RPM) · Impeller D (4¾")</td>
+              <td class="num">4.0</td>
+              <td class="num">—</td>
+              <td class="num">—</td>
+              <td class="num ok">4.56 (avail. ~6.2)</td>
+            </tr>
+            <tr>
+              <td>Pump 2 (recycle)</td>
+              <td>High-flow / low-head industrial centrifugal pump</td>
+              <td class="num">76.0</td>
+              <td class="num">—</td>
+              <td class="num">—</td>
+              <td class="num warn">1.82 (off NPE)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sec-s">
+      <h2>Thermal stability and critical engineering audit</h2>
+      <blockquote class="verdict">Adiabatic temperature rise is only <span>0.22 K per pass</span> under 95% recycle, yet reaches <span>4.35 K at adiabatic steady state</span> across the closed loop — still well clear of thermal runaway.</blockquote>
+
+      <p class="measure">The exothermic reaction (Δ<em>H</em><sub>r</sub> = −35,000 kJ/kmol A) releases <em>Q</em><sub>G</sub> = 1,067.8 kJ/min (17.80 kW). Absorbed by the 80 m³/h reactor stream (<em>ṁ</em>₂ = 70,960 kg/h, <em>C</em><sub>p,S</sub> = 4.153 kJ/(kg·K)), the single-pass adiabatic rise is 0.217 K. However, if cooling fails permanently, all 17.80 kW must exit through the 4 m³/h net product stream (20× smaller), raising steady-state loop temperature by 4.35 K — confirming inherent thermal safety at 4.5 vol% feed while warranting a cooling-loss interlock.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Technical audit item</th>
+              <th>Finding and correction</th>
+              <th>Design impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Fluidization basis (<em>u</em><sub>s</sub> vs <em>u</em><sub>int</sub>)</td>
+              <td><em>U</em><sub>mf</sub> = 0.0284 m/s is a superficial velocity and must be compared to <em>u</em><sub>s</sub> = 0.0499 m/s (not interstitial 0.125 m/s)</td>
+              <td>Verdict holds (<em>u</em><sub>s</sub> = 1.76 <em>U</em><sub>mf</sub>): redundant downstream retaining mesh recommended</td>
+            </tr>
+            <tr>
+              <td>Closed-loop adiabatic heat balance</td>
+              <td>Distinguish single-pass Δ<em>T</em><sub>ad</sub> (0.22 K on 80 m³/h) from steady-state loop Δ<em>T</em><sub>ad</sub> (4.35 K on 4 m³/h)</td>
+              <td>No thermal runaway, though prolonged cooling loss would drift conversion slightly</td>
+            </tr>
+            <tr>
+              <td>Pipe 1 &amp; 5 upgrade (1" → 1¼")</td>
+              <td>Stepping up to 1¼" SCH 40 (<em>D</em><sub>i</sub> = 35.05 mm) cuts pipe friction from 2.86 m to 0.89 m and <em>H</em><sub>P1</sub> to 2.58 m</td>
+              <td>Enables smaller Impeller E or F and eliminates ~1.7 m of control-valve throttling loss</td>
+            </tr>
+            <tr>
+              <td>Pump 2 NPSH &amp; model consistency</td>
+              <td>Corrected pump designation (1×1¼-6) and flagged NPSH verification on the 76 m³/h recycle pump</td>
+              <td>Prevents cavitation in high-flow, low-head (1.82 m) closed-loop service</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sec-s">
+      <h2>References</h2>
+      <ol class="refs">
+        <li>Ergun, S. (1952). Fluid flow through packed columns. <em>Chemical Engineering Progress</em>, 48(2), 89–94.</li>
+        <li>ANSI/ASME B36.19M. <em>Stainless Steel Pipe — Dimensions, Capacities, and Weights (Schedule 40S)</em>.</li>
+        <li>Precision Engineered Products (2025). <em>BWG Tube Sizing Chart</em>. <a href="https://usaindustries.com/tube-plugs/bwg-tube-size-chart/" target="_blank" rel="noopener noreferrer">usaindustries.com/tube-plugs/bwg-tube-size-chart</a></li>
+        <li>Goulds Water Technology / Xylem. <em>Model NPE 1ST (Size 1 × 1¼-6) Centrifugal Pump Performance Curves, 60 Hz, 1750 RPM</em> (Curve CN0233R00).</li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>

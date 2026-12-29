@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="portfolio:id" content="chg2714-stockage-nucleaire">
+<meta name="portfolio:title" content="Passive Thermal Design of a Dry-Cask Spent Nuclear Fuel Storage System">
+<meta name="portfolio:discipline" content="Chemical Engineering">
+<meta name="portfolio:discipline_fr" content="Génie chimique">
+<meta name="portfolio:course" content="CHG 2714 · uOttawa">
+<meta name="portfolio:date" content="2026-04">
+<meta name="portfolio:date_label" content="Winter 2026">
+<meta name="portfolio:summary" content="Passive air-cooled thermal design for 200 m³ of radioactive waste (1.6 kW/m³) on a 40 m × 20 m plot: multi-layer radial conduction, annular concrete fins via Bessel I/K functions, Excel Solver optimization (C1 vs C2), and CNSC/IAEA compliance.">
+<meta name="portfolio:tags" content="Heat Transfer, Annular Fins, Bessel Functions, Excel Solver, CNSC Nuclear Safety">
+<meta name="portfolio:metrics" content="T_core = 233.0 °C (67 °C margin)|63 casks · 200 m³|η_o = 0.730">
+<title>Armand Fankoua · Passive Thermal Design of a Dry-Cask Spent Nuclear Fuel Storage System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Utilitarian · Chemical Engineering Heat Transfer Portfolio · Answer-first compact hero with 3-metric strip ·
+   Section order: Hero/KPIs → Thermal Resistance Stack & Model → Design Comparison Table → Site Layout Schematic → Regulatory & Engineering Audit → Competencies → References ·
+   Fonts: Space Grotesk + IBM Plex Sans + IBM Plex Mono · Palette: Crisp White (#FFFFFF) + Cobalt (#075985/#0284C7) + Emerald (#065F46/#059669) + Amber (#92400E/#D97706) ·
+   Image radius: 0 · Emphasis moment: Headline + 3-metric inline KPI strip · Signature element: Thermal Resistance Stack SVG · Chart types: Stacked Horizontal Bar SVG, To-Scale Plot Layout SVG */
+
+:root {
+  --paper: #FFFFFF;
+  --ink: #0F172A;
+  --ink2: #334155;
+  --mute: #475569;
+  --hair: #CBD5E1;
+  --accent: #0284C7;
+  --accent-text: #075985;
+  --accent-2: #059669;
+  --accent-2-text: #065F46;
+  --pad-x: clamp(24px, 10.4vw, 112px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  padding: 44px var(--pad-x) 84px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.back-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 18px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--hair);
+  font-size: 0.9rem;
+}
+
+.back-nav a {
+  color: var(--accent-text);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.back-nav a:hover { text-decoration: underline; }
+
+h1, h2, h3 {
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+h1 {
+  font-size: clamp(2.05rem, 3.8vw, 3.05rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  margin: 0 0 14px 0;
+  max-width: 24ch;
+}
+
+.deck {
+  font-size: 1.06rem;
+  color: var(--ink2);
+  max-width: 68ch;
+  margin: 0 0 28px 0;
+}
+
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px 28px;
+  padding: 20px 0;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--hair);
+}
+
+.kpi-val {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 600;
+  color: var(--accent-text);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.kpi-val.good { color: var(--accent-2-text); }
+.kpi-val.warn { color: #92400E; }
+
+.kpi-lbl {
+  margin-top: 6px;
+  font-size: 0.88rem;
+  color: var(--ink2);
+}
+
+.sec-s {
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hair);
+}
+
+h2 {
+  font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin: 0 0 14px 0;
+}
+
+h3 {
+  font-size: 1.08rem;
+  line-height: 1.3;
+  margin: 0 0 8px 0;
+}
+
+p {
+  margin: 0 0 14px 0;
+  max-width: 68ch;
+  color: var(--ink2);
+}
+
+.eq-line {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.92rem;
+  color: var(--ink);
+  border-left: 3px solid var(--accent);
+  padding: 8px 14px;
+  margin: 16px 0;
+  max-width: 68ch;
+}
+
+figure {
+  margin: 26px 0;
+}
+
+.fig-title {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.22rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 0 0 10px 0;
+  max-width: 64ch;
+}
+
+figcaption {
+  margin-top: 8px;
+  font-size: 0.84rem;
+  color: var(--mute);
+  max-width: 72ch;
+}
+
+svg .pt { transition: opacity 0.15s ease; }
+svg:hover .pt { opacity: 0.65; }
+svg .pt:hover { opacity: 1; }
+
+.table-wrap {
+  overflow-x: auto;
+  margin: 20px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+th {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: left;
+  color: var(--ink);
+  padding: 10px 10px 10px 0;
+  border-bottom: 2px solid var(--ink);
+  vertical-align: bottom;
+}
+
+td {
+  padding: 9px 10px 9px 0;
+  border-bottom: 1px solid var(--hair);
+  color: var(--ink2);
+  vertical-align: top;
+}
+
+td.num, th.num {
+  text-align: right;
+  font-family: "IBM Plex Mono", monospace;
+  white-space: nowrap;
+}
+
+.split-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 36px;
+  margin-top: 16px;
+}
+
+.col-rule {
+  border-top: 1px solid var(--hair);
+  padding-top: 14px;
+}
+
+.cols-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px 28px;
+  margin-top: 16px;
+}
+
+.pull-quote {
+  margin: 24px 0;
+  padding: 14px 0 14px 20px;
+  border-left: 3px solid var(--accent-2);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--ink);
+  max-width: 64ch;
+}
+
+ol.refs {
+  margin: 12px 0 0 0;
+  padding-left: 22px;
+  max-width: 72ch;
+}
+
+ol.refs li {
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  color: var(--ink2);
+}
+
+a { color: var(--accent-text); }
+
+@media screen and (max-width: 760px) {
+  .kpi-strip, .split-2, .cols-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  .back-nav { display: none !important; }
+  *:not(.img-wrap) { overflow: visible !important; }
+  * { white-space: normal !important; }
+  section, .sec, .sec-s { margin-top: 32px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child) { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+}
+
+</style>
+</head>
+<body>
+<nav class="back-nav" aria-label="Navigation">
+  <a href="./index.html">← Back to Armand Fankoua’s Portfolio</a>
+  <a href="./stockage-nucleaire-portfolio.html">Version française →</a>
+</nav>
+
+<main>
+  <header>
+    <h1>Cutting inner cask radius by 21% drops core temperature to 233 °C and secures a 67 °C safety margin</h1>
+    <p class="deck">Team engineering design project (CHG 2714 — Heat Transfer, University of Ottawa, April 2026, with Armand Fankoua): multi-layer radial conduction modeling, modified Bessel-function annular concrete fin efficiency, and Excel Solver optimization to passively store 200 m³ of radioactive waste below 300 °C.</p>
+    <div class="kpi-strip">
+      <div>
+        <div class="kpi-val good">233.0 °C</div>
+        <div class="kpi-lbl">Recommended core temperature (C2) — 67.0 °C margin below 300 °C limit</div>
+      </div>
+      <div>
+        <div class="kpi-val">63 casks</div>
+        <div class="kpi-lbl">201.9 m³ stored · 15 fins/cask · overall surface efficiency η<sub>o</sub> = 0.730</div>
+      </div>
+      <div>
+        <div class="kpi-val warn">−38% ΔT<sub>waste</sub></div>
+        <div class="kpi-lbl">Quadratic core drop from reducing r₁ from 702 mm (C1) to 554 mm (C2)</div>
+      </div>
+    </div>
+  </header>
+
+  <section class="sec-s">
+    <h2>Internal heat conduction inside the waste dominates 59–69% of total temperature rise</h2>
+    <p>In a passive cylindrical dry cask cooled by still ambient air at 60 °C (<em>h</em> = 5 W·m⁻²·K⁻¹, volumetric decay heat <em>q̇</em> = 1,600 W·m⁻³, 50 mm steel liner + 100 mm concrete overpack), core temperature is governed by a series radial thermal resistance network. Annular concrete fin efficiency (<em>t</em> = 20 mm, <em>L</em> = 100 mm, <em>m</em> = 16.67 m⁻¹) was solved analytically using modified Bessel functions I₀, I₁, K₀, and K₁ with corrected tip radius <em>r</em><sub>4c</sub> = <em>r</em>₄ + <em>t</em>/2.</p>
+    <div class="eq-line">T<sub>core</sub> = T<sub>∞</sub> + Q · [ R<sub>conv</sub>(η<sub>o</sub>) + R<sub>concrete</sub> + R<sub>steel</sub> ] + q̇ r₁² / (4 k<sub>waste</sub>) &nbsp;&lt;&nbsp; 300 °C</div>
+    <p>Sensitivity analysis confirms that inner radius <em>r</em>₁ is the dominant design lever: shrinking <em>r</em>₁ by 21% (702 mm → 554 mm) slashes internal waste ΔT<sub>waste</sub> from 164.3 °C to 102.3 °C (−38%). Conversely, adding 25 extra concrete fins (η<sub>f</sub> ≈ 0.50) in Design 1 yields diminishing convective returns while creating heavy reliance on fin integrity (60.7% of total heat rejection vs 37.0% in Design 2).</p>
+
+    <figure>
+      <div class="fig-title">Design 2 locks in a 67 °C safety buffer while Design 1 sits 0.6 °C below the 300 °C ceiling</div>
+      <svg viewBox="0 0 700 290" width="100%" role="img" aria-label="Cumulative radial waste core temperature (°C)"><rect x="140" y="8" width="12" height="12" fill="#64748B"/><text x="157" y="18" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#334155">Ambient air (T∞)</text><rect x="270" y="8" width="12" height="12" fill="#0284C7"/><text x="287" y="18" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#334155">Convection (ΔT_conv)</text><rect x="400" y="8" width="12" height="12" fill="#0F766E"/><text x="417" y="18" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#334155">Wall conduction</text><rect x="530" y="8" width="12" height="12" fill="#D97706"/><text x="547" y="18" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#334155">Waste core (ΔT_waste)</text><line x1="140.0" y1="42" x2="140.0" y2="228" stroke="#E2E8F0" stroke-width="1"/><text x="140.0" y="248" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0 °C</text><line x1="234.5" y1="42" x2="234.5" y2="228" stroke="#E2E8F0" stroke-width="1"/><text x="234.5" y="248" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">60 °C</text><line x1="329.0" y1="42" x2="329.0" y2="228" stroke="#E2E8F0" stroke-width="1"/><text x="329.0" y="248" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">120 °C</text><line x1="423.5" y1="42" x2="423.5" y2="228" stroke="#E2E8F0" stroke-width="1"/><text x="423.5" y="248" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">180 °C</text><line x1="518.0" y1="42" x2="518.0" y2="228" stroke="#E2E8F0" stroke-width="1"/><text x="518.0" y="248" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">240 °C</text><line x1="612.5" y1="42" x2="612.5" y2="228" stroke="#E2E8F0" stroke-width="1"/><text x="612.5" y="248" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">300 °C</text><line x1="612.5" y1="36" x2="612.5" y2="230" stroke="#B91C1C" stroke-width="2" stroke-dasharray="6 4"/><text x="606.5" y="32" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#B91C1C">300 °C Limit</text><text x="128" y="84" text-anchor="end" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Design 1 (C1)</text><text x="128" y="102" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#475569">34 casks · 40 fins</text><g class="pt"><title>Design 1 (C1) — Ambient air (T∞): 60.0 °C</title><rect x="140.0" y="66" width="94.5" height="42" fill="#64748B" stroke="#FFFFFF" stroke-width="1"/><text x="187.2" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#FFFFFF">60°</text></g><g class="pt"><title>Design 1 (C1) — Convection (ΔT_conv): 45.9 °C</title><rect x="234.5" y="66" width="72.3" height="42" fill="#0284C7" stroke="#FFFFFF" stroke-width="1"/><text x="270.6" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#FFFFFF">+46°</text></g><g class="pt"><title>Design 1 (C1) — Wall conduction: 29.2 °C</title><rect x="306.8" y="66" width="46.0" height="42" fill="#0F766E" stroke="#FFFFFF" stroke-width="1"/><text x="329.8" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#FFFFFF">+29°</text></g><g class="pt"><title>Design 1 (C1) — Waste core (ΔT_waste): 164.3 °C</title><rect x="352.8" y="66" width="258.8" height="42" fill="#D97706" stroke="#FFFFFF" stroke-width="1"/><text x="482.2" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#FFFFFF">+164°</text></g><text x="619.6" y="92" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="600" fill="#92400E">299.4 °C</text><text x="128" y="168" text-anchor="end" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Design 2 (C2) ★</text><text x="128" y="186" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#475569">63 casks · 15 fins</text><g class="pt"><title>Design 2 (C2) ★ — Ambient air (T∞): 60.0 °C</title><rect x="140.0" y="150" width="94.5" height="42" fill="#64748B" stroke="#FFFFFF" stroke-width="1"/><text x="187.2" y="176" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#FFFFFF">60°</text></g><g class="pt"><title>Design 2 (C2) ★ — Convection (ΔT_conv): 48.3 °C</title><rect x="234.5" y="150" width="76.1" height="42" fill="#0284C7" stroke="#FFFFFF" stroke-width="1"/><text x="272.5" y="176" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#FFFFFF">+48°</text></g><g class="pt"><title>Design 2 (C2) ★ — Wall conduction: 22.4 °C</title><rect x="310.6" y="150" width="35.3" height="42" fill="#0F766E" stroke="#FFFFFF" stroke-width="1"/></g><g class="pt"><title>Design 2 (C2) ★ — Waste core (ΔT_waste): 102.3 °C</title><rect x="345.9" y="150" width="161.1" height="42" fill="#D97706" stroke="#FFFFFF" stroke-width="1"/><text x="426.4" y="176" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#FFFFFF">+102°</text></g><text x="515.0" y="176" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="600" fill="#065F46">233.0 °C</text><line x1="511.0" y1="202" x2="608.5" y2="202" stroke="#065F46" stroke-width="2"/><text x="559.7" y="218" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#065F46">67.0 °C margin</text><line x1="140" y1="42" x2="140" y2="228" stroke="#0F172A" stroke-width="1.5"/><text x="392.0" y="278" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13.5" fill="#334155">Cumulative radial waste core temperature (°C)</text></svg>
+      <figcaption>Source: CHG 2714 parametric Excel simulator verified via independent Python/SciPy Bessel I/K audit. Hover any segment to inspect exact °C contributions.</figcaption>
+    </figure>
+  </section>
+
+  <section class="sec-s">
+    <h2>Design 1 vs Design 2 trade-off: 17–27% more material buys regulatory-grade safety margin</h2>
+    <p>Two constrained optimization strategies (1 mm dimensional precision, <em>H</em> ≤ 3<em>D</em>, <em>L</em> ≤ 5<em>t</em>, <em>N</em><sub>fins</sub> ≤ 50, fin-free zones 60 cm bottom / 40 cm top) were evaluated side-by-side. Design 1 minimizes cask count (34) at the expense of a negligible 0.6 °C margin; Design 2 increases unit count (63) to deliver robust protection against cladding creep, concrete spalling, and thermal-contact uncertainty.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Parameter / Metric</th>
+            <th class="num">Design 1 (Limit Case)</th>
+            <th class="num">Design 2 (Selected ★)</th>
+            <th class="num">Delta (C2 vs C1)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Inner Diameter × Height</td><td class="num">1,404 × 3,850 mm</td><td class="num">1,108 × 3,324 mm</td><td class="num">−21% D / −14% H</td></tr>
+          <tr><td>Number of Casks (200 m³)</td><td class="num">34 (202.7 m³)</td><td class="num">63 (201.9 m³)</td><td class="num">+85% units</td></tr>
+          <tr><td>Concrete Fins (t = 20, L = 100 mm)</td><td class="num">40 / cask (73.1 mm pitch)</td><td class="num">15 / cask (166.0 mm pitch)</td><td class="num">−62.5% fins/cask</td></tr>
+          <tr><td>Fin Efficiency (η<sub>f</sub>) / Overall (η<sub>o</sub>)</td><td class="num">0.503 / 0.625</td><td class="num">0.500 / 0.730</td><td class="num">+16.8% η<sub>o</sub></td></tr>
+          <tr><td>Core Temperature / Margin (&lt; 300 °C)</td><td class="num">299.4 °C (0.6 °C)</td><td class="num">233.0 °C (67.0 °C)</td><td class="num">−66.4 °C</td></tr>
+          <tr><td>Total Steel / Total Concrete</td><td class="num">29.9 m³ / 81.4 m³</td><td class="num">38.1 m³ / 95.0 m³</td><td class="num">+27% / +17%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec-s">
+    <h2>Site layout on the 40 m × 20 m plot: 63 casks with 9 internal ventilation corridors</h2>
+    <p>With an outer fin-tip diameter of 1.608 m and minimum center-to-center pitch <em>S</em> = 2<em>D</em><sub>outer</sub> = 3.216 m, Design 2’s 12 × 6 square array provides 72 slots across a 37.0 m × 17.7 m footprint. Nine vacant slots are distributed symmetrically across the interior to enhance fresh-air entrainment and mitigate inter-cask thermal build-up.</p>
+
+    <figure>
+      <div class="fig-title">The 12 × 6 square grid houses 63 casks while reserving 9 interior ventilation voids</div>
+      <svg viewBox="0 0 700 364" width="100%" role="img" aria-label="To-scale 40 m × 20 m plot layout (Design 2)"><rect x="78" y="38" width="560" height="280" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.6" stroke-dasharray="6 4"/><text x="358.0" y="24" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="600" fill="#0F172A">40.0 m</text><text x="34" y="178.0" text-anchor="middle" transform="rotate(-90 34 178.0)" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="600" fill="#0F172A">20.0 m</text><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="110.4" cy="65.4" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="110.4" cy="65.4" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="155.4" cy="65.4" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="155.4" cy="65.4" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="200.4" cy="65.4" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="200.4" cy="65.4" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="245.4" cy="65.4" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="245.4" cy="65.4" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="290.5" cy="65.4" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="290.5" cy="65.4" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="335.5" cy="65.4" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="335.5" cy="65.4" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="380.5" cy="65.4" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="380.5" cy="65.4" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="425.5" cy="65.4" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="425.5" cy="65.4" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="470.6" cy="65.4" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="470.6" cy="65.4" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="515.6" cy="65.4" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="515.6" cy="65.4" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="560.6" cy="65.4" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="560.6" cy="65.4" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="605.6" cy="65.4" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="605.6" cy="65.4" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="110.4" cy="110.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="110.4" cy="110.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="155.4" cy="110.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="155.4" cy="110.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="200.4" cy="110.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="200.4" cy="110.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Vacant slot (ventilation)</title><circle cx="245.4" cy="110.5" r="11.3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3 2"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="290.5" cy="110.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="290.5" cy="110.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="335.5" cy="110.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="335.5" cy="110.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="380.5" cy="110.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="380.5" cy="110.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="425.5" cy="110.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="425.5" cy="110.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Vacant slot (ventilation)</title><circle cx="470.6" cy="110.5" r="11.3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3 2"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="515.6" cy="110.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="515.6" cy="110.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="560.6" cy="110.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="560.6" cy="110.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="605.6" cy="110.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="605.6" cy="110.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="110.4" cy="155.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="110.4" cy="155.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="155.4" cy="155.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="155.4" cy="155.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="200.4" cy="155.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="200.4" cy="155.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="245.4" cy="155.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="245.4" cy="155.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="290.5" cy="155.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="290.5" cy="155.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Vacant slot (ventilation)</title><circle cx="335.5" cy="155.5" r="11.3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3 2"/></g><g class="pt"><title>Vacant slot (ventilation)</title><circle cx="380.5" cy="155.5" r="11.3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3 2"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="425.5" cy="155.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="425.5" cy="155.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="470.6" cy="155.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="470.6" cy="155.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="515.6" cy="155.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="515.6" cy="155.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="560.6" cy="155.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="560.6" cy="155.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="605.6" cy="155.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="605.6" cy="155.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="110.4" cy="200.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="110.4" cy="200.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Vacant slot (ventilation)</title><circle cx="155.4" cy="200.5" r="11.3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3 2"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="200.4" cy="200.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="200.4" cy="200.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Vacant slot (ventilation)</title><circle cx="245.4" cy="200.5" r="11.3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3 2"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="290.5" cy="200.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="290.5" cy="200.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="335.5" cy="200.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="335.5" cy="200.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="380.5" cy="200.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="380.5" cy="200.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="425.5" cy="200.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="425.5" cy="200.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Vacant slot (ventilation)</title><circle cx="470.6" cy="200.5" r="11.3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3 2"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="515.6" cy="200.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="515.6" cy="200.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="560.6" cy="200.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="560.6" cy="200.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="605.6" cy="200.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="605.6" cy="200.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="110.4" cy="245.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="110.4" cy="245.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="155.4" cy="245.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="155.4" cy="245.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="200.4" cy="245.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="200.4" cy="245.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="245.4" cy="245.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="245.4" cy="245.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="290.5" cy="245.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="290.5" cy="245.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>Vacant slot (ventilation)</title><circle cx="335.5" cy="245.5" r="11.3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3 2"/></g><g class="pt"><title>Vacant slot (ventilation)</title><circle cx="380.5" cy="245.5" r="11.3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3 2"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="425.5" cy="245.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="425.5" cy="245.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="470.6" cy="245.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="470.6" cy="245.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="515.6" cy="245.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="515.6" cy="245.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="560.6" cy="245.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="560.6" cy="245.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="605.6" cy="245.5" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="605.6" cy="245.5" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="110.4" cy="290.6" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="110.4" cy="290.6" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="155.4" cy="290.6" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="155.4" cy="290.6" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="200.4" cy="290.6" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="200.4" cy="290.6" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="245.4" cy="290.6" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="245.4" cy="290.6" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="290.5" cy="290.6" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="290.5" cy="290.6" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="335.5" cy="290.6" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="335.5" cy="290.6" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="380.5" cy="290.6" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="380.5" cy="290.6" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="425.5" cy="290.6" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="425.5" cy="290.6" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="470.6" cy="290.6" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="470.6" cy="290.6" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="515.6" cy="290.6" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="515.6" cy="290.6" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="560.6" cy="290.6" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="560.6" cy="290.6" r="6.2" fill="#E0F2FE"/></g><g class="pt"><title>C2 Cask (D_outer = 1.608 m, T_core = 233.0 °C)</title><circle cx="605.6" cy="290.6" r="11.3" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><circle cx="605.6" cy="290.6" r="6.2" fill="#E0F2FE"/></g><line x1="110.4" y1="49.4" x2="155.4" y2="49.4" stroke="#065F46" stroke-width="1.6"/><text x="132.9" y="45.4" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#065F46">S = 3.216 m</text><circle cx="88" cy="342" r="7" fill="#0284C7" stroke="#075985" stroke-width="1.2"/><text x="102" y="346" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#334155">63 occupied casks (D_outer = 1.608 m)</text><circle cx="393" cy="342" r="7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3 2"/><text x="407" y="346" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#334155">9 vacant slots (air circulation)</text></svg>
+      <figcaption>To-scale layout of Design 2 on the 40.0 m × 20.0 m parcel (pitch S = 3.216 m, D_outer = 1.608 m). Hover any cask or vacant slot for specifications.</figcaption>
+    </figure>
+  </section>
+
+  <section class="sec-s">
+    <h2>Regulatory alignment &amp; critical engineering audit</h2>
+    <blockquote class="pull-quote">Under CNSC REGDOC-2.11.1 (Volume III) and IAEA SSG-15, a nuclear safety case must bound long-term degradation uncertainties with conservative margins — making Design 1’s 0.6 °C buffer non-compliant in practice.</blockquote>
+
+    <div class="split-2">
+      <div class="col-rule">
+        <h3>Validated conservative assumptions</h3>
+        <p><strong>Still air at 60 °C (h = 5 W·m⁻²·K⁻¹):</strong> extreme bounding scenario exceeding Canadian ambient peaks (35–40 °C) while absorbing solar loading; realistic light wind lowers T<sub>core</sub> by 20–25 °C.</p>
+        <p><strong>Adiabatic ends &amp; neglected radiation:</strong> forcing 100% radial heat rejection without radiative cooling (at T<sub>surf</sub> ≈ 108 °C) ensures calculated core temperatures conservatively exceed real operating values.</p>
+      </div>
+      <div class="col-rule">
+        <h3>Critical audit &amp; refinement roadmap</h3>
+        <p><strong>Boundary-setback sensitivity:</strong> the report’s plot formula places outer cask walls at the fence (72 slots). Enforcing a strict center-to-boundary setback equal to <em>S</em> = 3.216 m on all four edges reduces capacity to 11 × 5 = 55 slots — meeting this strict interpretation would require either slightly expanding the pad (≈ 42 × 23 m for 12 × 6 = 72 strict slots) or shifting to a larger-radius design (~36 casks) with a tighter thermal margin.</p>
+        <p><strong>Next-phase modeling:</strong> incorporate steel/concrete contact resistance, natural-convection correlations (Churchill-Chu), and inter-cask radiative view factors via CFD.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-s">
+    <h2>Demonstrated chemical engineering competencies</h2>
+    <div class="cols-3">
+      <div class="col-rule">
+        <h3>Analytical Heat Transfer</h3>
+        <p>Cylindrical conduction with internal heat generation, annular fin modeling via modified Bessel I/K functions, thermal resistance networks, and parametric sensitivity.</p>
+      </div>
+      <div class="col-rule">
+        <h3>Simulation &amp; Optimization</h3>
+        <p>Fully parametric Excel thermal simulator (zero hardcoded constants), nonlinear constrained Solver optimization, and material CAPEX vs safety-margin trade-off analysis.</p>
+      </div>
+      <div class="col-rule">
+        <h3>Nuclear Safety &amp; Standards</h3>
+        <p>Deterministic safety-case principles aligned with CNSC REGDOC-2.11.1 and IAEA SSG-15, long-term thermal ageing risk mitigation, and industrial site layout design.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-s">
+    <h2>References</h2>
+    <ol class="refs">
+      <li>Canadian Nuclear Safety Commission (CNSC), <a href="https://www.cnsc-ccsn.gc.ca/eng/acts-and-regulations/regulatory-documents/published/html/regdoc2-11-1-vol3-ver2/" target="_blank" rel="noopener noreferrer">REGDOC-2.11.1, Waste Management, Volume III: Safety Case for the Disposal of Radioactive Waste</a>, 2021.</li>
+      <li>International Atomic Energy Agency (IAEA), <a href="https://www.iaea.org/publications/13516/storage-of-spent-nuclear-fuel" target="_blank" rel="noopener noreferrer">Storage of Spent Nuclear Fuel, IAEA Safety Standards Series No. SSG-15 (Rev. 1)</a>, Vienna, 2020.</li>
+      <li>Natural Resources Canada, <a href="https://natural-resources.canada.ca/energy-sources/nuclear-energy-uranium/overview-radioactive-waste-canada" target="_blank" rel="noopener noreferrer">Overview of Radioactive Waste in Canada</a>.</li>
+      <li>F. P. Incropera, D. P. DeWitt, T. L. Bergman, A. S. Lavine, <em>Fundamentals of Heat and Mass Transfer</em>, 7th ed., John Wiley &amp; Sons, 2011.</li>
+      <li>IAEA, <em>Long Term Storage of Spent Nuclear Fuel — Survey and Recommendations</em>, IAEA-TECDOC-1293, Vienna, 2002.</li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>

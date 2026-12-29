@@ -3,27 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portfolio Laboratoire · Chimie physique &amp; analytique | Lab Portfolio</title>
+<title>Armand Fankoua · Portfolio Universitaire — Génie chimique, Chimie &amp; Procédés</title>
+<meta name="description" content="Portfolio universitaire bilingue (FR/EN) d'Armand Fankoua : génie chimique, chimie physique et analytique, génie des réactions, contrôle des procédés et analyse de données.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Utilitarian · Bilingual Chemistry Lab Portfolio Home (FR/EN) · Answer-first compact hero with direct project links ·
-   Section order: Hero/Profile + Quick Nav → Featured Project #1 (FR & EN links) → Upcoming Projects Pipeline (#2–#4) → Core Lab Competencies Band → Contact & Deployment Footer ·
-   Fonts: Space Grotesk + IBM Plex Sans + IBM Plex Mono · Palette: Crisp White (#FFFFFF) + Cobalt (#075985/#0284C7) + Emerald (#065F46/#059669) + Slate Band (#F4F7FA) ·
-   Image radius: 0 · Emphasis moment: Headline + Featured Project #1 metrics · Signature element: Bilingual open-canvas project index · Chart types: none (hub page) */
-
 :root {
   --paper: #FFFFFF;
+  --surface: #F8FAFC;
   --ink: #0F172A;
   --ink2: #334155;
   --mute: #475569;
   --hair: #CBD5E1;
+  --hair-soft: #E2E8F0;
   --accent: #0284C7;
   --accent-text: #075985;
-  --accent-2: #059669;
-  --accent-2-text: #065F46;
-  --pad-x: clamp(24px, 10.4vw, 112px);
+  --accent-bg: #F0F9FF;
+  --emerald: #059669;
+  --emerald-text: #065F46;
+  --emerald-bg: #ECFDF5;
+  --pad-x: clamp(20px, 7vw, 96px);
+  --max-w: 1080px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -31,494 +32,839 @@
 html {
   background: var(--paper);
   color: var(--ink);
-  font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
-  font-size: 16px;
-  line-height: 1.62;
+  font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
-  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
-  padding: 48px var(--pad-x) 84px;
   background: var(--paper);
+  color: var(--ink);
 }
 
-main {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: 24px;
+a {
+  color: var(--accent-text);
+  text-decoration: none;
 }
 
-/* Top navigation bar (open hairline, 0 boxes) */
-.topnav {
-  grid-column: 1 / -1;
+a:hover {
+  text-decoration: underline;
+}
+
+.wrap {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding-inline: var(--pad-x);
+}
+
+/* Top Bar */
+header.topbar {
+  border-bottom: 1px solid var(--hair-soft);
+  background: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.topbar-inner {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  align-items: baseline;
-  gap: 12px 24px;
-  padding-bottom: 18px;
-  margin-bottom: 36px;
-  border-bottom: 1px solid var(--hair);
+  gap: 16px;
+  padding-block: 14px;
+  flex-wrap: wrap;
 }
 
 .brand {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 17px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Space Grotesk", sans-serif;
   font-weight: 700;
-  color: var(--ink);
+  font-size: 1rem;
   letter-spacing: -0.01em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.brand:hover { text-decoration: none; }
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  background: var(--ink);
+  color: #FFFFFF;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
 }
 
 .nav-links {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px 22px;
-  font-size: 14px;
+  align-items: center;
+  gap: 18px;
+  font-size: 0.88rem;
   font-weight: 500;
 }
 
 .nav-links a {
   color: var(--ink2);
-  text-decoration: none;
 }
 
 .nav-links a:hover {
   color: var(--accent-text);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration: none;
+}
+
+.lang-switch {
+  display: inline-flex;
+  border: 1px solid var(--hair);
+  background: var(--surface);
+}
+
+.lang-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--mute);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.lang-btn.active {
+  background: var(--ink);
+  color: #FFFFFF;
 }
 
 /* Hero */
 .hero {
-  grid-column: 1 / -1;
-  padding-bottom: 32px;
-  border-bottom: 2px solid var(--ink);
+  padding-block: clamp(36px, 6vw, 64px) clamp(28px, 4vw, 44px);
+  border-bottom: 1px solid var(--hair);
+}
+
+.eyebrow {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  margin: 0 0 12px 0;
 }
 
 .hero h1 {
-  margin: 0 0 16px;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(32px, 4.4vw, 50px);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(1.9rem, 4.2vw, 2.85rem);
   font-weight: 700;
-  line-height: 1.08;
+  line-height: 1.12;
   letter-spacing: -0.025em;
+  margin: 0 0 14px 0;
   color: var(--ink);
-  text-wrap: pretty;
+  max-width: 22ch;
 }
 
-.bilingual-deck {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px;
-  margin-top: 18px;
-}
-
-.deck-col p {
-  margin: 0;
-  font-size: 16px;
-  line-height: 1.58;
+.hero-sub {
+  font-size: 1.03rem;
   color: var(--ink2);
-  max-width: 60ch;
+  max-width: 66ch;
+  margin: 0 0 24px 0;
 }
 
-.lang-tag {
-  display: inline-block;
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--accent-text);
-  margin-bottom: 6px;
-}
-
-.profile-links {
+.hero-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 24px;
-  margin-top: 26px;
+  align-items: center;
+  gap: 12px 24px;
   padding-top: 18px;
-  border-top: 1px solid var(--hair);
-  font-size: 14.5px;
+  border-top: 1px solid var(--hair-soft);
+  font-size: 0.88rem;
+  color: var(--mute);
+}
+
+.meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.meta-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--emerald);
+  display: inline-block;
+}
+
+.meta-mono {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.82rem;
+  color: var(--ink);
   font-weight: 500;
 }
 
-.profile-links a {
-  color: var(--accent-text);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.profile-links a:hover {
-  color: var(--ink);
-}
-
-/* Sections */
-.sec-s {
-  grid-column: 1 / -1;
-  margin-top: 64px;
-}
-
-h2 {
-  margin: 0 0 18px;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(22px, 2.4vw, 28px);
-  font-weight: 700;
-  line-height: 1.22;
-  letter-spacing: -0.015em;
-  color: var(--ink);
-  text-wrap: pretty;
-}
-
-h3 {
-  margin: 0 0 8px;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 19px;
-  font-weight: 600;
-  line-height: 1.3;
-  color: var(--ink);
-}
-
-p {
-  margin: 0 0 14px;
-  color: var(--ink2);
-  max-width: 68ch;
-}
-
-strong { color: var(--ink); font-weight: 600; }
-
-/* Featured Project #1 (Open asymmetric split, 0 cards) */
-.featured {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 28px;
-  padding: 26px 0 30px;
-  border-top: 2px solid var(--accent);
+/* Controls: Filter & Search */
+.catalog-section {
+  padding-block: 36px 48px;
   border-bottom: 1px solid var(--hair);
 }
 
-.feat-main {
-  grid-column: 1 / 8;
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
 }
 
-.feat-meta {
-  grid-column: 8 / 13;
-  border-left: 1px solid var(--hair);
-  padding-left: 24px;
+.section-head h2 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin: 0;
 }
 
-.proj-num {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 13px;
+.catalog-count {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.82rem;
+  color: var(--mute);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-btn {
+  appearance: none;
+  border: 1px solid var(--hair);
+  background: var(--paper);
+  color: var(--ink2);
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 0.84rem;
+  font-weight: 500;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.filter-btn.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #FFFFFF;
+}
+
+.search-box {
+  min-width: min(280px, 100%);
+  flex: 0 1 300px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 7px 12px;
+  border: 1px solid var(--hair);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 0.88rem;
+  outline: none;
+}
+
+.search-input:focus {
+  border-color: var(--accent);
+  background: var(--paper);
+}
+
+/* Project Rows */
+.project-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--hair);
+}
+
+.project-row {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 14px 28px;
+  padding-block: 24px;
+  border-bottom: 1px solid var(--hair-soft);
+  transition: background 0.15s ease;
+}
+
+.project-row:hover {
+  background: #FAFCFF;
+}
+
+.proj-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 2px;
+}
+
+.proj-discipline {
+  display: inline-block;
+  width: fit-content;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
   font-weight: 600;
-  color: var(--accent-2-text);
-  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent-text);
+  background: var(--accent-bg);
+  border-left: 3px solid var(--accent);
+  padding: 3px 8px;
 }
 
-.feat-title {
-  margin: 0 0 10px;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(21px, 2.2vw, 26px);
+.proj-course {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+  color: var(--ink2);
+  font-weight: 500;
+}
+
+.proj-date {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.76rem;
+  color: var(--mute);
+}
+
+.proj-main h3 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.2rem;
   font-weight: 700;
   line-height: 1.25;
+  margin: 0 0 8px 0;
   color: var(--ink);
-  text-wrap: pretty;
 }
 
-.feat-sub {
-  margin: 0 0 16px;
-  font-size: 15px;
-  color: var(--mute);
-  font-style: italic;
+.proj-main h3 a {
+  color: var(--ink);
 }
 
-.cta-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px 24px;
-  margin-top: 20px;
-}
-
-.cta-primary {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 15.5px;
-  font-weight: 700;
+.proj-main h3 a:hover {
   color: var(--accent-text);
   text-decoration: none;
-  border-bottom: 2px solid var(--accent);
-  padding-bottom: 2px;
 }
 
-.cta-primary:hover {
-  color: var(--ink);
-  border-bottom-color: var(--ink);
-}
-
-.cta-secondary {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 15.5px;
-  font-weight: 600;
-  color: var(--accent-2-text);
-  text-decoration: none;
-  border-bottom: 2px solid var(--accent-2);
-  padding-bottom: 2px;
-}
-
-.cta-secondary:hover {
-  color: var(--ink);
-  border-bottom-color: var(--ink);
-}
-
-.metric-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.metric-list li {
-  padding: 10px 0;
-  border-bottom: 1px solid var(--hair);
-  font-size: 14px;
+.proj-summary {
+  margin: 0 0 12px 0;
   color: var(--ink2);
+  font-size: 0.94rem;
+  max-width: 72ch;
 }
 
-.metric-list li:first-child { padding-top: 0; }
-.metric-list li:last-child { border-bottom: none; padding-bottom: 0; }
-
-.metric-list .m-val {
-  display: block;
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--accent-text);
-  margin-bottom: 2px;
+.proj-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
 }
 
-/* Pipeline of Upcoming Projects (Open 3-column strip) */
-.pipeline {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px;
-  margin-top: 18px;
-}
-
-.pipe-item {
-  border-top: 1px solid var(--hair);
-  padding-top: 16px;
-}
-
-.pipe-status {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 12px;
+.metric-chip {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.76rem;
   font-weight: 500;
+  color: var(--emerald-text);
+  background: var(--emerald-bg);
+  padding: 3px 8px;
+}
+
+.proj-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.tag {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.74rem;
   color: var(--mute);
-  margin-bottom: 8px;
+  border: 1px solid var(--hair-soft);
+  padding: 2px 7px;
+  background: var(--surface);
 }
 
-.pipe-item p {
-  font-size: 14.5px;
-  line-height: 1.55;
-  margin-bottom: 8px;
+.proj-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
-.pipe-en {
-  font-size: 13.5px;
+.btn-primary, .btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 7px 14px;
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: #FFFFFF;
+  border: 1px solid var(--ink);
+}
+
+.btn-primary:hover {
+  background: var(--accent-text);
+  border-color: var(--accent-text);
+  text-decoration: none;
+}
+
+.btn-secondary {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--hair);
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent-text);
+  text-decoration: none;
+}
+
+.empty-state {
+  padding: 36px 20px;
+  text-align: center;
   color: var(--mute);
-  margin-bottom: 0;
+  background: var(--surface);
+  border: 1px dashed var(--hair);
+  font-size: 0.94rem;
 }
 
-/* Full-bleed Band (max 1) for Lab Competencies */
-.band {
-  grid-column: 1 / -1;
-  margin-top: 64px;
-  margin-inline: calc(-1 * var(--pad-x));
-  padding: 40px var(--pad-x);
-  background: #F4F7FA;
-  border-top: 1px solid var(--hair);
+/* Disciplines Overview */
+.tracks-section {
+  padding-block: 36px 44px;
   border-bottom: 1px solid var(--hair);
 }
 
-.three-col {
+.tracks-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 18px;
   margin-top: 18px;
 }
 
-.col-item {
-  border-top: 1px solid var(--hair);
-  padding-top: 14px;
+.track-item {
+  border-top: 2px solid var(--ink);
+  padding-top: 12px;
 }
 
-.col-item p {
-  font-size: 14.5px;
-  margin-bottom: 8px;
+.track-item h3 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+  margin: 0 0 6px 0;
+  color: var(--ink);
 }
 
-.col-item p:last-child {
-  margin-bottom: 0;
+.track-item p {
+  margin: 0;
+  font-size: 0.86rem;
   color: var(--mute);
-  font-size: 13.5px;
 }
 
+/* Footer */
 footer {
-  grid-column: 1 / -1;
-  margin-top: 44px;
-  padding-top: 18px;
-  border-top: 1px solid var(--hair);
-  font-size: 13px;
+  padding-block: 26px 40px;
+  font-size: 0.84rem;
   color: var(--mute);
+}
+
+.footer-inner {
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 12px;
 }
 
-@media screen and (max-width: 820px) {
-  .bilingual-deck, .pipeline, .three-col { grid-template-columns: 1fr; gap: 22px; }
-  .feat-main, .feat-meta { grid-column: 1 / -1; }
-  .feat-meta { border-left: none; border-top: 1px solid var(--hair); padding-left: 0; padding-top: 18px; }
+.footer-links {
+  display: flex;
+  gap: 16px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.8rem;
 }
 
-@media print {
-  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
-  :root { --pad-x: 4mm; }
-  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
-  *:not(.img-wrap) { overflow: visible !important; }
-  * { white-space: normal !important; }
-  section, .sec, .sec-s { margin-top: 32px !important; }
-  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
-  thead { display: table-header-group; }
-  tfoot { display: table-row-group; }
-  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
-  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
-  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
-  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child), .bilingual-deck, .featured, .pipeline, .three-col { break-inside: avoid; }
-  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
-  p { orphans: 3; widows: 3; }
-  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+@media (max-width: 720px) {
+  .project-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .proj-aside {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+  }
 }
 </style>
 </head>
 <body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a href="./" class="brand">
+      <span class="brand-mark">AF</span>
+      <span>Armand Fankoua</span>
+    </a>
+    <div class="nav-right">
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#projets" data-i18n="navProjects">Projets</a>
+        <a href="#domaines" data-i18n="navTracks">Domaines</a>
+        <a href="https://github.com/farmand822-star" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Langue / Language">
+        <button type="button" class="lang-btn active" id="btn-fr" data-lang="fr">FR</button>
+        <button type="button" class="lang-btn" id="btn-en" data-lang="en">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
 <main>
-  <!-- PERSONNALISATION : Remplacez "Votre Nom" et les liens (#) ci-dessous par vos vraies coordonnées avant publication sur GitHub Pages -->
-  <nav class="topnav" aria-label="Navigation principale">
-    <div class="brand">Votre Nom · Chimie &amp; Laboratoire / Chemistry Lab Portfolio</div>
-    <div class="nav-links">
-      <a href="#projets">Projets / Projects</a>
-      <a href="#competences">Compétences / Skills</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </nav>
-
-  <header class="hero">
-    <h1>Rigueur expérimentale, validation analytique et diagnostic de laboratoire</h1>
-    <div class="bilingual-deck">
-      <div class="deck-col">
-        <span class="lang-tag">FR · Profil</span>
-        <p>Étudiant en 2<sup>e</sup> année de chimie (Ottawa–Gatineau, Canada). Ce portfolio rassemble mes études de cas expérimentales : validation de méthodes instrumentales, traitement quantitatif des données brutes, analyse d’incertitudes et propositions CAPA orientées contrôle qualité et R&amp;D.</p>
-      </div>
-      <div class="deck-col">
-        <span class="lang-tag">EN · Profile</span>
-        <p>2<sup>nd</sup>-year Chemistry student (Ottawa–Gatineau, Canada). This portfolio showcases hands-on laboratory case studies covering instrumental method validation, quantitative raw-data analysis, error propagation, and QC/R&amp;D-focused root-cause troubleshooting.</p>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="eyebrow">Portfolio universitaire · Ottawa–Gatineau, Canada</p>
+      <h1 data-i18n="heroTitle">Génie chimique, chimie et analyse de procédés</h1>
+      <p class="hero-sub" data-i18n="heroSub">
+        Porte d’entrée vers mes projets universitaires : travaux de laboratoire, cinétique et génie des réactions, contrôle des procédés et analyse quantitative. Chaque étude est présentée en format synthétique avec données vérifiées et analyse critique.
+      </p>
+      <div class="hero-meta">
+        <span class="meta-item"><span class="meta-dot"></span><span class="meta-mono" id="hero-count">—</span></span>
+        <span class="meta-item" data-i18n="metaBilingual">Format bilingue FR / EN</span>
+        <span class="meta-item">GitHub : <a class="meta-mono" href="https://github.com/farmand822-star" target="_blank" rel="noopener">@farmand822-star</a></span>
       </div>
     </div>
-    <div class="profile-links" id="contact">
-      <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn (à remplacer)</a>
-      <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub (à remplacer)</a>
-      <a href="mailto:votre.email@exemple.com">votre.email@exemple.com</a>
-    </div>
-  </header>
+  </section>
 
-  <section class="sec-s" id="projets">
-    <h2>Projet publié · Featured Case Study</h2>
-    <article class="featured">
-      <div class="feat-main">
-        <div class="proj-num">Projet #01 · Disponible / Live (FR &amp; EN)</div>
-        <h3 class="feat-title">Cinétique d’hydrolyse acide du saccharose par polarimétrie (589 nm)</h3>
-        <p class="feat-sub">Acid-Catalyzed Sucrose Hydrolysis Kinetics &amp; Biot’s Law Validation by Polarimetry</p>
-        <p>Validation de la loi de Biot sur deux solutions mères, suivi cinétique de 6 essais instrumentaux (3 conditions × 2 répliques) sous HCl 1,5 M et 3,0 M, vérification par littérature comparée (Hammett H<sub>0</sub> &amp; Arrhenius) et plan d’amélioration CAPA.</p>
-        <p><em>Method validation against PubChem benchmarks, 6 kinetic runs recalculated directly from raw polarimeter acquisitions, literature cross-check, and structured CAPA recommendations.</em></p>
-        <div class="cta-row">
-          <a class="cta-primary" href="cinetique-saccharose-portfolio.html">Lire l’étude de cas (Français) →</a>
-          <a class="cta-secondary" href="sucrose-kinetics-portfolio-en.html">Read Case Study (English) →</a>
+  <section class="catalog-section" id="projets">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-i18n="catalogTitle">Catalogue des projets</h2>
+        <span class="catalog-count" id="catalog-status">Chargement…</span>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filtrer par discipline"></div>
+        <div class="search-box">
+          <input type="search" id="search-input" class="search-input" placeholder="Rechercher un cours, une méthode, un mot-clé…" aria-label="Rechercher un projet">
         </div>
       </div>
-      <div class="feat-meta">
-        <ul class="metric-list">
-          <li>
-            <span class="m-val">+65,3 ± 3,3° (moy. +66,2°)</span>
-            Rotation spécifique S1 — écart −0,4 % inter-séances vs +66,5° (PubChem).
-          </li>
-          <li>
-            <span class="m-val">R² = 0,962 – 0,996</span>
-            Linéarité de pseudo-premier ordre confirmée sur les 6 répliques (mécanisme S<sub>N</sub>1).
-          </li>
-          <li>
-            <span class="m-val">× 4,17 (n<sub>app</sub> = 2,06)</span>
-            Effet conjugué acidité de Hammett (H<sub>0</sub>) et chaleur de dilution de HCl 6 M.
-          </li>
-          <li>
-            <span class="m-val">RSD : 5,9 % – 15,9 %</span>
-            Reproductibilité mesurée et validée face à la littérature de référence.
-          </li>
-        </ul>
-      </div>
-    </article>
-  </section>
 
-  <section class="sec-s">
-    <h2>Projets à venir · Upcoming Portfolio Pipeline</h2>
-    <p>Structure évolutive conçue pour intégrer de nouvelles études de cas au fil des sessions de laboratoire — dupliquer simplement le gabarit HTML du Projet #01 et activer le lien ci-dessous.</p>
-    <div class="pipeline">
-      <div class="pipe-item">
-        <div class="pipe-status">Projet #02 · En préparation / Planned</div>
-        <h3>Chimie analytique &amp; spectroscopie</h3>
-        <p>Étalonnage quantitatif (UV-Vis, IR ou titrage potentiométrique), limite de détection (LOD/LOQ) et validation d’exactitude.</p>
-        <p class="pipe-en">Quantitative calibration (UV-Vis, FTIR, or potentiometric titration), LOD/LOQ evaluation, and accuracy validation.</p>
-      </div>
-      <div class="pipe-item">
-        <div class="pipe-status">Projet #03 · En préparation / Planned</div>
-        <h3>Synthèse organique &amp; caractérisation</h3>
-        <p>Optimisation de rendement, purification (recristallisation / chromatographie) et contrôle de pureté (CCM, point de fusion, RMN/IR).</p>
-        <p class="pipe-en">Yield optimization, purification (recrystallization / chromatography), and purity verification (TLC, melting point, NMR/IR).</p>
-      </div>
-      <div class="pipe-item">
-        <div class="pipe-status">Projet #04 · En préparation / Planned</div>
-        <h3>Automatisation &amp; analyse de données</h3>
-        <p>Traitement reproductible de fichiers instrumentaux bruts en Python (régressions, incertitudes et rapports automatisés).</p>
-        <p class="pipe-en">Reproducible Python pipelines for raw instrumental datasets (regressions, error propagation, and automated QC charts).</p>
-      </div>
+      <div class="project-list" id="project-list"></div>
     </div>
   </section>
 
-  <section class="band" id="competences">
-    <h2>Compétences clés de laboratoire · Core Lab Competencies</h2>
-    <div class="three-col">
-      <div class="col-item">
-        <h3>Instrumentation &amp; paillasse</h3>
-        <p>Polarimétrie (589 nm), préparation quantitative en verrerie jaugée, manipulation sécuritaire de réactifs corrosifs (HCl 6 M) et gestion des déchets dangereux.</p>
-        <p>Polarimetry (589 nm), volumetric stock preparation, safe concentrated-acid handling (6 M HCl), and compliant hazardous waste disposal.</p>
+  <section class="tracks-section" id="domaines">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-i18n="tracksTitle">Axes couverts</h2>
       </div>
-      <div class="col-item">
-        <h3>Traitement &amp; statistiques</h3>
-        <p>Modélisation cinétique de séries temporelles, régressions linéaires sur répliques, calcul de demi-vies, RSD et propagation multivariable d’incertitudes.</p>
-        <p>Time-series kinetic modelling, replicate linear regression, half-life and RSD analysis, and multivariable uncertainty propagation.</p>
-      </div>
-      <div class="col-item">
-        <h3>Qualité &amp; amélioration (CAPA)</h3>
-        <p>Validation de méthode par littérature comparée, analyse des causes profondes (biais thermique, verrerie, homogénéisation) et rédaction bilingue FR/EN.</p>
-        <p>Literature-benchmarked method validation, root-cause diagnostics (thermal, glassware, mixing biases), and bilingual FR/EN technical reporting.</p>
+      <div class="tracks-grid">
+        <div class="track-item">
+          <h3 data-i18n="track1Title">Chimie physique &amp; analytique</h3>
+          <p data-i18n="track1Desc">Instrumentation de laboratoire, validation de méthodes, incertitudes et comparaisons à la littérature.</p>
+        </div>
+        <div class="track-item">
+          <h3 data-i18n="track2Title">Génie chimique</h3>
+          <p data-i18n="track2Desc">Bilans de matière et d’énergie, phénomènes de transfert, opérations unitaires et conception de procédés.</p>
+        </div>
+        <div class="track-item">
+          <h3 data-i18n="track3Title">Reaction Engineering</h3>
+          <p data-i18n="track3Desc">Cinétique chimique, réacteurs idéaux (batch, CSTR, PFR), sélectivité et dimensionnement.</p>
+        </div>
+        <div class="track-item">
+          <h3 data-i18n="track4Title">Process Control</h3>
+          <p data-i18n="track4Desc">Dynamique des systèmes, boucles de régulation PID, stabilité et analyse de réponse transitoire.</p>
+        </div>
       </div>
     </div>
   </section>
-
-  <footer>
-    <span>Portfolio scientifique statique (0 $, hébergé sur GitHub Pages) — Bilingue FR/EN.</span>
-    <span>Dernière mise à jour : 2026 · Prêt pour impression A4 sans filigrane.</span>
-  </footer>
 </main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span data-i18n="footerLeft">Armand Fankoua · Portfolio universitaire (mis à jour automatiquement via GitHub Actions)</span>
+    <div class="footer-links">
+      <a href="https://github.com/farmand822-star" target="_blank" rel="noopener">GitHub</a>
+      <a href="projets.json" target="_blank" rel="noopener">projets.json</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const FALLBACK_DATA = {"owner": "Armand Fankoua", "github": "https://github.com/farmand822-star", "generated_at": "2026-12-28T21:17:46Z", "count": 1, "projects": [{"id": "chm2730-saccharose", "date": "2026-03", "course": "CHM 2730 · uOttawa", "disciplines": {"fr": "Chimie physique", "en": "Physical Chemistry"}, "fr": {"title": "Cinétique d’hydrolyse acide du saccharose par polarimétrie", "discipline": "Chimie physique", "date_label": "Hiver 2026", "summary": "Suivi polarimétrique (589 nm) de 6 essais cinétiques (3 conditions × 2 réplicats), validation de la loi de Biot, comparaison à la littérature (Dawber 1966, Barclay 2012) et diagnostic CAPA.", "tags": ["Polarimétrie", "Cinétique 1er ordre", "Loi de Biot", "Hammett H₀", "CAPA"], "metrics": ["R² = 0,962–0,996", "6 essais cinétiques", "Erreur Biot 1,9 %"], "url": "cinetique-saccharose-portfolio.html"}, "en": {"title": "Acid-Catalyzed Sucrose Hydrolysis Kinetics by Polarimetry", "discipline": "Physical Chemistry", "date_label": "Winter 2026", "summary": "Polarimetric tracking (589 nm) across 6 kinetic runs (3 conditions × 2 replicates), Biot's law validation, literature benchmarking (Dawber 1966, Barclay 2012), and CAPA diagnostics.", "tags": ["Polarimetry", "First-Order Kinetics", "Biot's Law", "Hammett H₀", "CAPA"], "metrics": ["R² = 0.962–0.996", "6 kinetic runs", "Biot error 1.9%"], "url": "sucrose-kinetics-portfolio-en.html"}}]};
+
+const I18N = {
+  fr: {
+    navProjects: "Projets",
+    navTracks: "Domaines",
+    eyebrow: "Portfolio universitaire · Ottawa–Gatineau, Canada",
+    heroTitle: "Génie chimique, chimie et analyse de procédés",
+    heroSub: "Porte d’entrée vers mes projets universitaires : travaux de laboratoire, cinétique et génie des réactions, contrôle des procédés et analyse quantitative. Chaque étude est présentée en format synthétique avec données vérifiées et analyse critique.",
+    metaBilingual: "Format bilingue FR / EN",
+    catalogTitle: "Catalogue des projets",
+    allFilter: "Tous les domaines",
+    searchPlaceholder: "Rechercher un cours, une méthode, un mot-clé…",
+    readFr: "Ouvrir en français →",
+    readEn: "Read in English →",
+    openSingle: "Ouvrir le projet →",
+    emptySearch: "Aucun projet ne correspond à ce filtre ou à cette recherche.",
+    tracksTitle: "Axes couverts",
+    track1Title: "Chimie physique & analytique",
+    track1Desc: "Instrumentation de laboratoire, validation de méthodes, incertitudes et comparaisons à la littérature.",
+    track2Title: "Génie chimique",
+    track2Desc: "Bilans de matière et d’énergie, phénomènes de transfert, opérations unitaires et conception de procédés.",
+    track3Title: "Reaction Engineering",
+    track3Desc: "Cinétique chimique, réacteurs idéaux (batch, CSTR, PFR), sélectivité et dimensionnement.",
+    track4Title: "Process Control",
+    track4Desc: "Dynamique des systèmes, boucles de régulation PID, stabilité et analyse de réponse transitoire.",
+    footerLeft: "Armand Fankoua · Portfolio universitaire (mis à jour automatiquement via GitHub Actions)",
+    countLabel: (n) => n <= 1 ? `${n} projet publié` : `${n} projets publiés`,
+    shownLabel: (shown, total) => `${shown} / ${total} affiché${shown > 1 ? "s" : ""}`
+  },
+  en: {
+    navProjects: "Projects",
+    navTracks: "Disciplines",
+    eyebrow: "University Portfolio · Ottawa–Gatineau, Canada",
+    heroTitle: "Chemical Engineering, Chemistry & Process Analysis",
+    heroSub: "Central gateway to my university projects across laboratory chemistry, chemical & reaction engineering, process control, and quantitative data analysis. Each study is presented in an executive format with verified data and critical diagnostics.",
+    metaBilingual: "Bilingual FR / EN Portfolio",
+    catalogTitle: "Project Catalog",
+    allFilter: "All disciplines",
+    searchPlaceholder: "Search by course, method, or keyword…",
+    readFr: "Version française →",
+    readEn: "Open in English →",
+    openSingle: "Open project →",
+    emptySearch: "No projects match this filter or search query.",
+    tracksTitle: "Core Tracks",
+    track1Title: "Physical & Analytical Chemistry",
+    track1Desc: "Lab instrumentation, method validation, uncertainty propagation, and literature benchmarking.",
+    track2Title: "Chemical Engineering",
+    track2Desc: "Mass and energy balances, transport phenomena, unit operations, and process design.",
+    track3Title: "Reaction Engineering",
+    track3Desc: "Chemical kinetics, ideal reactors (batch, CSTR, PFR), selectivity, and reactor sizing.",
+    track4Title: "Process Control",
+    track4Desc: "Process dynamics, PID feedback loops, stability analysis, and transient response.",
+    footerLeft: "Armand Fankoua · University Portfolio (auto-updated via GitHub Actions)",
+    countLabel: (n) => n <= 1 ? `${n} published project` : `${n} published projects`,
+    shownLabel: (shown, total) => `Showing ${shown} of ${total}`
+  }
+};
+
+let currentLang = localStorage.getItem("portfolio_lang") === "en" ? "en" : "fr";
+let activeDiscipline = "ALL";
+let searchQuery = "";
+let allProjects = [];
+
+function esc(str) {
+  return String(str || "").replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[c]);
+}
+
+function pickLocale(project, lang) {
+  return project[lang] || project[lang === "fr" ? "en" : "fr"];
+}
+
+function getDiscipline(project, lang) {
+  if (project.disciplines && project.disciplines[lang]) return project.disciplines[lang];
+  const loc = pickLocale(project, lang);
+  return loc ? loc.discipline : "";
+}
+
+function applyStaticI18n() {
+  const t = I18N[currentLang];
+  document.documentElement.lang = currentLang;
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    if (t[key]) el.textContent = t[key];
+  });
+  document.getElementById("search-input").placeholder = t.searchPlaceholder;
+  document.getElementById("btn-fr").classList.toggle("active", currentLang === "fr");
+  document.getElementById("btn-en").classList.toggle("active", currentLang === "en");
+  document.getElementById("hero-count").textContent = t.countLabel(allProjects.length);
+}
+
+function renderFilters() {
+  const t = I18N[currentLang];
+  const bar = document.getElementById("filter-bar");
+  const disciplines = Array.from(new Set(allProjects.map((p) => getDiscipline(p, currentLang)).filter(Boolean)));
+  if (activeDiscipline !== "ALL" && !disciplines.includes(activeDiscipline)) {
+    activeDiscipline = "ALL";
+  }
+
+  const buttons = [
+    { id: "ALL", label: t.allFilter },
+    ...disciplines.map((d) => ({ id: d, label: d }))
+  ];
+
+  bar.innerHTML = buttons.map((b) => `
+    <button type="button" class="filter-btn ${activeDiscipline === b.id ? "active" : ""}" data-disc="${esc(b.id)}">
+      ${esc(b.label)}
+    </button>
+  `).join("");
+
+  bar.querySelectorAll(".filter-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeDiscipline = btn.getAttribute("data-disc");
+      renderFilters();
+      renderProjects();
+    });
+  });
+}
+
+function renderProjects() {
+  const t = I18N[currentLang];
+  const container = document.getElementById("project-list");
+  const q = searchQuery.trim().toLowerCase();
+
+  const filtered = allProjects.filter((p) => {
+    const disc = getDiscipline(p, currentLang);
+    if (activeDiscipline !== "ALL" && disc !== activeDiscipline) return false;
+    if (!q) return true;
+    const loc = pickLocale(p, currentLang);
+    const haystack = [
+      p.course,
+      disc,
+      loc.title,
+      loc.summary,
+      ...(loc.tags || []),
+      ...(loc.metrics || [])
+    ].join(" ").toLowerCase();
+    return haystack.includes(q);
+  });
+
+  document.getElementById("catalog-status").textContent = t.shownLabel(filtered.length, allProjects.length);
+
+  if (!filtered.length) {
+    container.innerHTML = `<div class="empty-state">${esc(t.emptySearch)}</div>`;
+    return;
+  }
+
+  container.innerHTML = filtered.map((p) => {
+    const loc = pickLocale(p, currentLang);
+    const disc = getDiscipline(p, currentLang);
+    const primaryUrl = loc.url;
+
+    const metricsHtml = (loc.metrics || []).length
+      ? `<div class="proj-metrics">${loc.metrics.map((m) => `<span class="metric-chip">${esc(m)}</span>`).join("")}</div>`
+      : "";
+
+    const tagsHtml = (loc.tags || []).length
+      ? `<div class="proj-tags">${loc.tags.map((tg) => `<span class="tag">${esc(tg)}</span>`).join("")}</div>`
+      : "";
+
+    let actionsHtml = "";
+    if (p.fr && p.en) {
+      if (currentLang === "fr") {
+        actionsHtml = `
+          <a class="btn-primary" href="${esc(p.fr.url)}">${esc(t.readFr)}</a>
+          <a class="btn-secondary" href="${esc(p.en.url)}">${esc(t.readEn)}</a>
+        `;
+      } else {
+        actionsHtml = `
+          <a class="btn-primary" href="${esc(p.en.url)}">${esc(t.readEn)}</a>
+          <a class="btn-secondary" href="${esc(p.fr.url)}">${esc(t.readFr)}</a>
+        `;
+      }
+    } else {
+      actionsHtml = `<a class="btn-primary" href="${esc(primaryUrl)}">${esc(t.openSingle)}</a>`;
+    }
+
+    return `
+      <article class="project-row">
+        <div class="proj-aside">
+          <span class="proj-discipline">${esc(disc)}</span>
+          ${p.course ? `<span class="proj-course">${esc(p.course)}</span>` : ""}
+          <span class="proj-date">${esc(loc.date_label || p.date)}</span>
+        </div>
+        <div class="proj-main">
+          <h3><a href="${esc(primaryUrl)}">${esc(loc.title)}</a></h3>
+          <p class="proj-summary">${esc(loc.summary)}</p>
+          ${metricsHtml}
+          ${tagsHtml}
+          <div class="proj-actions">${actionsHtml}</div>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+async function init() {
+  try {
+    const resp = await fetch("./projets.json", { cache: "no-store" });
+    if (!resp.ok) throw new Error("HTTP " + resp.status);
+    const data = await resp.json();
+    allProjects = Array.isArray(data.projects) ? data.projects : FALLBACK_DATA.projects;
+  } catch (_err) {
+    allProjects = FALLBACK_DATA.projects;
+  }
+
+  applyStaticI18n();
+  renderFilters();
+  renderProjects();
+}
+
+document.getElementById("btn-fr").addEventListener("click", () => {
+  currentLang = "fr";
+  localStorage.setItem("portfolio_lang", "fr");
+  activeDiscipline = "ALL";
+  applyStaticI18n();
+  renderFilters();
+  renderProjects();
+});
+
+document.getElementById("btn-en").addEventListener("click", () => {
+  currentLang = "en";
+  localStorage.setItem("portfolio_lang", "en");
+  activeDiscipline = "ALL";
+  applyStaticI18n();
+  renderFilters();
+  renderProjects();
+});
+
+document.getElementById("search-input").addEventListener("input", (e) => {
+  searchQuery = e.target.value;
+  renderProjects();
+});
+
+init();
+</script>
 </body>
 </html>

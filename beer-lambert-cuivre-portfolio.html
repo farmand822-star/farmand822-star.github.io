@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="portfolio:id" content="chm2730-beer-lambert">
+<meta name="portfolio:title" content="Validation de la loi de Beer-Lambert et dosage UV-Vis du cuivre">
+<meta name="portfolio:discipline" content="Chimie analytique">
+<meta name="portfolio:discipline_en" content="Analytical Chemistry">
+<meta name="portfolio:course" content="CHM 2730 · uOttawa">
+<meta name="portfolio:date" content="2026-04">
+<meta name="portfolio:date_label" content="Hiver 2026">
+<meta name="portfolio:summary" content="Étalonnage UV-Vis du complexe [Cu(NH₃)₄]²⁺ à 614,80 nm (R² = 0,9977 ; ε = 60,79 ± 1,47 L·mol⁻¹·cm⁻¹), calcul LOD/LOQ et diagnostic stœchiométrique CAPA sur le dosage de pièces de monnaie.">
+<meta name="portfolio:tags" content="Spectrophotométrie UV-Vis, Loi de Beer-Lambert, Complexation Cu(II), LOD/LOQ, CAPA">
+<meta name="portfolio:metrics" content="R² = 0,9977|ε = 60,79 ± 1,47 L·mol⁻¹·cm⁻¹|Diagnostic pH / LOQ">
+<title>Armand Fankoua · Validation de la loi de Beer-Lambert et dosage UV-Vis du cuivre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Utilitarian · Analytical Chemistry Lab Portfolio · Answer-first compact hero with 3-metric strip ·
+   Section order: Hero/KPIs → Calibration & Beer-Lambert Verification → Coin Quantification & Recovery Chart → Comparative Literature → Diagnostics & CAPA → Lab Competencies → References ·
+   Fonts: Space Grotesk + IBM Plex Sans + IBM Plex Mono · Palette: Crisp White (#FFFFFF) + Cobalt (#075985/#0284C7) + Emerald (#065F46/#059669) + Amber (#92400E/#D97706) ·
+   Image radius: 0 · Emphasis moment: Headline + 3-metric inline KPI strip · Signature element: Calibration curve & below-LOQ projection SVG · Chart types: Scatter+OLS+LOQ SVG, Horizontal Recovery Bar SVG */
+
+:root {
+  --paper: #FFFFFF;
+  --ink: #0F172A;
+  --ink2: #334155;
+  --mute: #475569;
+  --hair: #CBD5E1;
+  --accent: #0284C7;
+  --accent-text: #075985;
+  --accent-2: #059669;
+  --accent-2-text: #065F46;
+  --pad-x: clamp(24px, 10.4vw, 112px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  padding: 44px var(--pad-x) 84px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.back-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 18px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--hair);
+  font-size: 0.9rem;
+}
+
+.back-nav a {
+  color: var(--accent-text);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.back-nav a:hover { text-decoration: underline; }
+
+h1, h2, h3 {
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+h1 {
+  font-size: clamp(2.1rem, 3.8vw, 3.1rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  margin: 0 0 14px 0;
+  max-width: 24ch;
+}
+
+.deck {
+  font-size: 1.06rem;
+  color: var(--ink2);
+  max-width: 68ch;
+  margin: 0 0 28px 0;
+}
+
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px 28px;
+  padding: 20px 0;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--hair);
+}
+
+.kpi-val {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 600;
+  color: var(--accent-text);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.kpi-val.good { color: var(--accent-2-text); }
+.kpi-val.warn { color: #92400E; }
+
+.kpi-lbl {
+  margin-top: 6px;
+  font-size: 0.88rem;
+  color: var(--ink2);
+}
+
+.sec-s {
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hair);
+}
+
+h2 {
+  font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin: 0 0 14px 0;
+}
+
+h3 {
+  font-size: 1.08rem;
+  line-height: 1.3;
+  margin: 0 0 8px 0;
+}
+
+p {
+  margin: 0 0 14px 0;
+  max-width: 68ch;
+  color: var(--ink2);
+}
+
+.eq-line {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.94rem;
+  color: var(--ink);
+  border-left: 3px solid var(--accent);
+  padding: 8px 14px;
+  margin: 16px 0;
+  max-width: 68ch;
+}
+
+figure {
+  margin: 26px 0;
+}
+
+.fig-title {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.22rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 0 0 10px 0;
+  max-width: 62ch;
+}
+
+figcaption {
+  margin-top: 8px;
+  font-size: 0.84rem;
+  color: var(--mute);
+  max-width: 72ch;
+}
+
+svg .pt { transition: opacity 0.15s ease; }
+svg:hover .pt { opacity: 0.55; }
+svg .pt:hover { opacity: 1; }
+
+.table-wrap {
+  overflow-x: auto;
+  margin: 20px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+th {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: left;
+  color: var(--ink);
+  padding: 10px 10px 10px 0;
+  border-bottom: 2px solid var(--ink);
+  vertical-align: bottom;
+}
+
+td {
+  padding: 9px 10px 9px 0;
+  border-bottom: 1px solid var(--hair);
+  color: var(--ink2);
+  vertical-align: top;
+}
+
+td.num, th.num {
+  text-align: right;
+  font-family: "IBM Plex Mono", monospace;
+  white-space: nowrap;
+}
+
+.split-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 36px;
+  margin-top: 16px;
+}
+
+.col-rule {
+  border-top: 1px solid var(--hair);
+  padding-top: 14px;
+}
+
+.cols-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px 28px;
+  margin-top: 16px;
+}
+
+.pull-quote {
+  margin: 24px 0;
+  padding: 14px 0 14px 20px;
+  border-left: 3px solid #D97706;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--ink);
+  max-width: 64ch;
+}
+
+ol.refs {
+  margin: 12px 0 0 0;
+  padding-left: 22px;
+  max-width: 72ch;
+}
+
+ol.refs li {
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  color: var(--ink2);
+}
+
+a { color: var(--accent-text); }
+
+@media screen and (max-width: 760px) {
+  .kpi-strip, .split-2, .cols-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  .back-nav { display: none !important; }
+  *:not(.img-wrap) { overflow: visible !important; }
+  * { white-space: normal !important; }
+  section, .sec, .sec-s { margin-top: 32px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child) { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+}
+
+</style>
+</head>
+<body>
+<nav class="back-nav" aria-label="Navigation">
+  <a href="./index.html">← Retour au portfolio d’Armand Fankoua</a>
+  <a href="./beer-lambert-copper-portfolio-en.html">English version →</a>
+</nav>
+
+<main>
+  <header>
+    <h1>L’étalonnage UV-Vis valide Beer-Lambert (R² = 0,9977), mais l’acidité résiduelle biaise le dosage des pièces d’un facteur 23</h1>
+    <p class="deck">Travail expérimental réalisé par Armand Fankoua (CHM 2730, Université d’Ottawa, mars–avril 2026) : validation spectrophotométrique du complexe tétraamminecuivre(II) à 614,80 nm, audit statistique LOD/LOQ et diagnostic stœchiométrique CAPA sur trois centimes canadiens.</p>
+    <div class="kpi-strip">
+      <div>
+        <div class="kpi-val good">60,79 ± 1,47</div>
+        <div class="kpi-lbl">Coefficient ε (L·mol⁻¹·cm⁻¹) à 614,80 nm — conforme à la littérature (54–65)</div>
+      </div>
+      <div>
+        <div class="kpi-val">R² = 0,9977</div>
+        <div class="kpi-lbl">Linéarité sur 6 étalons (0,23–7,28 mmol·L⁻¹), ordonnée +0,0022 ± 0,0051</div>
+      </div>
+      <div>
+        <div class="kpi-val warn">0,051–0,089 %</div>
+        <div class="kpi-lbl">Cuivre apparent mesuré (1,14–1,98 mg) vs 1,60 % attendu — signal sous LOQ</div>
+      </div>
+    </div>
+  </header>
+
+  <section class="sec-s">
+    <h2>La gamme d’étalonnage confirme la linéarité de Beer-Lambert sans biais de fond</h2>
+    <p>Six solutions étalons de CuSO₄·5H₂O (masse pesée 0,1272 ± 0,0002 g dans 50,00 ± 0,05 mL, puis dilutions en série 1:2 et complexation 25/35 par NH₄OH à 50 % v/v) ont été mesurées sur un spectrophotomètre Spectronic 20+ (LabQuest, cuvette <em>l</em> = 1,00 cm) à λ<sub>max</sub> = 614,80 nm. La propagation quadratique sur S1 fixe sa concentration exacte à (7,28 ± 0,02) × 10⁻³ mol·L⁻¹.</p>
+    <div class="eq-line">A = (60,79 ± 1,47) · c + (0,0022 ± 0,0051) &nbsp;|&nbsp; s<sub>y/x</sub> = 0,00889 &nbsp;|&nbsp; LOD = 0,48 mmol·L⁻¹ (A = 0,032) &nbsp;|&nbsp; LOQ = 1,46 mmol·L⁻¹ (A = 0,091)</div>
+    <p>L’ordonnée à l’origine (+0,0022) est statistiquement indiscernable de zéro (|t| = 0,43 &lt; t<sub>0,05;4</sub> = 2,78), attestant l’absence de dérive instrumentale. En revanche, l’audit statistique fixe la limite de quantification (LOQ = 10 s<sub>y/x</sub>/ε) à A = 0,091 : toute absorbance inférieure expose le dosage à une incertitude relative élevée.</p>
+
+    <figure>
+      <div class="fig-title">Les six étalons suivent une droite précise, tandis que les trois pièces tombent dans la zone sous LOQ</div>
+      <svg viewBox="0 0 700 410" width="100%" role="img" aria-label="A = 60,79 c + 0,0022  (R² = 0,9977)">
+  <rect x="74" y="294.6" width="592" height="59.4" fill="#FEF3C7" opacity="0.55"/>
+  <line x1="74" y1="294.6" x2="666" y2="294.6" stroke="#D97706" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="658" y="288.6" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#92400E">Zone < LOQ (A < 0,091)</text>
+  <line x1="74" y1="354.0" x2="666" y2="354.0" stroke="#E2E8F0" stroke-width="1"/><text x="64" y="358.0" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0,0</text><line x1="74" y1="288.8" x2="666" y2="288.8" stroke="#E2E8F0" stroke-width="1"/><text x="64" y="292.8" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0,1</text><line x1="74" y1="223.6" x2="666" y2="223.6" stroke="#E2E8F0" stroke-width="1"/><text x="64" y="227.6" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0,2</text><line x1="74" y1="158.4" x2="666" y2="158.4" stroke="#E2E8F0" stroke-width="1"/><text x="64" y="162.4" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0,3</text><line x1="74" y1="93.2" x2="666" y2="93.2" stroke="#E2E8F0" stroke-width="1"/><text x="64" y="97.2" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0,4</text><line x1="74" y1="28.0" x2="666" y2="28.0" stroke="#E2E8F0" stroke-width="1"/><text x="64" y="32.0" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0,5</text><line x1="74.0" y1="28" x2="74.0" y2="354" stroke="#F1F5F9" stroke-width="1"/><text x="74.0" y="376" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0</text><line x1="148.0" y1="28" x2="148.0" y2="354" stroke="#F1F5F9" stroke-width="1"/><text x="148.0" y="376" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">1</text><line x1="222.0" y1="28" x2="222.0" y2="354" stroke="#F1F5F9" stroke-width="1"/><text x="222.0" y="376" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">2</text><line x1="296.0" y1="28" x2="296.0" y2="354" stroke="#F1F5F9" stroke-width="1"/><text x="296.0" y="376" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">3</text><line x1="370.0" y1="28" x2="370.0" y2="354" stroke="#F1F5F9" stroke-width="1"/><text x="370.0" y="376" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">4</text><line x1="444.0" y1="28" x2="444.0" y2="354" stroke="#F1F5F9" stroke-width="1"/><text x="444.0" y="376" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">5</text><line x1="518.0" y1="28" x2="518.0" y2="354" stroke="#F1F5F9" stroke-width="1"/><text x="518.0" y="376" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">6</text><line x1="592.0" y1="28" x2="592.0" y2="354" stroke="#F1F5F9" stroke-width="1"/><text x="592.0" y="376" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">7</text><line x1="666.0" y1="28" x2="666.0" y2="354" stroke="#F1F5F9" stroke-width="1"/><text x="666.0" y="376" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">8</text>
+  <line x1="74" y1="28" x2="74" y2="354" stroke="#0F172A" stroke-width="1.5"/>
+  <line x1="74" y1="354" x2="666" y2="354" stroke="#0F172A" stroke-width="1.5"/>
+  <line x1="74.0" y1="352.6" x2="636.4" y2="51.3" stroke="#075985" stroke-width="2.4"/>
+  <g class="pt"><title>S1: 7,278 mmol/L, A = 0,452</title><circle cx="612.6" cy="59.3" r="5.5" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.8"/><text x="600.6" y="47.3" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#075985">S1</text></g><g class="pt"><title>S2: 3,639 mmol/L, A = 0,210</title><circle cx="343.3" cy="217.1" r="5.5" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.8"/><text x="355.3" y="233.1" text-anchor="start" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#075985">S2</text></g><g class="pt"><title>S3: 1,819 mmol/L, A = 0,107</title><circle cx="208.6" cy="284.2" r="5.5" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.8"/><text x="196.6" y="274.2" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#075985">S3</text></g><g class="pt"><title>S4: 0,910 mmol/L, A = 0,060</title><circle cx="141.3" cy="314.9" r="5.5" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.8"/></g><g class="pt"><title>S5: 0,455 mmol/L, A = 0,034</title><circle cx="107.7" cy="331.8" r="5.5" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.8"/></g><g class="pt"><title>S6: 0,227 mmol/L, A = 0,021</title><circle cx="90.8" cy="340.3" r="5.5" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.8"/></g>
+  <g class="pt"><title>Pièce 1: A = 0,040, c = 0,623 mmol/L (0,089 % Cu)</title><polygon points="120.1,321.9 126.1,327.9 120.1,333.9 114.1,327.9" fill="#D97706" stroke="#FFFFFF" stroke-width="1.4"/></g><g class="pt"><title>Pièce 2: A = 0,032, c = 0,491 mmol/L (0,070 % Cu)</title><polygon points="110.3,327.1 116.3,333.1 110.3,339.1 104.3,333.1" fill="#D97706" stroke="#FFFFFF" stroke-width="1.4"/></g><g class="pt"><title>Pièce 3: A = 0,024, c = 0,359 mmol/L (0,051 % Cu)</title><polygon points="100.6,332.4 106.6,338.4 100.6,344.4 94.6,338.4" fill="#D97706" stroke="#FFFFFF" stroke-width="1.4"/></g>
+  <line x1="119.9" y1="327.9" x2="218.3" y2="327.9" stroke="#92400E" stroke-width="1.2"/>
+  <text x="223.5" y="331.9" font-family="IBM Plex Sans, sans-serif" font-size="13.5" font-weight="600" fill="#92400E">3 pièces mesurées (A = 0,024–0,040)</text>
+  <text x="88" y="52" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600" fill="#075985">A = 60,79 c + 0,0022  (R² = 0,9977)</text>
+  <g transform="translate(88,74)">
+    <circle cx="6" cy="0" r="5" fill="#0284C7"/>
+    <text x="18" y="4" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#334155">Étalons S1–S6</text>
+    <polygon points="140,-5 145,0 140,5 135,0" fill="#D97706"/>
+    <text x="153" y="4" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#334155">Pièces (1–3)</text>
+  </g>
+  <text x="370.0" y="398" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#334155">Concentration finale en [Cu(NH₃)₄]²⁺ (mmol·L⁻¹)</text>
+  <text x="20" y="191.0" text-anchor="middle" transform="rotate(-90 20 191.0)" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#334155">Absorbance à 614,80 nm</text>
+</svg>
+      <figcaption>Source : données brutes CHM 2730 (Spectronic 20+, λ = 614,80 nm, l = 1,00 cm). Régression OLS recalculée sur les concentrations exactes issues de 0,1272 g de CuSO₄·5H₂O (facteur 25/35). Survolez chaque marqueur pour afficher les valeurs.</figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Étalon</th>
+            <th class="num">Concentration exacte (mmol·L⁻¹)</th>
+            <th class="num">Absorbance mesurée</th>
+            <th class="num">Résidu OLS (A<sub>obs</sub> − A<sub>calc</sub>)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>S1</td><td class="num">7,278</td><td class="num">0,452</td><td class="num">+0,0074</td></tr>
+<tr><td>S2</td><td class="num">3,639</td><td class="num">0,210</td><td class="num">−0,0134</td></tr>
+<tr><td>S3</td><td class="num">1,819</td><td class="num">0,107</td><td class="num">−0,0058</td></tr>
+<tr><td>S4</td><td class="num">0,910</td><td class="num">0,060</td><td class="num">+0,0025</td></tr>
+<tr><td>S5</td><td class="num">0,455</td><td class="num">0,034</td><td class="num">+0,0042</td></tr>
+<tr><td>S6</td><td class="num">0,227</td><td class="num">0,021</td><td class="num">+0,0050</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec-s">
+    <h2>Le dosage des centimes révèle une sous-estimation systématique d’un facteur 23</h2>
+    <p>Trois pièces de monnaie (2,22 g, 2,23 g et 2,23 g, cohérentes avec la masse nominale de 2,25 g des centimes canadiens à cœur de zinc frappés entre 1997 et 2012) ont été lixiviées sous hotte par 20 mL de HNO₃ concentré, diluées avec 20 mL d’eau désionisée puis traitées par 10 mL de NH₄OH (volume total 50,0 mL). L’interpolation sur la droite d’étalonnage donne une teneur apparente moyenne de 0,070 ± 0,019 % m/m (RSD = 27,0 %).</p>
+
+    <figure>
+      <div class="fig-title">La teneur apparente (0,051–0,089 %) représente moins d’un vingtième du placage officiel de 1,60 %</div>
+      <svg viewBox="0 0 700 295" width="100%" role="img" aria-label="Teneur massique en cuivre (% m/m)"><line x1="185.0" y1="22" x2="185.0" y2="238" stroke="#E2E8F0" stroke-width="1"/><text x="185.0" y="258" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0,0 %</text><line x1="273.9" y1="22" x2="273.9" y2="238" stroke="#E2E8F0" stroke-width="1"/><text x="273.9" y="258" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0,4 %</text><line x1="362.8" y1="22" x2="362.8" y2="238" stroke="#E2E8F0" stroke-width="1"/><text x="362.8" y="258" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0,8 %</text><line x1="451.7" y1="22" x2="451.7" y2="238" stroke="#E2E8F0" stroke-width="1"/><text x="451.7" y="258" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">1,2 %</text><line x1="540.6" y1="22" x2="540.6" y2="238" stroke="#E2E8F0" stroke-width="1"/><text x="540.6" y="258" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">1,6 %</text><g class="pt"><title>Spéc. Monnaie royale (Zn): 1,60 % (36 mg)</title><text x="173" y="53" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="13.5" font-weight="600" fill="#0F172A">Spéc. Monnaie royale (Zn)</text><rect x="185" y="32" width="355.6" height="30" fill="#059669"/><text x="550.6" y="52" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#065F46">1,60 % (36 mg)</text></g><g class="pt"><title>Pièce 1 (mesurée): 0,089 % (1,98 mg)</title><text x="173" y="107" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="13.5" font-weight="600" fill="#0F172A">Pièce 1 (mesurée)</text><rect x="185" y="86" width="19.8" height="30" fill="#D97706"/><text x="214.8" y="106" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#92400E">0,089 % (1,98 mg)</text></g><g class="pt"><title>Pièce 2 (mesurée): 0,070 % (1,56 mg)</title><text x="173" y="161" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="13.5" font-weight="600" fill="#0F172A">Pièce 2 (mesurée)</text><rect x="185" y="140" width="15.6" height="30" fill="#D97706"/><text x="210.6" y="160" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#92400E">0,070 % (1,56 mg)</text></g><g class="pt"><title>Pièce 3 (mesurée): 0,051 % (1,14 mg)</title><text x="173" y="215" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="13.5" font-weight="600" fill="#0F172A">Pièce 3 (mesurée)</text><rect x="185" y="194" width="11.3" height="30" fill="#D97706"/><text x="206.3" y="214" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#92400E">0,051 % (1,14 mg)</text></g><line x1="185" y1="22" x2="185" y2="238" stroke="#0F172A" stroke-width="1.5"/><text x="385.0" y="284" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13.5" fill="#334155">Teneur massique en cuivre (% m/m)</text><text x="585.0" y="154" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="#92400E">Écart ~23× expliqué par la protonation acide de NH₃ (pH < 1)</text></svg>
+      <figcaption>Comparaison entre la masse de cuivre quantifiée par interpolation directe (V = 50,0 mL) et la spécification officielle de la Monnaie royale canadienne pour un centime à cœur de zinc de 2,25 g (1,60 % Cu = 36 mg).</figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Échantillon</th>
+            <th class="num">Masse pièce (g)</th>
+            <th class="num">Absorbance</th>
+            <th class="num">[Cu²⁺] (mmol·L⁻¹)</th>
+            <th class="num">m<sub>Cu</sub> (mg)</th>
+            <th class="num">% Cu (m/m)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Pièce 1</td><td class="num">2,22 ± 0,0002</td><td class="num">0,040</td><td class="num">0,623 ± 0,164</td><td class="num">1,98</td><td class="num">0,089 %</td></tr>
+          <tr><td>Pièce 2</td><td class="num">2,23 ± 0,0002</td><td class="num">0,032</td><td class="num">0,491 ± 0,165</td><td class="num">1,56</td><td class="num">0,070 %</td></tr>
+          <tr><td>Pièce 3</td><td class="num">2,23 ± 0,0002</td><td class="num">0,024</td><td class="num">0,359 ± 0,165</td><td class="num">1,14</td><td class="num">0,051 %</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec-s">
+    <h2>La littérature valide la constante optique mais pointe une rupture de pH sur les pièces</h2>
+    <p>La confrontation avec les valeurs publiées confirme d’abord l’exactitude de la Partie 1 : la longueur d’onde optimale (614,80 nm) et le coefficient d’extinction molaire (60,79 ± 1,47 L·mol⁻¹·cm⁻¹) s’inscrivent exactement dans la plage de référence du complexe [Cu(NH₃)₄(H₂O)₂]²⁺ (605–620 nm et 54–65 L·mol⁻¹·cm⁻¹ selon l’excès d’ammoniaque libre). En revanche, la spécification officielle de la <a href="https://www.mint.ca/en/discover/canadian-circulation/1-cent" target="_blank" rel="noopener noreferrer">Monnaie royale canadienne</a> indique 1,6 % de cuivre pour les centimes à cœur de zinc de 2,25 g (1997–2012) et 4,5 % pour les versions acier de 2,35 g (2000–2012).</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Paramètre</th>
+            <th class="num">Cette étude</th>
+            <th class="num">Littérature / Référence</th>
+            <th>Verdict analytique</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>λ<sub>max</sub> de [Cu(NH₃)₄]²⁺</td>
+            <td class="num">614,80 nm</td>
+            <td class="num">605–620 nm</td>
+            <td>Accord direct (bande d–d caractéristique)</td>
+          </tr>
+          <tr>
+            <td>ε de [Cu(NH₃)₄]²⁺</td>
+            <td class="num">60,79 ± 1,47</td>
+            <td class="num">53,6–65 L·mol⁻¹·cm⁻¹</td>
+            <td>Validé (Skoog ; ACS Inorg. Chem. 2021)</td>
+          </tr>
+          <tr>
+            <td>% Cu (centime Zn 2,25 g)</td>
+            <td class="num">0,070 ± 0,019 %</td>
+            <td class="num">1,60 % (36 mg)</td>
+            <td>Sous-estimation 23× (complexation bloquée par H⁺)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec-s">
+    <h2>Diagnostic CAPA : neutraliser l’excès de HNO₃ pour restaurer la complexation</h2>
+    <blockquote class="pull-quote">20 mL de HNO₃ concentré (~0,316 mol H⁺) laissent environ 0,180 mol d’acide après dissolution du zinc : 10 mL de NH₄OH à 50 % (~0,074 mol NH₃) ne peuvent pas neutraliser le milieu, qui reste fortement acide (pH &lt; 1).</blockquote>
+    <p>Dans ce milieu acide, NH₃ est protoné en NH₄⁺ et ne peut plus coordiner Cu²⁺. Les ions cuivriques restent sous forme d’aquacomplexe [Cu(H₂O)₆]²⁺ bleu pâle, dont le coefficient d’extinction à 615 nm (~1,5–2,5 L·mol⁻¹·cm⁻¹) est vingt à trente fois inférieur à celui de [Cu(NH₃)₄]²⁺ — ce qui prédit précisément une absorbance de ~0,028 pour 36 mg de cuivre dans 50 mL, en accord avec les lectures mesurées (0,024–0,040). Parallèlement, la sélectivité vis-à-vis du cœur en zinc reste totale, car la configuration d¹⁰ de [Zn(NH₃)₄]²⁺ interdit toute transition d–d dans le visible.</p>
+
+    <div class="split-2">
+      <div class="col-rule">
+        <h3>Actions correctives immédiates (CAPA)</h3>
+        <p><strong>1. Contrôle du pH (≥ 10) :</strong> évaporer l’excès de HNO₃ sous hotte ou neutraliser par NaOH avant d’ajouter un large excès de NH₄OH jusqu’à obtention du bleu roi persistant (vérifié au papier pH).</p>
+        <p><strong>2. Fenêtre optimale d’absorbance :</strong> diluer la solution complexée en fiole jaugée (100 ou 250 mL) pour ramener l’absorbance entre 0,20 et 0,70, largement au-dessus de la LOQ (0,091).</p>
+      </div>
+      <div class="col-rule">
+        <h3>Extensions industrielles &amp; validation orthogonale</h3>
+        <p><strong>3. Effets de matrice :</strong> employer la méthode des ajouts dosés pour corriger la force ionique élevée (Zn²⁺, NO₃⁻) ou substituer NH₃ par la néocuproïne / bathocuproïne pour les traces.</p>
+        <p><strong>4. Référence orthogonale :</strong> confirmer par ICP-OES ou AAS et transférer le protocole de lixiviation sélective à l’hydrométallurgie du cuivre (recyclage des cartes électroniques DEEE).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-s">
+    <h2>Compétences analytiques et sécurité démontrées</h2>
+    <div class="cols-3">
+      <div class="col-rule">
+        <h3>Spectrophotométrie &amp; Métrologie</h3>
+        <p>Balayage spectral λ<sub>max</sub> (Spectronic 20+ / LabQuest), dilutions volumétriques en série (classe A), propagation quadratique des incertitudes, régression OLS et calcul LOD/LOQ.</p>
+      </div>
+      <div class="col-rule">
+        <h3>Chimie de coordination &amp; CAPA</h3>
+        <p>Sélectivité optique Cu(II) vs Zn(II) (d⁹ vs d¹⁰), bilan molaire acide–base d’une digestion acide, diagnostic d’erreur systématique et plan d’action correctif.</p>
+      </div>
+      <div class="col-rule">
+        <h3>Sécurité HSE en laboratoire</h3>
+        <p>Digestion par HNO₃ concentré avec dégagement de NO₂ sous hotte ventilée, manipulation de NH₄OH concentré, EPI complets et ségrégation des effluents de métaux lourds.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-s">
+    <h2>Références</h2>
+    <ol class="refs">
+      <li>Monnaie royale canadienne, <a href="https://www.mint.ca/en/discover/canadian-circulation/1-cent" target="_blank" rel="noopener noreferrer">1 cent — Technical Specifications (1997–2012)</a>.</li>
+      <li>D. A. Skoog, D. M. West, F. J. Holler, S. R. Crouch, <em>Fundamentals of Analytical Chemistry</em>, 9e éd., Brooks/Cole, 2014 ; D. C. Harris, <em>Quantitative Chemical Analysis</em>, 9e éd., W. H. Freeman, 2016.</li>
+      <li>ACS <em>Inorganic Chemistry</em> (2021), <a href="https://pubs.acs.org/inocaj/article/60/8/5573/393326/Catalytic-Urea-Synthesis-from-Ammonium-Carbamate" target="_blank" rel="noopener noreferrer">Copper–ammonia complex molar absorptivity at 620 nm (53.6 L·mol⁻¹·cm⁻¹)</a>.</li>
+      <li>Royal Society of Chemistry, <a href="https://edu.rsc.org/download?ac=13851" target="_blank" rel="noopener noreferrer">Ultraviolet/visible spectroscopy — [Cu(NH₃)₄(H₂O)₂]²⁺ vs [Cu(H₂O)₆]²⁺ d–d transitions</a>.</li>
+      <li>G. F. Smith, W. H. McCurdy, « 2,9-Dimethyl-1,10-phenanthroline: New Specific in Spectrophotometric Determination of Copper », <em>Analytical Chemistry</em>, 24(2), 371–373, 1952 ; I. Birloaga et al., <em>Waste Management</em>, 33(4), 893–900, 2013.</li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>

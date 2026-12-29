@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="portfolio:id" content="chg3335-controle-co2">
+  <meta name="portfolio:title" content="Modélisation dynamique et commande PI d’une capture de CO₂ à l’ammoniac aqueux">
+  <meta name="portfolio:discipline" content="Contrôle des procédés">
+  <meta name="portfolio:discipline_en" content="Process Control">
+  <meta name="portfolio:course" content="CHG 3335 · uOttawa">
+  <meta name="portfolio:date" content="2026-04">
+  <meta name="portfolio:date_label" content="Hiver 2026">
+  <meta name="portfolio:summary" content="Modèle dynamique non linéaire (84 variables, 79 équations, 5 DDL) sous Altair Embed d’un absorbeur de CO₂ à 6 étages avec recyclage d’ammoniac : identification FOPDT, synthèse directe de 3 boucles PI, rejet de perturbations (+33 % CO₂, +25 % débit) et analyse de saturation de vanne.">
+  <meta name="portfolio:tags" content="Contrôle des procédés, Régulation PI, Synthèse directe, Capture de CO2, Altair Embed, FOPDT">
+  <meta name="portfolio:metrics" content="Capture CO₂ ≥ 90,0 %|3 boucles PI · 5 DDL|Pic CO₂ −43 % en BF">
+  <title>Armand Fankoua · Modélisation dynamique et commande PI d’une capture de CO₂ à l’ammoniac aqueux</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+/* Utilitarian · Process Control Engineering · numeral-led answer-first hero · Architecture → PI Tuning → Disturbance Rejection → Saturation CAPA → Sources · Space Grotesk + IBM Plex Sans + IBM Plex Mono · Crisp white #FFFFFF + Cobalt/Emerald/Amber · 0px radius · Emphasis: 90.0% CO2 capture · Signature: real-data 100k-point disturbance rejection curves · Inline SVG flow + 2 multi-series time-series charts */
+:root {
+  --paper: #FFFFFF;
+  --ink: #0F172A;
+  --ink2: #334155;
+  --mute: #475569;
+  --hair: #CBD5E1;
+  --accent: #0284C7;
+  --accent-text: #075985;
+  --accent-2: #059669;
+  --accent-2-text: #065F46;
+  --warn-text: #92400E;
+  --pad-x: clamp(24px, 10.4vw, 112px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+body {
+  margin: 0;
+  padding: 28px var(--pad-x) 88px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.62;
+}
+a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+a:hover { color: var(--ink); }
+
+/* Minimal top utility nav */
+.top-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  margin-bottom: 40px;
+  border-bottom: 1px solid var(--hair);
+  font-size: 14px;
+}
+.top-nav a { text-decoration: none; font-weight: 500; }
+.top-nav .lang-switch { display: flex; gap: 12px; font-family: "IBM Plex Mono", monospace; font-size: 13px; }
+.top-nav .lang-switch .active { color: var(--ink); font-weight: 600; border-bottom: 2px solid var(--accent-text); padding-bottom: 2px; }
+
+/* Fluid 12-column grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+}
+.sec-s { margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--hair); }
+.measure { max-width: 66ch; }
+
+/* Hero */
+.hero { align-items: end; }
+.hero-main { grid-column: 1 / 9; }
+.hero-num { grid-column: 9 / 13; border-left: 2px solid var(--accent-2); padding-left: 24px; }
+h1 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(34px, 4.2vw, 48px);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  margin: 0 0 18px;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.deck {
+  font-size: 17px;
+  line-height: 1.58;
+  color: var(--ink2);
+  margin: 0 0 16px;
+  max-width: 64ch;
+}
+.byline {
+  font-size: 14px;
+  color: var(--mute);
+  margin: 0;
+}
+.big-num {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(48px, 5.2vw, 68px);
+  font-weight: 700;
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+  color: var(--accent-2-text);
+  margin: 0 0 8px;
+}
+.big-cap {
+  font-size: 14px;
+  color: var(--ink2);
+  margin: 0;
+  line-height: 1.45;
+}
+
+/* Open metric strip */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 1px solid var(--hair);
+}
+.kpi-val {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.kpi-val.warn { color: var(--warn-text); }
+.kpi-val.ok { color: var(--accent-2-text); }
+.kpi-desc { font-size: 13.5px; color: var(--mute); margin-top: 4px; line-height: 1.4; }
+
+/* Section typography */
+h2 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(24px, 2.6vw, 31px);
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+h3 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 18px;
+  line-height: 1.3;
+  margin: 24px 0 8px;
+  color: var(--ink);
+}
+p { margin: 0 0 16px; color: var(--ink2); }
+.split-left { grid-column: 1 / 5; }
+.split-right { grid-column: 5 / 13; }
+.full { grid-column: 1 / -1; }
+
+/* Figures & SVGs */
+figure { margin: 28px 0 12px; padding: 0; }
+.fig-title {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 0 0 14px;
+  text-wrap: pretty;
+}
+figcaption {
+  font-size: 13px;
+  color: var(--mute);
+  margin-top: 10px;
+  line-height: 1.45;
+}
+svg .series { transition: opacity 0.15s ease; cursor: default; }
+svg:hover .series:not(:hover) { opacity: 0.45; }
+
+/* Open tables */
+.table-wrap { overflow-x: auto; margin: 24px 0 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+thead th {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: left;
+  color: var(--ink);
+  padding: 10px 12px 10px 0;
+  border-bottom: 2px solid var(--ink);
+  vertical-align: bottom;
+}
+tbody td {
+  padding: 11px 12px 11px 0;
+  border-bottom: 1px solid var(--hair);
+  color: var(--ink2);
+  vertical-align: top;
+}
+td.num, th.num { text-align: right; font-family: "IBM Plex Mono", monospace; font-size: 13.5px; }
+td.num { white-space: nowrap; color: var(--ink); }
+td.ok { color: var(--accent-2-text); font-weight: 600; }
+td.warn { color: var(--warn-text); font-weight: 600; }
+
+/* Pull quote / CAPA verdict */
+blockquote.verdict {
+  margin: 28px 0;
+  padding: 4px 0 4px 24px;
+  border-left: 3px solid var(--warn-text);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(20px, 2.2vw, 26px);
+  line-height: 1.35;
+  color: var(--ink);
+  max-width: 54ch;
+}
+blockquote.verdict span { color: var(--warn-text); font-weight: 700; }
+
+/* References */
+ol.refs { padding-left: 20px; margin: 12px 0 0; }
+ol.refs li { margin-bottom: 10px; font-size: 14.5px; color: var(--ink2); line-height: 1.5; }
+
+/* Equation line */
+.eq {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 14px;
+  color: var(--ink);
+  padding: 10px 0 10px 18px;
+  border-left: 2px solid var(--accent);
+  margin: 16px 0;
+}
+
+@media screen and (max-width: 820px) {
+  .hero-main, .hero-num, .split-left, .split-right { grid-column: 1 / -1; }
+  .hero-num { border-left: none; border-top: 2px solid var(--accent-2); padding-left: 0; padding-top: 16px; }
+  .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  *:not(.img-wrap) { overflow: visible !important; }
+  * { white-space: normal !important; }
+  section, .sec, .sec-s { margin-top: 32px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child), .kpi-strip { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+  .top-nav { display: none; }
+}
+</style>
+</head>
+<body>
+  <nav class="top-nav" aria-label="Navigation">
+    <a href="index.html">← Portfolio · Armand Fankoua</a>
+    <div class="lang-switch">
+      <span class="active">FR</span>
+      <a href="co2-capture-control-portfolio-en.html">EN</a>
+    </div>
+  </nav>
+
+  <main>
+    <header class="grid hero">
+      <div class="hero-main">
+        <h1>Trois boucles PI maintiennent ≥ 90 % de capture du CO₂, mais la vanne d’appoint sature aux extrêmes</h1>
+        <p class="deck">Modélisation dynamique non linéaire sous Altair Embed (RK4, Δ<em>t</em> = 0,01 h) d’un procédé de capture du CO₂ par ammoniac aqueux à 6 étages avec boucle de recyclage, identification FOPDT et synthèse directe des régulateurs PI pour rejeter des perturbations d’entrée de +33 % en concentration et +25 % en débit gazeux.</p>
+        <p class="byline">Projet en équipe (CHG 3335, Université d’Ottawa, Hiver 2026) · Armand Fankoua — responsable du réglage des régulateurs PI, de la description du modèle et de la synthèse exécutive.</p>
+      </div>
+      <div class="hero-num">
+        <p class="big-num">−43 %</p>
+        <p class="big-cap">Réduction du pic transitoire de CO₂ en sortie (0,0368 vs 0,0645 en boucle ouverte) lors d’un échelon de +33 % en CO₂ entrant, tout en maintenant la capture au-dessus de 90,8 %.</p>
+      </div>
+    </header>
+
+    <div class="kpi-strip">
+      <div>
+        <div class="kpi-val ok">90,0 %</div>
+        <div class="kpi-desc">Capture CO₂ nominale (<em>y</em><sub>CO2,out</sub> = 0,03007) rétablie sans erreur statique</div>
+      </div>
+      <div>
+        <div class="kpi-val">84 / 79 / 5</div>
+        <div class="kpi-desc">Variables, équations indépendantes et degrés de liberté (2 perturbations, 3 MV)</div>
+      </div>
+      <div>
+        <div class="kpi-val">125,5 h</div>
+        <div class="kpi-desc">Constante de temps dominante du réservoir de recyclage V3 (<em>R</em>² = 0,9996)</div>
+      </div>
+      <div>
+        <div class="kpi-val warn">f₃ = 1,07</div>
+        <div class="kpi-desc">Ouverture requise aux limites combinées (<em>y</em><sub>in</sub> = 0,50, <em>G</em><sub>in</sub> = 0,0125) — saturation vanne</div>
+      </div>
+    </div>
+
+    <section class="sec-s grid">
+      <div class="split-left">
+        <h2>Architecture du procédé et bilan dynamique à 5 degrés de liberté</h2>
+      </div>
+      <div class="split-right measure">
+        <p>Le procédé modélisé représente une unité laboratoire de capture post-combustion par solution aqueuse d’ammoniac (NH₃), alternative à faible enthalpie de régénération face aux amines classiques (<a href="https://doi.org/10.1021/ie101821b" target="_blank" rel="noopener noreferrer">Zeng et al., 2011</a>; <a href="https://doi.org/10.2516/ogst/2013160" target="_blank" rel="noopener noreferrer">Yang et al., 2014</a>). Le gaz chargé en CO₂ (<em>G</em><sub>in</sub> = 0,010 kmol/h, <em>y</em><sub>in</sub> = 0,30) traverse à contre-courant un absorbeur garni à 6 étages (retenue liquide <em>m</em><sub>s</sub> = 0,4208 kmol/étage, retenue gaz <em>m</em><sub>g</sub> = 0,001075 kmol/étage), puis le solvant riche passe par le réservoir tampon V1 (<em>H</em> = 1,000 kmol), un régénérateur stationnaire supposé idéal (<em>η</em> = 100 %) et un grand réservoir de recyclage V3 (<em>m</em><sub>3</sub> = 10,000 kmol, <em>x</em><sub>NH3,V3</sub> = 0,0500).</p>
+        <p>L’analyse des degrés de liberté recense exactement 84 variables pour 79 équations algébro-différentielles, laissant 5 entrées libres : deux perturbations non mesurées (<em>G</em><sub>in</sub> et <em>y</em><sub>in</sub>) et trois ouvertures de vannes manipulées (<em>f</em>₁ pour le débit de solvant vers l’absorbeur, <em>f</em>₂ pour la soutirage de V1, et <em>f</em>₃ pour l’eau d’appoint dans V3, avec <em>k</em>₁ = <em>k</em>₂ = 0,48 kmol/h et <em>k</em>₃ = 0,161933 kmol/h). La vérification numérique sous Altair Embed confirme la conservation exacte de l’inventaire total d’azote (<em>N</em><sub>col</sub> = 0,12624 kmol, <em>N</em><sub>réservoirs</sub> = 0,55000 kmol, soit <em>N</em><sub>total</sub> = 0,67624 kmol constant à moins de 10<sup>−6</sup> kmol sur 1000 h).</p>
+      </div>
+      <div class="full">
+        <figure>
+          <p class="fig-title">Trois boucles PI décentralisées stabilisent le niveau V1, la concentration NH₃ de recyclage et le CO₂ en sortie</p>
+          <svg viewBox="0 0 700 390" width="100%" role="img" aria-label="Absorbeur garni PI architecture">
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#075985"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#D97706"/>
+    </marker>
+  </defs>
+
+  <!-- Process units -->
+  <g class="unit">
+    <title>Absorbeur garni (6 stages, m_s = 0.4208 kmol/stage)</title>
+    <rect x="170" y="72" width="128" height="140" rx="4" fill="#F8FAFC" stroke="#075985" stroke-width="2"/>
+    <line x1="170" y1="100" x2="298" y2="100" stroke="#CBD5E1" stroke-dasharray="4 3"/>
+    <line x1="170" y1="128" x2="298" y2="128" stroke="#CBD5E1" stroke-dasharray="4 3"/>
+    <line x1="170" y1="156" x2="298" y2="156" stroke="#CBD5E1" stroke-dasharray="4 3"/>
+    <line x1="170" y1="184" x2="298" y2="184" stroke="#CBD5E1" stroke-dasharray="4 3"/>
+    <text x="234" y="136" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Absorbeur garni</text>
+    <text x="234" y="156" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#475569">6 étages · NH₃(aq)</text>
+  </g>
+
+  <g class="unit">
+    <title>Réservoir V1: H = 1.0 kmol, pure integrator Kv = -0.48 kmol/h</title>
+    <rect x="178" y="246" width="112" height="58" rx="4" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.8"/>
+    <text x="234" y="271" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Réservoir V1</text>
+    <text x="234" y="290" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#475569">Niveau H = 1,0 kmol</text>
+  </g>
+
+  <g class="unit">
+    <title>Régénérateur: steady-state 100% CO2 stripping</title>
+    <rect x="372" y="246" width="124" height="58" rx="4" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.8"/>
+    <text x="434" y="271" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Régénérateur</text>
+    <text x="434" y="290" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="#475569">η = 100 % · CO₂ pur</text>
+  </g>
+
+  <g class="unit">
+    <title>Réservoir V3: x_NH3 = 0.05, τ_P = 125.45 h</title>
+    <rect x="526" y="106" width="144" height="72" rx="4" fill="#F8FAFC" stroke="#075985" stroke-width="2"/>
+    <text x="598" y="137" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Réservoir V3</text>
+    <text x="598" y="158" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#475569">Recyclage · 10 kmol</text>
+  </g>
+
+  <!-- Process flow lines -->
+  <!-- Disturbances into absorber bottom -->
+  <line x1="20" y1="194" x2="164" y2="194" stroke="#D97706" stroke-width="2.2" marker-end="url(#arr-a)"/>
+  <text x="20" y="176" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="600" fill="#92400E">Gaz entrant</text>
+  <text x="20" y="214" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#92400E">G_in, y_in (perturbations)</text>
+
+  <!-- Treated gas out top -->
+  <line x1="234" y1="72" x2="234" y2="26" stroke="#075985" stroke-width="2.2" marker-end="url(#arr-b)"/>
+  <text x="246" y="34" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="700" fill="#075985">Gaz traité y_CO2,out</text>
+  <text x="246" y="52" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#475569">Consigne 0,03 (90 %)</text>
+
+  <!-- Absorber to V1 -->
+  <line x1="234" y1="212" x2="234" y2="240" stroke="#075985" stroke-width="2" marker-end="url(#arr-b)"/>
+
+  <!-- V1 to Stripper (f2) -->
+  <line x1="290" y1="275" x2="366" y2="275" stroke="#075985" stroke-width="2" marker-end="url(#arr-b)"/>
+  <circle cx="328" cy="275" r="7" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="328" y="279" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#065F46">f2</text>
+
+  <!-- Stripper to V3 -->
+  <polyline points="496,275 598,275 598,184" fill="none" stroke="#075985" stroke-width="2" marker-end="url(#arr-b)"/>
+
+  <!-- Water makeup into V3 (f3) -->
+  <line x1="598" y1="42" x2="598" y2="100" stroke="#075985" stroke-width="2" marker-end="url(#arr-b)"/>
+  <circle cx="598" cy="70" r="7" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="598" y="74" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#065F46">f3</text>
+
+  <!-- V3 recycle to Absorber top (f1) -->
+  <polyline points="526,120 420,120 420,92 304,92" fill="none" stroke="#075985" stroke-width="2" marker-end="url(#arr-b)"/>
+  <circle cx="420" cy="106" r="7" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="420" y="110" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#065F46">f1</text>
+
+  <!-- Dashed PI control signals -->
+  <polyline points="234,58 420,58 420,96" fill="none" stroke="#059669" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arr-g)"/>
+  <text x="428" y="74" font-family="IBM Plex Sans, sans-serif" font-size="12.5" font-weight="600" fill="#065F46">Boucle 3 : y_CO2 → f₁</text>
+
+  <polyline points="234,304 234,332 328,332 328,286" fill="none" stroke="#059669" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arr-g)"/>
+  <text x="234" y="350" font-family="IBM Plex Sans, sans-serif" font-size="12.5" font-weight="600" fill="#065F46">Boucle 1 : H → f₂</text>
+
+  <text x="598" y="30" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12.5" font-weight="600" fill="#065F46">Boucle 2 : x_NH3 → f₃ (eau)</text>
+
+  <!-- Footer conservation note -->
+  <line x1="20" y1="366" x2="680" y2="366" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="20" y="384" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#475569">Bilan d'azote conservé : N_total = 0,67624 kmol (dérive < 10⁻⁶ kmol)</text>
+</svg>
+          <figcaption>Schéma procédé et appariement entrée–sortie du modèle Altair Embed (RK4, pas fixe Δt = 0,01 h). Les vannes f₁, f₂ et f₃ agissent en action inverse (K<sub>c</sub> &lt; 0) pour rejeter les variations de débit G<sub>in</sub> et de teneur y<sub>in</sub>.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sec-s">
+      <h2>Identification FOPDT et synthèse directe des trois régulateurs PI</h2>
+      <p class="measure">Chaque boucle a été identifiée par essai indiciel en boucle ouverte autour du point nominal, puis réglée par synthèse directe (Direct Synthesis). Le réservoir V1 se comporte comme un intégrateur pur (gain de vanne <em>K</em><sub>v</sub> = −0,48 kmol/h), ce qui conduit à la paire analytique <em>K</em><sub>c</sub> = 2 / (<em>K</em><sub>v</sub><em>τ</em><sub>c</sub>) et <em>τ</em><sub>I</sub> = 2<em>τ</em><sub>c</sub> avec <em>τ</em><sub>c</sub> = 2,0 h. Pour les deux boucles de composition (sans temps mort, <em>θ</em> ≈ 0), le choix conservateur <em>τ</em><sub>c</sub> = <em>τ</em><sub>P</sub> donne <em>K</em><sub>c</sub> = 1 / <em>K</em><sub>p</sub> et <em>τ</em><sub>I</sub> = <em>τ</em><sub>P</sub>, garantissant une réponse apériodique sans solliciter excessivement les vannes.</p>
+
+      <div class="eq">Intégrateur pur (V1) : K<sub>c</sub> = 2 / (K<sub>v</sub>·τ<sub>c</sub>) = −2,083, τ<sub>I</sub> = 2τ<sub>c</sub> = 4,0 h &nbsp;|&nbsp; FOPDT (θ ≈ 0) : K<sub>c</sub> = 1 / K<sub>p</sub>, τ<sub>I</sub> = τ<sub>P</sub></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Boucle (CV → MV)</th>
+              <th>Modèle identifié</th>
+              <th class="num">K<sub>p</sub> ou K<sub>v</sub></th>
+              <th class="num">τ<sub>P</sub> (h)</th>
+              <th class="num">R²</th>
+              <th class="num">K<sub>c</sub></th>
+              <th class="num">τ<sub>I</sub> (h)</th>
+              <th class="num">K<sub>i</sub> (h⁻¹)</th>
+              <th>Réponse échelon consigne</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Niveau V1 (<em>H</em> → <em>f</em>₂)</td>
+              <td>Intégrateur pur</td>
+              <td class="num">−0,4800</td>
+              <td class="num">—</td>
+              <td class="num">Exact</td>
+              <td class="num">−2,083</td>
+              <td class="num">4,00</td>
+              <td class="num">−0,521</td>
+              <td>Dépassement 14 % (13,5 % théor.), stabilisé ~11 h</td>
+            </tr>
+            <tr>
+              <td>Recyclage V3 (<em>x</em><sub>NH3</sub> → <em>f</em>₃)</td>
+              <td>FOPDT (<em>θ</em> ≈ 0)</td>
+              <td class="num">−0,0875</td>
+              <td class="num">125,45</td>
+              <td class="num">0,9996</td>
+              <td class="num">−11,43</td>
+              <td class="num">125,45</td>
+              <td class="num">−0,0911</td>
+              <td>95 % atteint en 273 h (vs 743 h à 3<em>τ</em><sub>P</sub>), dép. 3 %</td>
+            </tr>
+            <tr>
+              <td>Absorbeur (<em>y</em><sub>CO2,out</sub> → <em>f</em>₁)</td>
+              <td>FOPDT (<em>θ</em> ≈ 0)</td>
+              <td class="num">−0,2086</td>
+              <td class="num">4,738</td>
+              <td class="num">0,76</td>
+              <td class="num">−4,794</td>
+              <td class="num">4,738</td>
+              <td class="num">−1,012</td>
+              <td>95 % atteint en 15 h (vs 33 h à 3<em>τ</em><sub>P</sub>), ±2 % en 13 h</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="measure">Le coefficient <em>R</em>² = 0,76 de la boucle absorbeur ne reflète pas une erreur d’ajustement, mais une dynamique physique réelle : l’augmentation de <em>f</em>₁ fait d’abord chuter <em>y</em><sub>CO2,out</sub> rapidement (<em>τ</em><sub>P</sub> = 4,74 h), puis le retour du solvant plus chargé à travers V3 provoque une légère remontée lente (couplage multivariable par le recyclage). En boucle fermée, l’action intégrale absorbe ce couplage et ramène <em>y</em><sub>CO2,out</sub> dans la bande ±2 % en 13 h.</p>
+    </section>
+
+    <section class="sec-s">
+      <h2>Rejet des perturbations : comparaison boucle ouverte vs boucle fermée</h2>
+      <p class="measure">Les performances ont été évaluées sur deux perturbations réalistes appliquées à <em>t</em> = 1 h : une hausse de +33 % de la fraction molaire de CO₂ entrant (<em>y</em><sub>in</sub> : 0,30 → 0,40) et une hausse de +25 % du débit gazeux (<em>G</em><sub>in</sub> : 0,0100 → 0,0125 kmol/h). Les courbes ci-dessous sont tracées directement à partir des trajectoires de simulation Altair Embed (100 001 points par essai).</p>
+
+      <figure>
+        <p class="fig-title">Les boucles PI coupent le pic de CO₂ en sortie de 43 % et éliminent la perte de capture permanente</p>
+        <svg viewBox="0 0 680 410" width="100%" role="img" aria-label="Fraction molaire CO₂ en sortie (y_CO2,out)">
+  <line x1="68.0" y1="38" x2="68.0" y2="342" stroke="#F1F5F9" stroke-width="1"/><text x="68.0" y="364" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0 h</text><line x1="158.3" y1="38" x2="158.3" y2="342" stroke="#F1F5F9" stroke-width="1"/><text x="158.3" y="364" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">10 h</text><line x1="248.7" y1="38" x2="248.7" y2="342" stroke="#F1F5F9" stroke-width="1"/><text x="248.7" y="364" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">20 h</text><line x1="339.0" y1="38" x2="339.0" y2="342" stroke="#F1F5F9" stroke-width="1"/><text x="339.0" y="364" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">30 h</text><line x1="429.3" y1="38" x2="429.3" y2="342" stroke="#F1F5F9" stroke-width="1"/><text x="429.3" y="364" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">40 h</text><line x1="519.7" y1="38" x2="519.7" y2="342" stroke="#F1F5F9" stroke-width="1"/><text x="519.7" y="364" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">50 h</text><line x1="610.0" y1="38" x2="610.0" y2="342" stroke="#F1F5F9" stroke-width="1"/><text x="610.0" y="364" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">60 h</text>
+  <line x1="68" y1="342.0" x2="610" y2="342.0" stroke="#E2E8F0" stroke-width="1"/><text x="58" y="346.0" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0,02</text><line x1="68" y1="281.2" x2="610" y2="281.2" stroke-dasharray="4 3" stroke="#059669" stroke-width="1"/><text x="58" y="285.2" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0,03</text><line x1="68" y1="220.4" x2="610" y2="220.4" stroke="#E2E8F0" stroke-width="1"/><text x="58" y="224.4" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0,04</text><line x1="68" y1="159.6" x2="610" y2="159.6" stroke="#E2E8F0" stroke-width="1"/><text x="58" y="163.6" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0,05</text><line x1="68" y1="98.8" x2="610" y2="98.8" stroke="#E2E8F0" stroke-width="1"/><text x="58" y="102.8" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0,06</text><line x1="68" y1="38.0" x2="610" y2="38.0" stroke="#E2E8F0" stroke-width="1"/><text x="58" y="42.0" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0,07</text>
+  <line x1="68" y1="342" x2="610" y2="342" stroke="#0F172A" stroke-width="1.2"/>
+  <line x1="68" y1="38" x2="68" y2="342" stroke="#0F172A" stroke-width="1.2"/>
+
+  <!-- Series -->
+  <g class="series">
+    <title>BO · CO₂ +33 % (pic 0,0645)</title>
+    <polyline points="68.0,280.8 72.5,280.8 77.0,280.8 77.9,280.6 79.3,272.7 81.5,239.1 83.8,221.1 86.1,215.4 90.6,209.8 95.1,204.8 99.6,200.0 104.1,195.2 113.2,185.8 122.2,176.8 135.8,164.0 149.3,151.9 167.4,137.2 185.4,124.2 212.5,107.4 248.7,90.6 293.8,77.5 339.0,71.9 393.2,72.9 447.4,79.9 519.7,95.1 610.0,119.0" fill="none" stroke="#D97706" stroke-width="2.4" stroke-dasharray="6 4"/>
+    <circle cx="357.7" cy="71.4" r="4.5" fill="#D97706"/>
+  </g>
+  <g class="series">
+    <title>BO · Débit +25 % (pic 0,0569)</title>
+    <polyline points="68.0,280.8 72.5,280.8 77.0,280.3 77.9,251.4 79.3,218.5 81.5,196.3 83.8,191.9 86.1,190.4 90.6,187.9 95.1,185.4 99.6,182.9 104.1,180.5 113.2,175.7 122.2,171.0 135.8,164.3 149.3,158.0 167.4,150.2 185.4,143.5 212.5,135.2 248.7,127.0 293.8,120.8 339.0,118.1 393.2,118.0 447.4,120.3 519.7,125.7 610.0,134.3" fill="none" stroke="#92400E" stroke-width="2.2" stroke-dasharray="3 3"/>
+    <circle cx="365.9" cy="117.6" r="4.5" fill="#92400E"/>
+  </g>
+  <g class="series">
+    <title>BF · Débit +25 % (pic 0,0393)</title>
+    <polyline points="68.0,280.8 72.5,281.0 77.0,280.5 77.9,254.1 79.3,231.4 81.5,224.4 83.8,225.6 86.1,226.5 90.6,228.0 95.1,229.6 99.6,231.1 104.1,232.7 113.2,235.8 122.2,238.9 135.8,243.6 149.3,248.2 167.4,254.1 185.4,259.6 212.5,266.9 248.7,274.3 293.8,280.3 339.0,283.3 393.2,284.5 447.4,284.4 519.7,283.6 610.0,282.7" fill="none" stroke="#0284C7" stroke-width="2.6"/>
+    <circle cx="81.3" cy="224.4" r="4.5" fill="#0284C7"/>
+  </g>
+  <g class="series">
+    <title>BF · CO₂ +33 % (pic 0,0368)</title>
+    <polyline points="68.0,280.8 72.5,281.0 77.0,281.0 77.9,280.8 79.3,273.5 81.5,248.1 83.8,241.0 86.1,240.8 90.6,240.3 95.1,239.9 99.6,239.7 104.1,239.7 113.2,240.1 122.2,241.1 135.8,243.5 149.3,246.7 167.4,251.8 185.4,257.3 212.5,265.3 248.7,274.5 293.8,282.2 339.0,286.4 393.2,287.9 447.4,287.4 519.7,285.8 610.0,284.2" fill="none" stroke="#059669" stroke-width="2.6"/>
+    <circle cx="102.7" cy="239.7" r="4.5" fill="#059669"/>
+  </g>
+
+  <!-- Direct labels (clear of curves) -->
+  <text x="367.7" y="63.4" font-family="IBM Plex Sans, sans-serif" font-size="13.5" font-weight="600" fill="#92400E">BO · CO₂ +33 % (pic 0,0645)</text>
+  <text x="375.9" y="133.6" font-family="IBM Plex Sans, sans-serif" font-size="13.5" font-weight="600" fill="#92400E">BO · Débit +25 % (pic 0,0569)</text>
+  <text x="167.4" y="211.3" font-family="IBM Plex Sans, sans-serif" font-size="13.5" font-weight="600" fill="#075985">BF · Débit +25 % (pic 0,0393)</text>
+  <text x="167.4" y="308.6" font-family="IBM Plex Sans, sans-serif" font-size="13.5" font-weight="600" fill="#065F46">BF · CO₂ +33 % (pic 0,0368)</text>
+  <text x="616" y="285.2" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#065F46">Consigne 0,030</text>
+
+  <!-- Axis titles -->
+  <text x="339.0" y="396" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13.5" fill="#475569">Temps après l’échelon à t = 1 h (heures)</text>
+  <text x="18" y="190.0" text-anchor="middle" transform="rotate(-90 18 190.0)" font-family="IBM Plex Sans, sans-serif" font-size="13.5" fill="#475569">Fraction molaire CO₂ en sortie (y_CO2,out)</text>
+</svg>
+        <figcaption>Fraction molaire de CO₂ en sortie de l’absorbeur (y<sub>CO2,out</sub>) de 0 à 60 h pour les essais R05–R08. En boucle ouverte (BO), l’échelon de débit +25 % laisse la sortie bloquée à 0,0331 (89,0 % de capture, sous l’objectif de 90 %).</figcaption>
+      </figure>
+
+      <figure>
+        <p class="fig-title">Le réservoir de recyclage V3 amortit la dérive d’ammoniac mais impose 410 à 547 h de retour à la consigne</p>
+        <svg viewBox="0 0 680 410" width="100%" role="img" aria-label="Fraction molaire NH₃ dans V3 (x_NH3,V3)">
+  <line x1="68.0" y1="38" x2="68.0" y2="342" stroke="#F1F5F9" stroke-width="1"/><text x="68.0" y="364" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0 h</text><line x1="158.3" y1="38" x2="158.3" y2="342" stroke="#F1F5F9" stroke-width="1"/><text x="158.3" y="364" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">100 h</text><line x1="248.7" y1="38" x2="248.7" y2="342" stroke="#F1F5F9" stroke-width="1"/><text x="248.7" y="364" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">200 h</text><line x1="339.0" y1="38" x2="339.0" y2="342" stroke="#F1F5F9" stroke-width="1"/><text x="339.0" y="364" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">300 h</text><line x1="429.3" y1="38" x2="429.3" y2="342" stroke="#F1F5F9" stroke-width="1"/><text x="429.3" y="364" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">400 h</text><line x1="519.7" y1="38" x2="519.7" y2="342" stroke="#F1F5F9" stroke-width="1"/><text x="519.7" y="364" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">500 h</text><line x1="610.0" y1="38" x2="610.0" y2="342" stroke="#F1F5F9" stroke-width="1"/><text x="610.0" y="364" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">600 h</text>
+  <line x1="68" y1="342.0" x2="610" y2="342.0" stroke="#E2E8F0" stroke-width="1"/><text x="58" y="346.0" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0,045</text><line x1="68" y1="285.7" x2="610" y2="285.7" stroke-dasharray="4 3" stroke="#059669" stroke-width="1"/><text x="58" y="289.7" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0,050</text><line x1="68" y1="229.4" x2="610" y2="229.4" stroke="#E2E8F0" stroke-width="1"/><text x="58" y="233.4" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0,055</text><line x1="68" y1="173.1" x2="610" y2="173.1" stroke="#E2E8F0" stroke-width="1"/><text x="58" y="177.1" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0,060</text><line x1="68" y1="116.8" x2="610" y2="116.8" stroke="#E2E8F0" stroke-width="1"/><text x="58" y="120.8" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0,065</text><line x1="68" y1="60.5" x2="610" y2="60.5" stroke="#E2E8F0" stroke-width="1"/><text x="58" y="64.5" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569">0,070</text>
+  <line x1="68" y1="342" x2="610" y2="342" stroke="#0F172A" stroke-width="1.2"/>
+  <line x1="68" y1="38" x2="68" y2="342" stroke="#0F172A" stroke-width="1.2"/>
+
+  <g class="series">
+    <title>BO · CO₂ +33 % (dérive 0,0694)</title>
+    <polyline points="68.0,285.7 68.9,285.7 72.5,285.5 77.0,284.1 86.1,276.9 95.1,265.4 108.7,244.6 122.2,222.4 140.3,192.9 158.3,165.3 185.4,130.6 212.5,105.3 248.7,85.2 293.8,73.9 339.0,69.8 393.2,68.2 447.4,67.8 519.7,67.7 610.0,67.6" fill="none" stroke="#D97706" stroke-width="2.4" stroke-dasharray="6 4"/>
+  </g>
+  <g class="series">
+    <title>BO · Débit +25 % (dérive 0,0613)</title>
+    <polyline points="68.0,285.7 68.9,285.7 72.5,285.7 77.0,285.4 86.1,282.6 95.1,277.4 108.7,267.6 122.2,257.2 140.3,243.9 158.3,231.8 185.4,215.8 212.5,202.6 248.7,189.1 293.8,177.6 339.0,170.3 393.2,165.1 447.4,162.3 519.7,160.5 610.0,159.6" fill="none" stroke="#92400E" stroke-width="2.2" stroke-dasharray="3 3"/>
+  </g>
+  <g class="series">
+    <title>BF · CO₂ +33 % (pic 0,0563 → 0,050)</title>
+    <polyline points="68.0,285.7 68.9,285.7 72.5,283.7 77.0,277.3 86.1,261.3 95.1,248.7 108.7,237.1 122.2,229.0 140.3,221.1 158.3,216.5 185.4,214.5 212.5,216.6 248.7,222.8 293.8,232.7 339.0,242.8 393.2,253.5 447.4,262.2 519.7,270.7 610.0,277.5" fill="none" stroke="#059669" stroke-width="2.6"/>
+    <circle cx="182.5" cy="214.5" r="4.5" fill="#059669"/>
+  </g>
+  <g class="series">
+    <title>BF · Débit +25 % (pic 0,0532 → 0,050)</title>
+    <polyline points="68.0,285.7 68.9,285.7 72.5,283.0 77.0,277.6 86.1,267.9 95.1,262.2 108.7,257.8 122.2,255.0 140.3,252.2 158.3,250.7 185.4,250.3 212.5,251.6 248.7,254.7 293.8,259.8 339.0,265.0 393.2,270.5 447.4,275.0 519.7,279.4 610.0,282.8" fill="none" stroke="#0284C7" stroke-width="2.6"/>
+    <circle cx="175.6" cy="250.2" r="4.5" fill="#0284C7"/>
+  </g>
+
+  <!-- Direct labels -->
+  <text x="293.8" y="74.0" font-family="IBM Plex Sans, sans-serif" font-size="13.5" font-weight="600" fill="#92400E">BO · CO₂ +33 % (dérive 0,0694)</text>
+  <text x="339.0" y="175.4" font-family="IBM Plex Sans, sans-serif" font-size="13.5" font-weight="600" fill="#92400E">BO · Débit +25 % (dérive 0,0613)</text>
+  <text x="199.0" y="209.1" font-family="IBM Plex Sans, sans-serif" font-size="13.5" font-weight="600" fill="#065F46">BF · CO₂ +33 % (pic 0,0563 → 0,050)</text>
+  <text x="208.0" y="317.2" font-family="IBM Plex Sans, sans-serif" font-size="13.5" font-weight="600" fill="#075985">BF · Débit +25 % (pic 0,0532 → 0,050)</text>
+  <text x="616" y="289.7" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#065F46">Consigne 0,050</text>
+
+  <text x="339.0" y="396" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13.5" fill="#475569">Temps de simulation (heures)</text>
+  <text x="18" y="190.0" text-anchor="middle" transform="rotate(-90 18 190.0)" font-family="IBM Plex Sans, sans-serif" font-size="13.5" fill="#475569">Fraction molaire NH₃ dans V3 (x_NH3,V3)</text>
+</svg>
+        <figcaption>Concentration molaire en NH₃ dans le réservoir V3 (x<sub>NH3,V3</sub>) de 0 à 600 h (R05–R08). Sans régulation, l’ammoniac s’accumule jusqu’à 0,0694 (+39 %); en boucle fermée, x<sub>NH3,V3</sub> revient à 0,0500 au prix d’une baisse transitoire de retenue V3 de −15 % (8,48 kmol).</figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Perturbation (à t = 1 h)</th>
+              <th>Mode</th>
+              <th class="num">Pic y<sub>CO2,out</sub></th>
+              <th class="num">Capture min.</th>
+              <th class="num">Capture finale</th>
+              <th class="num">Pic x<sub>NH3,V3</sub></th>
+              <th class="num">t<sub>±2 %</sub> (y / x<sub>NH3</sub>)</th>
+              <th class="num">Vannes finales (f₁ / f₃)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>CO₂ entrant +33 % (0,30 → 0,40)</td>
+              <td>Boucle ouverte</td>
+              <td class="num warn">0,0645</td>
+              <td class="num warn">83,9 %</td>
+              <td class="num">95,1 % (dérive)</td>
+              <td class="num warn">0,0694</td>
+              <td class="num">—</td>
+              <td class="num">0,30 / 0,50</td>
+            </tr>
+            <tr>
+              <td>CO₂ entrant +33 % (0,30 → 0,40)</td>
+              <td>Boucle fermée PI</td>
+              <td class="num ok">0,0368</td>
+              <td class="num ok">90,8 %</td>
+              <td class="num ok">92,5 %</td>
+              <td class="num">0,0563</td>
+              <td class="num">55 h / 547 h</td>
+              <td class="num">0,40 / 0,70</td>
+            </tr>
+            <tr>
+              <td>Débit gaz +25 % (0,0100 → 0,0125)</td>
+              <td>Boucle ouverte</td>
+              <td class="num warn">0,0569</td>
+              <td class="num warn">81,0 %</td>
+              <td class="num warn">89,0 % (&lt; 90 %)</td>
+              <td class="num warn">0,0613</td>
+              <td class="num">—</td>
+              <td class="num">0,30 / 0,50</td>
+            </tr>
+            <tr>
+              <td>Débit gaz +25 % (0,0100 → 0,0125)</td>
+              <td>Boucle fermée PI</td>
+              <td class="num ok">0,0393</td>
+              <td class="num">86,9 %</td>
+              <td class="num ok">90,0 %</td>
+              <td class="num">0,0532</td>
+              <td class="num">21 h / 410 h</td>
+              <td class="num">0,41 / 0,60</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sec-s">
+      <h2>Audit critique : saturation aux limites combinées et plan CAPA</h2>
+      <blockquote class="verdict">Aux bornes supérieures simultanées (<em>y</em><sub>in</sub> = 0,50 et <em>G</em><sub>in</sub> = 0,0125 kmol/h), la vanne d’eau d’appoint exige <span>f₃ = 1,07 &gt; 1,0</span> : elle sature physiquement, déclenche un emballement intégral (windup) et laisse un écart permanent de +8 % sur <em>x</em><sub>NH3,V3</sub> (0,054).</blockquote>
+
+      <p class="measure">Cet essai aux limites révèle une vulnérabilité de conception majeure souvent invisible sur des perturbations unitaires : le dimensionnement nominal de <em>k</em>₃ (0,161933 kmol/h) ne laisse aucune réserve de capacité lorsque la charge en CO₂ et le débit gazeux augmentent ensemble. Par ailleurs, la retenue de V3 (10 kmol, soit ~42 h de temps de séjour) provoque une baisse de niveau non contrôlée de −15 % (8,48 kmol) lors de l’échelon CO₂ et ralentit le rejet de perturbation à plus de 400 h.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Vulnérabilité identifiée</th>
+              <th>Action corrective recommandée (CAPA)</th>
+              <th>Gain opérationnel attendu</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Saturation de la vanne d’eau d’appoint (<em>f</em>₃ = 1,07)</td>
+              <td>Redimensionner le coefficient de vanne à <em>k</em>₃ ≥ 0,18 kmol/h (idéalement 0,20 kmol/h pour ≥ 15 % de marge)</td>
+              <td>Élimine l’écart statique de +8 % sur <em>x</em><sub>NH3,V3</sub> à pleine charge combinée</td>
+            </tr>
+            <tr>
+              <td>Emballement intégral (integral windup) en saturation</td>
+              <td>Ajouter un schéma anti-windup (back-calculation ou blocage conditionnel) sur les trois régulateurs PI</td>
+              <td>Supprime le dépassement et le retard de désaturation lors du retour en plage nominale</td>
+            </tr>
+            <tr>
+              <td>Rejet très lent sur V3 (410–547 h)</td>
+              <td>Appliquer la règle SIMC <em>τ</em><sub>I</sub> = min(<em>τ</em><sub>P</sub>, 4<em>τ</em><sub>c</sub>) ou réduire la retenue de V3</td>
+              <td>Divise le temps de rétablissement de <em>x</em><sub>NH3,V3</sub> tout en limitant l’excursion de niveau</td>
+            </tr>
+            <tr>
+              <td>Niveau V3 flottant (−15 % en transitoire)</td>
+              <td>Ajouter une 4<sup>e</sup> variable manipulée (appoint NH₃ pur) pour découpler niveau et concentration de V3</td>
+              <td>Assure l’intégrité hydraulique de la boucle de recyclage en régime perturbé</td>
+            </tr>
+            <tr>
+              <td>Excursion initiale sous 89,5 % (~18 h sur échelon <em>G</em><sub>in</sub>)</td>
+              <td>Ajouter une action anticipatrice (feedforward) basée sur <em>G</em><sub>in</sub>/<em>y</em><sub>in</sub> et intégrer les temps morts réels de conduite/analyseur</td>
+              <td>Anticipe les pics de charge avant la dérive de <em>y</em><sub>CO2,out</sub> et valide la robustesse industrielle</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sec-s">
+      <h2>Références</h2>
+      <ol class="refs">
+        <li>Zeng, Q., Guo, Y., Niu, Z., &amp; Lin, W. (2011). Mass transfer coefficients for CO₂ absorption into aqueous ammonia solution using a packed column. <em>Industrial &amp; Engineering Chemistry Research</em>, 50(17), 10168–10175. <a href="https://doi.org/10.1021/ie101821b" target="_blank" rel="noopener noreferrer">doi.org/10.1021/ie101821b</a></li>
+        <li>Yang, N., Yu, H., Li, L., Xu, D., Han, W., Feron, P., &amp; Chen, J. (2014). Aqueous ammonia (NH₃) based post combustion CO₂ capture: A review. <em>Oil &amp; Gas Science and Technology</em>, 69(5), 931–945. <a href="https://doi.org/10.2516/ogst/2013160" target="_blank" rel="noopener noreferrer">doi.org/10.2516/ogst/2013160</a></li>
+        <li>Sultan, H., Bhatti, U. H., Muhammad, H. A., Nam, S. C., &amp; Baek, I. H. (2022). Modification of post-combustion CO₂ capture process: A techno-economic comparison. <em>ACS Omega</em>, 7(10), 8437–8455. <a href="https://doi.org/10.1021/acsomega.1c05974" target="_blank" rel="noopener noreferrer">doi.org/10.1021/acsomega.1c05974</a></li>
+        <li>IPCC (2022). <em>Climate Change 2022: Mitigation of Climate Change. Contribution of Working Group III to the Sixth Assessment Report</em>. Cambridge University Press. <a href="https://doi.org/10.1017/9781009157926" target="_blank" rel="noopener noreferrer">doi.org/10.1017/9781009157926</a></li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,345 @@
+{
+  "owner": "Armand Fankoua",
+  "github": "https://github.com/farmand822-star",
+  "generated_at": "2026-12-29T23:29:46Z",
+  "count": 7,
+  "projects": [
+    {
+      "id": "chg3527-reacteur-catalytique",
+      "date": "2026-12",
+      "course": "CHG 3527 · uOttawa",
+      "disciplines": {
+        "en": "Chemical Reaction Engineering",
+        "fr": "Génie des réactions chimiques"
+      },
+      "fr": {
+        "title": "Optimisation d’un système de réacteurs catalytiques en phase gazeuse",
+        "discipline": "Génie des réactions chimiques",
+        "date_label": "Automne 2026",
+        "summary": "Simulateur Python modulaire (10 EDOs couplées LSODA, 193 tests pytest, > 3 360 simulations) optimisant un train de 3 lits adiabatiques avec séparation inter-étages de D : 93 200 t/an de F (1,86× cible), 0,016 % de C toxique et 1 388,7 M$/an de profit estimé.",
+        "tags": [
+          "Génie des réactions",
+          "Python SciPy LSODA",
+          "EDO couplées",
+          "Réacteur lit fixe",
+          "Optimisation technico-économique",
+          "Pytest"
+        ],
+        "metrics": [
+          "Profit 1 388,7 M$/an",
+          "X_A = 99,86 % · Y_F = 0,904",
+          "y_C = 0,016 % (< 1 %)"
+        ],
+        "url": "optimisation-reacteur-catalytique-portfolio.html"
+      },
+      "en": {
+        "title": "Optimization of a Gas-Phase Catalytic Reactor System",
+        "discipline": "Chemical Reaction Engineering",
+        "date_label": "Fall 2026",
+        "summary": "Modular Python simulator (10 coupled ODEs via SciPy LSODA, 193 pytest unit tests, >3,360 screening runs) optimizing a 3-bed adiabatic reactor train with interstage D separation: 93,200 t/yr F (1.86× target), 0.016% toxic C, and $1,388.7M/yr estimated profit.",
+        "tags": [
+          "Reaction Engineering",
+          "Python SciPy LSODA",
+          "Coupled ODEs",
+          "Packed-Bed Reactor",
+          "Techno-Economic Optimization",
+          "Pytest"
+        ],
+        "metrics": [
+          "Profit $1,388.7M/yr",
+          "X_A = 99.86% · Y_F = 0.904",
+          "y_C = 0.016% (< 1%)"
+        ],
+        "url": "catalytic-reactor-optimization-portfolio-en.html"
+      }
+    },
+    {
+      "id": "chg3305-biohybrides-mof",
+      "date": "2026-05",
+      "course": "CHG 3305 · uOttawa",
+      "disciplines": {
+        "fr": "Matériaux avancés & bioprocédés",
+        "en": "Advanced Materials & Bioprocesses"
+      },
+      "fr": {
+        "title": "Biohybrides bactéries–MOF (ZIF-8) pour la bioremédiation des pesticides",
+        "discipline": "Matériaux avancés & bioprocédés",
+        "date_label": "Revue critique · 2026",
+        "summary": "Revue critique de la littérature sur l’encapsulation de Paenarthrobacter sp. L16 et de l’enzyme OPH dans un exosquelette cristallin ZIF-8 (~100 nm) : survie à 7 jours portée de < 10 % à 79 %, dégradation de 100 mg/kg de PNP en sol non stérilisé (~5–12 j) et audit génie chimique des verrous de mise à l’échelle (pH < 5, pores 3,4 Å, excès 40:1).",
+        "tags": [
+          "Matériaux avancés",
+          "MOF ZIF-8",
+          "Bioremédiation",
+          "Transfert de matière",
+          "Revue critique",
+          "Génie chimique"
+        ],
+        "metrics": [
+          "Survie 7 j : 79 % vs < 10 %",
+          "PNP 100 mg/kg : ~5–12 j",
+          "Audit échelle : pH < 5 · 40:1"
+        ],
+        "url": "biohybrides-mof-zif8-portfolio.html"
+      },
+      "en": {
+        "title": "MOF-Armored Bacterial Biohybrids (ZIF-8) for Pesticide Bioremediation",
+        "discipline": "Advanced Materials & Bioprocesses",
+        "date_label": "Critical Review · 2026",
+        "summary": "Critical literature review evaluating ZIF-8 (~100 nm) crystalline encapsulation of Paenarthrobacter sp. L16 and OPH enzyme for organophosphate pesticide bioremediation: 7-day viability raised from <10% to 79%, 100 mg/kg PNP cleared in unsterilized soils (~5–12 d), and chemical-engineering scale-up audit (pH <5 dissolution, 3.4 Å pores, 40:1 linker excess).",
+        "tags": [
+          "Advanced Materials",
+          "ZIF-8 MOF",
+          "Bioremediation",
+          "Mass Transfer",
+          "Critical Review",
+          "Chemical Engineering"
+        ],
+        "metrics": [
+          "7-day viability: 79% vs <10%",
+          "100 mg/kg PNP: ~5–12 d",
+          "Scale-up audit: pH <5 · 40:1"
+        ],
+        "url": "mof-zif8-biohybrids-portfolio-en.html"
+      }
+    },
+    {
+      "id": "chm2730-beer-lambert",
+      "date": "2026-04",
+      "course": "CHM 2730 · uOttawa",
+      "disciplines": {
+        "en": "Analytical Chemistry",
+        "fr": "Chimie analytique"
+      },
+      "fr": {
+        "title": "Validation de la loi de Beer-Lambert et dosage UV-Vis du cuivre",
+        "discipline": "Chimie analytique",
+        "date_label": "Hiver 2026",
+        "summary": "Étalonnage UV-Vis du complexe [Cu(NH₃)₄]²⁺ à 614,80 nm (R² = 0,9977 ; ε = 60,79 ± 1,47 L·mol⁻¹·cm⁻¹), calcul LOD/LOQ et diagnostic stœchiométrique CAPA sur le dosage de pièces de monnaie.",
+        "tags": [
+          "Spectrophotométrie UV-Vis",
+          "Loi de Beer-Lambert",
+          "Complexation Cu(II)",
+          "LOD/LOQ",
+          "CAPA"
+        ],
+        "metrics": [
+          "R² = 0,9977",
+          "ε = 60,79 ± 1,47 L·mol⁻¹·cm⁻¹",
+          "Diagnostic pH / LOQ"
+        ],
+        "url": "beer-lambert-cuivre-portfolio.html"
+      },
+      "en": {
+        "title": "Beer-Lambert Law Validation & UV-Vis Copper Quantification",
+        "discipline": "Analytical Chemistry",
+        "date_label": "Winter 2026",
+        "summary": "UV-Vis calibration of [Cu(NH₃)₄]²⁺ at 614.80 nm (R² = 0.9977; ε = 60.79 ± 1.47 L·mol⁻¹·cm⁻¹), LOD/LOQ audit, and stoichiometric CAPA root-cause analysis of copper recovery in Canadian cents.",
+        "tags": [
+          "UV-Vis Spectrophotometry",
+          "Beer-Lambert Law",
+          "Cu(II) Complexation",
+          "LOD/LOQ",
+          "CAPA"
+        ],
+        "metrics": [
+          "R² = 0.9977",
+          "ε = 60.79 ± 1.47 L·mol⁻¹·cm⁻¹",
+          "pH / LOQ CAPA"
+        ],
+        "url": "beer-lambert-copper-portfolio-en.html"
+      }
+    },
+    {
+      "id": "chg3335-controle-co2",
+      "date": "2026-04",
+      "course": "CHG 3335 · uOttawa",
+      "disciplines": {
+        "en": "Process Control",
+        "fr": "Contrôle des procédés"
+      },
+      "fr": {
+        "title": "Modélisation dynamique et commande PI d’une capture de CO₂ à l’ammoniac aqueux",
+        "discipline": "Contrôle des procédés",
+        "date_label": "Hiver 2026",
+        "summary": "Modèle dynamique non linéaire (84 variables, 79 équations, 5 DDL) sous Altair Embed d’un absorbeur de CO₂ à 6 étages avec recyclage d’ammoniac : identification FOPDT, synthèse directe de 3 boucles PI, rejet de perturbations (+33 % CO₂, +25 % débit) et analyse de saturation de vanne.",
+        "tags": [
+          "Contrôle des procédés",
+          "Régulation PI",
+          "Synthèse directe",
+          "Capture de CO2",
+          "Altair Embed",
+          "FOPDT"
+        ],
+        "metrics": [
+          "Capture CO₂ ≥ 90,0 %",
+          "3 boucles PI · 5 DDL",
+          "Pic CO₂ −43 % en BF"
+        ],
+        "url": "controle-capture-co2-portfolio.html"
+      },
+      "en": {
+        "title": "Dynamic Modelling and PI Control of an Aqueous Ammonia CO₂ Capture Process",
+        "discipline": "Process Control",
+        "date_label": "Winter 2026",
+        "summary": "Nonlinear dynamic model (84 variables, 79 equations, 5 DOF) in Altair Embed for a 6-stage aqueous ammonia CO₂ absorber with recycle loop: FOPDT identification, Direct Synthesis PI tuning across 3 loops, disturbance rejection (+33% CO₂, +25% gas flow), and valve-saturation audit.",
+        "tags": [
+          "Process Control",
+          "PI Tuning",
+          "Direct Synthesis",
+          "CO2 Capture",
+          "Altair Embed",
+          "FOPDT"
+        ],
+        "metrics": [
+          "CO₂ capture ≥ 90.0%",
+          "3 PI loops · 5 DOF",
+          "−43% CO₂ peak in CL"
+        ],
+        "url": "co2-capture-control-portfolio-en.html"
+      }
+    },
+    {
+      "id": "chg2714-stockage-nucleaire",
+      "date": "2026-04",
+      "course": "CHG 2714 · uOttawa",
+      "disciplines": {
+        "en": "Chemical Engineering",
+        "fr": "Génie chimique"
+      },
+      "fr": {
+        "title": "Conception thermique d’un stockage sec de combustible nucléaire usé",
+        "discipline": "Génie chimique",
+        "date_label": "Hiver 2026",
+        "summary": "Dimensionnement thermique passif de 200 m³ de déchets radioactifs (1,6 kW/m³) sur 40 m × 20 m : conduction multicouche, ailettes annulaires (fonctions de Bessel I/K), optimisation Solver (C1 vs C2) et conformité CCSN/AIEA.",
+        "tags": [
+          "Transfert de chaleur",
+          "Ailettes annulaires",
+          "Fonctions de Bessel",
+          "Excel Solver",
+          "Sûreté nucléaire CCSN"
+        ],
+        "metrics": [
+          "T_cœur = 233,0 °C (marge 67 °C)",
+          "63 conteneurs · 200 m³",
+          "η_o = 0,730"
+        ],
+        "url": "stockage-nucleaire-portfolio.html"
+      },
+      "en": {
+        "title": "Passive Thermal Design of a Dry-Cask Spent Nuclear Fuel Storage System",
+        "discipline": "Chemical Engineering",
+        "date_label": "Winter 2026",
+        "summary": "Passive air-cooled thermal design for 200 m³ of radioactive waste (1.6 kW/m³) on a 40 m × 20 m plot: multi-layer radial conduction, annular concrete fins via Bessel I/K functions, Excel Solver optimization (C1 vs C2), and CNSC/IAEA compliance.",
+        "tags": [
+          "Heat Transfer",
+          "Annular Fins",
+          "Bessel Functions",
+          "Excel Solver",
+          "CNSC Nuclear Safety"
+        ],
+        "metrics": [
+          "T_core = 233.0 °C (67 °C margin)",
+          "63 casks · 200 m³",
+          "η_o = 0.730"
+        ],
+        "url": "nuclear-dry-cask-portfolio-en.html"
+      }
+    },
+    {
+      "id": "chm2730-saccharose",
+      "date": "2026-03",
+      "course": "CHM 2730 · uOttawa",
+      "disciplines": {
+        "fr": "Chimie physique",
+        "en": "Physical Chemistry"
+      },
+      "fr": {
+        "title": "Cinétique d’hydrolyse acide du saccharose par polarimétrie",
+        "discipline": "Chimie physique",
+        "date_label": "Hiver 2026",
+        "summary": "Suivi polarimétrique (589 nm) de 6 essais cinétiques (3 conditions × 2 réplicats), validation de la loi de Biot, comparaison à la littérature (Dawber 1966, Barclay 2012) et diagnostic CAPA.",
+        "tags": [
+          "Polarimétrie",
+          "Cinétique 1er ordre",
+          "Loi de Biot",
+          "Hammett H₀",
+          "CAPA"
+        ],
+        "metrics": [
+          "R² = 0,962–0,996",
+          "6 essais cinétiques",
+          "Erreur Biot 1,9 %"
+        ],
+        "url": "cinetique-saccharose-portfolio.html"
+      },
+      "en": {
+        "title": "Acid-Catalyzed Sucrose Hydrolysis Kinetics by Polarimetry",
+        "discipline": "Physical Chemistry",
+        "date_label": "Winter 2026",
+        "summary": "Polarimetric tracking (589 nm) across 6 kinetic runs (3 conditions × 2 replicates), Biot's law validation, literature benchmarking (Dawber 1966, Barclay 2012), and CAPA diagnostics.",
+        "tags": [
+          "Polarimetry",
+          "First-Order Kinetics",
+          "Biot's Law",
+          "Hammett H₀",
+          "CAPA"
+        ],
+        "metrics": [
+          "R² = 0.962–0.996",
+          "6 kinetic runs",
+          "Biot error 1.9%"
+        ],
+        "url": "sucrose-kinetics-portfolio-en.html"
+      }
+    },
+    {
+      "id": "chg2712-reacteur-lit-fixe",
+      "date": "2025-12",
+      "course": "CHG 2712 · uOttawa",
+      "disciplines": {
+        "en": "Fluid Mechanics",
+        "fr": "Mécanique des fluides"
+      },
+      "fr": {
+        "title": "Conception hydraulique d’un réacteur catalytique à lit fixe multitubulaire",
+        "discipline": "Mécanique des fluides",
+        "date_label": "Automne 2025",
+        "summary": "Dimensionnement complet d’un procédé catalytique isotherme (conversion globale 95 %, recyclage 95 %) : optimisation itérative du faisceau multitubulaire (149 tubes BWG 20), pertes de charge Ergun et Darcy-Weisbach, sélection de pompe centrifuge Goulds NPE et analyse de fluidisation.",
+        "tags": [
+          "Mécanique des fluides",
+          "Équation d'Ergun",
+          "Darcy-Weisbach",
+          "Pompes centrifuges",
+          "Tuyauterie SCH 40",
+          "Fluidisation"
+        ],
+        "metrics": [
+          "149 tubes · ΔP −86 %",
+          "Pompe 1 : 4,56 m (Imp. D)",
+          "Conversion 95 % · R = 95 %"
+        ],
+        "url": "reacteur-lit-fixe-fluides-portfolio.html"
+      },
+      "en": {
+        "title": "Hydraulic Design of a Multitubular Catalytic Fixed-Bed Reactor",
+        "discipline": "Fluid Mechanics",
+        "date_label": "Fall 2025",
+        "summary": "End-to-end hydraulic and mechanical sizing of an isothermal liquid-phase catalytic reactor (95% global conversion, 95% recycle): iterative 149-tube bundle optimization, Ergun and Darcy-Weisbach head-loss modelling, Goulds NPE pump selection, and fluidization audit.",
+        "tags": [
+          "Fluid Mechanics",
+          "Ergun Equation",
+          "Darcy-Weisbach",
+          "Centrifugal Pumps",
+          "SCH 40 Piping",
+          "Fluidization"
+        ],
+        "metrics": [
+          "149 tubes · ΔP −86%",
+          "Pump 1: 4.56 m (Imp. D)",
+          "95% conv. · R = 95%"
+        ],
+        "url": "packed-bed-fluid-mechanics-portfolio-en.html"
+      }
+    }
+  ]
+}
