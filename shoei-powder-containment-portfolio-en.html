@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="portfolio:id" content="gng1503-shoei-poudres">
+  <meta name="portfolio:title" content="Automated Sealed Powder Containment &amp; Aspiration Station (Client: SHOEI Chemical Canada)">
+  <meta name="portfolio:discipline" content="Engineering Design">
+  <meta name="portfolio:discipline_fr" content="Conception d’ingénierie">
+  <meta name="portfolio:course" content="GNG 1503 · uOttawa">
+  <meta name="portfolio:date" content="2026-04">
+  <meta name="portfolio:date_label" content="Winter 2026">
+  <meta name="portfolio:summary" content="Team client project (role: containment design, safety/traceability integration, prototyping &amp; Design Day presentation). Sealed dumping and pneumatic Venturi-vacuum aspiration station for 300 °C nickel powder featuring weighing, thermal interlocks, RFID lot tracking, and Arduino control.">
+  <meta name="portfolio:tags" content="Client Design, Powder Containment, Venturi Vacuum, RFID Traceability, Arduino, Prototyping">
+  <meta name="portfolio:metrics" content="Ni powder · 300 °C (sealed)|Venturi vacuum · RFID tracking|Functional prototype · Design Day">
+  <title>Armand Fankoua · Automated Sealed Powder Containment &amp; Aspiration Station (SHOEI Chemical Canada)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+/* Utilitarian · Industrial Design & Powder Containment · full-width answer-first hero + 4-KPI strip · Process Overview → Architecture & Traceability → Prototype Validation → Critical Scale-Up Audit → References · Space Grotesk + IBM Plex Sans + IBM Plex Mono · Crisp white #FFFFFF + Cobalt/Emerald/Amber · 0px radius */
+:root {
+  --paper: #FFFFFF;
+  --ink: #0F172A;
+  --ink2: #334155;
+  --mute: #475569;
+  --hair: #CBD5E1;
+  --accent: #0284C7;
+  --accent-text: #075985;
+  --accent-2: #059669;
+  --accent-2-text: #065F46;
+  --warn-text: #92400E;
+  --pad-x: clamp(24px, 10.4vw, 112px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+body {
+  margin: 0;
+  padding: 28px var(--pad-x) 88px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.62;
+}
+a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+a:hover { color: var(--ink); }
+
+.top-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  margin-bottom: 36px;
+  border-bottom: 1px solid var(--hair);
+  font-size: 14px;
+}
+.top-nav a { text-decoration: none; font-weight: 500; }
+.top-nav .lang-switch { display: flex; gap: 12px; font-family: "IBM Plex Mono", monospace; font-size: 13px; }
+.top-nav .lang-switch .active { color: var(--ink); font-weight: 600; border-bottom: 2px solid var(--accent-text); padding-bottom: 2px; }
+
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }
+.sec-s { margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--hair); }
+.measure { max-width: 66ch; }
+
+h1 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(32px, 4.0vw, 46px);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  margin: 0 0 18px;
+  color: var(--ink);
+  max-width: 36ch;
+  text-wrap: pretty;
+}
+.deck { font-size: 17px; line-height: 1.58; color: var(--ink2); margin: 0 0 14px; max-width: 68ch; }
+.byline { font-size: 14px; color: var(--mute); margin: 0; }
+
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 2px solid var(--ink);
+}
+.kpi-val {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.kpi-val.ok { color: var(--accent-2-text); }
+.kpi-val.warn { color: var(--warn-text); }
+.kpi-desc { font-size: 13.5px; color: var(--mute); margin-top: 6px; line-height: 1.4; }
+
+h2 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(24px, 2.5vw, 31px);
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+p { margin: 0 0 16px; color: var(--ink2); }
+.split-left { grid-column: 1 / 5; }
+.split-right { grid-column: 5 / 13; }
+.full { grid-column: 1 / -1; }
+
+figure { margin: 28px 0 12px; padding: 0; }
+.fig-title {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 0 0 14px;
+  text-wrap: pretty;
+}
+figcaption { font-size: 13px; color: var(--mute); margin-top: 10px; line-height: 1.45; }
+
+.table-wrap { overflow-x: auto; margin: 24px 0 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+thead th {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: left;
+  color: var(--ink);
+  padding: 10px 12px 10px 0;
+  border-bottom: 2px solid var(--ink);
+  vertical-align: bottom;
+}
+tbody td {
+  padding: 11px 12px 11px 0;
+  border-bottom: 1px solid var(--hair);
+  color: var(--ink2);
+  vertical-align: top;
+}
+td.num, th.num { text-align: right; font-family: "IBM Plex Mono", monospace; font-size: 13.5px; }
+td.num { white-space: nowrap; color: var(--ink); }
+td.ok { color: var(--accent-2-text); font-weight: 600; }
+td.warn { color: var(--warn-text); font-weight: 600; }
+
+blockquote.verdict {
+  margin: 26px 0;
+  padding: 4px 0 4px 24px;
+  border-left: 3px solid var(--accent-text);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(20px, 2.1vw, 25px);
+  line-height: 1.35;
+  color: var(--ink);
+  max-width: 58ch;
+}
+blockquote.verdict span { color: var(--accent-text); font-weight: 700; }
+
+ol.refs { padding-left: 20px; margin: 12px 0 0; }
+ol.refs li { margin-bottom: 10px; font-size: 14.5px; color: var(--ink2); line-height: 1.5; }
+
+@media screen and (max-width: 820px) {
+  .split-left, .split-right { grid-column: 1 / -1; }
+  .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  .top-nav { display: none; }
+}
+  </style>
+</head>
+<body>
+  <nav class="top-nav" aria-label="Navigation">
+    <a href="index.html">← Portfolio · Armand Fankoua</a>
+    <div class="lang-switch">
+      <a href="aspiration-poudres-shoei-portfolio.html">FR</a>
+      <span class="active">EN</span>
+    </div>
+  </nav>
+
+  <main>
+    <header>
+      <h1>Safe Dumping of 300 °C Nickel Powder via Sealed Containment and Pneumatic Venturi Aspiration</h1>
+      <p class="deck">Engineering design and prototyping of an automated waste-powder dumping station for an industrial client (SHOEI Chemical Canada): sealed negative-pressure enclosure driven by a Venturi ejector, thermal interlocks, integrated weighing, RFID lot tracking, and Arduino control.</p>
+      <p class="byline">Team client project (GNG 1503, University of Ottawa, Winter 2026) · Armand Fankoua — containment architecture, safety and traceability integration, functional prototyping, and Design Day presentation (April 2026).</p>
+
+      <div class="kpi-strip">
+        <div>
+          <div class="kpi-val">300 °C</div>
+          <div class="kpi-desc">Target temperature of waste nickel powder requiring thermal interlocks prior to access</div>
+        </div>
+        <div>
+          <div class="kpi-val ok">Venturi</div>
+          <div class="kpi-desc">Pneumatic vacuum aspiration with zero moving parts contacting abrasive metal powder</div>
+        </div>
+        <div>
+          <div class="kpi-val ok">RFID + Scale</div>
+          <div class="kpi-desc">Automated lot traceability and mass logging on every powder transfer cycle</div>
+        </div>
+        <div>
+          <div class="kpi-val warn">Low-Fidelity</div>
+          <div class="kpi-desc">Sealing and lifting validated at ambient temperature; industrial 300 °C redesign required</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="sec-s grid">
+      <div class="split-left">
+        <h2>Industrial Problem &amp; Station Architecture</h2>
+        <p>Manual dumping of fine metallic waste powders (nickel powder discharged from thermal processes up to 300 °C) exposes plant operators to three coupled hazards: inhalation of airborne metal particulates, thermal burns, and broken lot-mass traceability.</p>
+        <p>The selected architecture isolates the operator from the transfer zone: containers are logged via an <strong>RFID reader</strong>, checked against a <strong>thermal interlock</strong>, and emptied inside a sealed enclosure held under negative pressure by a <strong>pneumatic Venturi ejector</strong>.</p>
+      </div>
+      <div class="split-right">
+        <figure style="margin-top:0">
+          <div class="fig-title">Functional Architecture of the Sealed Dumping &amp; Traceability Station</div>
+          <svg viewBox="0 0 760 280" width="100%" role="img" aria-label="Functional architecture of the SHOEI Chemical Canada sealed powder station">
+            <rect x="0" y="0" width="760" height="280" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+            <rect x="24" y="48" width="150" height="118" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+            <text x="99" y="72" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#075985">1. LOADING</text>
+            <text x="99" y="96" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12.5" font-weight="600" fill="#0F172A">Ni Powder Bin</text>
+            <text x="99" y="114" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11.5" fill="#475569">Up to 300 °C</text>
+            <rect x="38" y="128" width="122" height="26" fill="#ECFEFF" stroke="#0284C7" stroke-width="1"/>
+            <text x="99" y="145" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#075985">RFID + Temp Sensor</text>
+
+            <line x1="174" y1="107" x2="212" y2="107" stroke="#0F172A" stroke-width="1.5"/>
+            <polygon points="212,102 222,107 212,112" fill="#0F172A"/>
+
+            <rect x="222" y="34" width="210" height="146" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+            <text x="327" y="58" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#065F46">2. SEALED ENCLOSURE</text>
+            <text x="327" y="82" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12.5" font-weight="600" fill="#0F172A">Automated Lift &amp; Dump</text>
+            <text x="327" y="100" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11.5" fill="#475569">Safety interlock &amp; perimeter seal</text>
+            <rect x="242" y="114" width="170" height="24" fill="#ECFDF5" stroke="#059669" stroke-width="1"/>
+            <text x="327" y="130" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#065F46">Negative Pressure (Venturi)</text>
+            <rect x="242" y="144" width="170" height="24" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/>
+            <text x="327" y="160" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#334155">Integrated Load Cell</text>
+
+            <line x1="432" y1="88" x2="472" y2="88" stroke="#0F172A" stroke-width="1.5"/>
+            <polygon points="472,83 482,88 472,93" fill="#0F172A"/>
+            <text x="457" y="79" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#475569">Air+Ni</text>
+
+            <rect x="482" y="48" width="254" height="118" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+            <text x="609" y="72" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#075985">3. EXTRACTION &amp; RECOVERY</text>
+            <text x="609" y="96" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12.5" font-weight="600" fill="#0F172A">Pneumatic Venturi Ejector</text>
+            <text x="609" y="114" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11.5" fill="#475569">Sealed transfer to waste collector</text>
+            <rect x="502" y="128" width="214" height="26" fill="#FEF3C7" stroke="#D97706" stroke-width="1"/>
+            <text x="609" y="145" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#92400E">No rotary parts exposed to Ni dust</text>
+
+            <rect x="24" y="210" width="712" height="46" fill="#0F172A"/>
+            <text x="380" y="230" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#FFFFFF">CONTROL &amp; TRACEABILITY — ARDUINO (PROTOTYPE) → INDUSTRIAL PLC (TARGET)</text>
+            <text x="380" y="247" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="#CBD5E1">Cycle: RFID scan → Temperature check → Door interlock → Venturi aspiration → Weighing &amp; data log</text>
+
+            <line x1="99" y1="166" x2="99" y2="210" stroke="#0284C7" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <line x1="327" y1="180" x2="327" y2="210" stroke="#059669" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <line x1="609" y1="166" x2="609" y2="210" stroke="#D97706" stroke-width="1.2" stroke-dasharray="4 3"/>
+          </svg>
+          <figcaption>Functional architecture presented at the University of Ottawa Engineering Design Day (GNG 1503). Venturi vacuum aspiration avoids mechanical wear from abrasive nickel particles while holding the chamber under continuous negative pressure.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sec-s">
+      <h2>Client Requirements, Engineering Trade-Offs &amp; Prototype Verification</h2>
+      <p class="measure">The team executed a structured client-driven engineering process with SHOEI Chemical Canada: requirements definition, weighted decision matrix (operator safety, particulate containment, mechanical reliability, cost, and plant integration), and fabrication of a low-fidelity functional proof-of-concept using 3D printing, laser cutting, and an Arduino microcontroller to verify sealing and lifting kinematics.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Client Requirement</th>
+              <th>Selected Engineering Solution</th>
+              <th>Verification Method (GNG 1503)</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Total containment of fine nickel dust</td>
+              <td>Sealed dumping chamber with perimeter gaskets + Venturi negative-pressure aspiration</td>
+              <td>Sealing and suction checks on functional benchtop prototype at ambient conditions</td>
+              <td class="ok">Validated (bench scale)</td>
+            </tr>
+            <tr>
+              <td>Thermal safety (powder up to 300 °C)</td>
+              <td>Temperature-gated access interlock preventing door opening above safe threshold</td>
+              <td>Interlock threshold logic verified on Arduino controller</td>
+              <td class="warn">Logic verified (not tested at 300 °C)</td>
+            </tr>
+            <tr>
+              <td>Lot traceability and mass reconciliation</td>
+              <td>RFID bin identification paired with pre-/post-dump load-cell weighing</td>
+              <td>End-to-end scan and data logging demonstrated on proof-of-concept rig</td>
+              <td class="ok">Validated (proof of concept)</td>
+            </tr>
+            <tr>
+              <td>Ergonomic, repeatable dumping cycle</td>
+              <td>Automated lifting and tipping mechanism removing manual handling in dusty zone</td>
+              <td>Cyclic lifting tests on 3D-printed and laser-cut prototype</td>
+              <td class="ok">Validated (Design Day demo)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sec-s">
+      <h2>Critical Audit of Design Limits &amp; Industrial Scale-Up Gaps</h2>
+      <blockquote class="verdict">
+        The prototype proves <span>kinematics, negative-pressure containment, and traceability logic</span>; plant deployment at 300 °C requires full materials engineering, HEPA filtration, and combustible-dust compliance.
+      </blockquote>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Scale-Up Dimension</th>
+              <th>University Prototype Limitation</th>
+              <th>Industrial Deployment Requirement (SHOEI)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Thermal &amp; Abrasion Resistance</strong></td>
+              <td>Polymer and laser-cut structural components validated exclusively at ambient temperature</td>
+              <td>Abrasion-resistant stainless steel enclosure and high-temperature seals (PTFE/silicone/graphite) rated &gt; 300 °C</td>
+            </tr>
+            <tr>
+              <td><strong>Dust Safety &amp; Toxicology</strong></td>
+              <td>No combustible-dust hazard analysis or downstream HEPA filtration installed on the rig</td>
+              <td>NFPA 652 dust hazard analysis, static grounding/bonding, and industrial HEPA filtration downstream of the Venturi</td>
+            </tr>
+            <tr>
+              <td><strong>Industrial Controls</strong></td>
+              <td>Arduino microcontroller suitable for rapid prototyping but not machine-safety rated</td>
+              <td>Industrial PLC with hardwired safety relays for thermal interlocks and emergency stops</td>
+            </tr>
+            <tr>
+              <td><strong>Pneumatic Sizing</strong></td>
+              <td>Suction validated qualitatively without pressure-drop curves on actual nickel powder</td>
+              <td>Pilot testing with plant particle-size distribution (saltation velocity, clogging risk, compressed-air utility load)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sec-s">
+      <h2>References &amp; Context</h2>
+      <ol class="refs">
+        <li>University of Ottawa — <em>GNG 1503: Introduction to Engineering Design</em>, industrial client project for SHOEI Chemical Canada (Winter 2026) and Design Day showcase (April 2, 2026).</li>
+        <li>NFPA 652 — <em>Standard on the Fundamentals of Combustible Dust</em> (benchmark framework referenced for the industrial scale-up audit of metallic powder handling).</li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>

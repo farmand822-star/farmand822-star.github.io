@@ -1,8 +1,8 @@
 {
   "owner": "Armand Fankoua",
   "github": "https://github.com/farmand822-star",
-  "generated_at": "2026-12-30T00:09:23Z",
-  "count": 7,
+  "generated_at": "2026-12-30T01:41:29Z",
+  "count": 8,
   "projects": [
     {
       "id": "chg3527-reacteur-catalytique",
@@ -15,6 +15,7 @@
       "fr": {
         "title": "Optimisation d’un système de réacteurs catalytiques en phase gazeuse",
         "discipline": "Génie des réactions chimiques",
+        "course": "CHG 3527 · uOttawa",
         "date_label": "Automne 2026",
         "summary": "Projet en équipe (rôle : conception préliminaire, études paramétriques, revue du simulateur Python et rédaction). Train de 3 lits adiabatiques avec séparation inter-étages de D : 93 200 t/an de F (1,86× cible), X_A = 99,86 %, y_C = 0,016 % et marge brute simplifiée (base du cours) de 1 388,7 M$/an.",
         "tags": [
@@ -35,6 +36,7 @@
       "en": {
         "title": "Optimization of a Gas-Phase Catalytic Reactor System",
         "discipline": "Chemical Reaction Engineering",
+        "course": "CHG 3527 · uOttawa",
         "date_label": "Fall 2026",
         "summary": "Team project (role: preliminary design, parametric case studies, Python simulator review & report). 3-bed adiabatic reactor train with interstage D separation: 93,200 t/yr F (1.86× target), X_A = 99.86%, y_C = 0.016%, and $1,388.7M/yr simplified gross margin (course basis).",
         "tags": [
@@ -64,6 +66,7 @@
       "fr": {
         "title": "Modélisation dynamique et commande PI d’une capture de CO₂ à l’ammoniac aqueux",
         "discipline": "Contrôle des procédés",
+        "course": "CHG 3335 · uOttawa",
         "date_label": "Automne 2026",
         "summary": "Projet en équipe (rôle : réglage PI, description du modèle et analyse de saturation). Modèle dynamique non linéaire (84 variables, 5 DDL) sous Altair Embed d’un absorbeur de CO₂ à 6 étages : 3 boucles PI ramenant la capture à ≥ 90 % en régime permanent (creux transitoire à 86,9 % sous +25 % de débit).",
         "tags": [
@@ -84,6 +87,7 @@
       "en": {
         "title": "Dynamic Modelling and PI Control of an Aqueous Ammonia CO₂ Capture Process",
         "discipline": "Process Control",
+        "course": "CHG 3335 · uOttawa",
         "date_label": "Fall 2026",
         "summary": "Team project (role: PI tuning, model description & saturation audit). Nonlinear dynamic model (84 variables, 5 DOF) in Altair Embed for a 6-stage CO₂ absorber: 3 PI loops restore ≥ 90% steady-state capture (86.9% transient minimum on +25% gas flow step).",
         "tags": [
@@ -113,6 +117,7 @@
       "fr": {
         "title": "Biohybrides bactéries–MOF (ZIF-8) pour la bioremédiation des pesticides",
         "discipline": "Matériaux avancés & bioprocédés",
+        "course": "CHG 3305 · uOttawa",
         "date_label": "Revue critique · 2026",
         "summary": "Projet en équipe (rôle : choix du sujet, revue de littérature, structure globale et ~1/3 de la présentation). Revue critique sur les biohybrides Paenarthrobacter sp. L16 / OPH@ZIF-8 : survie à 7 j portée de < 10 % à 79 %, épuration de 100 mg/kg de PNP (~5–12 j) et audit génie chimique (pH < 5, défauts mésoporeux, excès 40:1).",
         "tags": [
@@ -133,6 +138,7 @@
       "en": {
         "title": "MOF-Armored Bacterial Biohybrids (ZIF-8) for Pesticide Bioremediation",
         "discipline": "Advanced Materials & Bioprocesses",
+        "course": "CHG 3305 · uOttawa",
         "date_label": "Critical Review · 2026",
         "summary": "Team project (role: topic selection, literature review lead, overall structure & ~1/3 of slides). Critical review of Paenarthrobacter sp. L16 / OPH@ZIF-8 biohybrids: 7-day viability lifted from <10% to 79%, 100 mg/kg PNP cleared (~5–12 d), and engineering audit (pH <5, mesoporous shell defects, 40:1 excess).",
         "tags": [
@@ -152,9 +158,60 @@
       }
     },
     {
+      "id": "gng1503-shoei-poudres",
+      "date": "2026-04",
+      "course": "GNG 1503 · uOttawa",
+      "disciplines": {
+        "fr": "Conception d’ingénierie",
+        "en": "Engineering Design"
+      },
+      "fr": {
+        "title": "Poste automatisé d’aspiration hermétique de poudres (Client : SHOEI Chemical Canada)",
+        "discipline": "Conception d’ingénierie",
+        "course": "GNG 1503 · uOttawa",
+        "date_label": "Hiver 2026",
+        "summary": "Projet client en équipe (rôle : conception du confinement, intégration sécurité/traçabilité, prototypage et présentation à la Journée de conception). Poste hermétique de déversement et d’aspiration pneumatique (effet Venturi) pour poudre de nickel à 300 °C avec pesée, verrouillage thermique, suivi RFID et commande Arduino.",
+        "tags": [
+          "Conception client",
+          "Confinement poudres",
+          "Effet Venturi",
+          "Traçabilité RFID",
+          "Arduino",
+          "Prototypage"
+        ],
+        "metrics": [
+          "Poudre Ni · 300 °C (confinement)",
+          "Aspiration Venturi · Suivi RFID",
+          "Prototype validé · Design Day"
+        ],
+        "url": "aspiration-poudres-shoei-portfolio.html"
+      },
+      "en": {
+        "title": "Automated Sealed Powder Containment & Aspiration Station (Client: SHOEI Chemical Canada)",
+        "discipline": "Engineering Design",
+        "course": "GNG 1503 · uOttawa",
+        "date_label": "Winter 2026",
+        "summary": "Team client project (role: containment design, safety/traceability integration, prototyping & Design Day presentation). Sealed dumping and pneumatic Venturi-vacuum aspiration station for 300 °C nickel powder featuring weighing, thermal interlocks, RFID lot tracking, and Arduino control.",
+        "tags": [
+          "Client Design",
+          "Powder Containment",
+          "Venturi Vacuum",
+          "RFID Traceability",
+          "Arduino",
+          "Prototyping"
+        ],
+        "metrics": [
+          "Ni powder · 300 °C (sealed)",
+          "Venturi vacuum · RFID tracking",
+          "Functional prototype · Design Day"
+        ],
+        "url": "shoei-powder-containment-portfolio-en.html"
+      }
+    },
+    {
       "id": "chm2730-beer-lambert",
       "date": "2026-04",
-      "course": "CHM 2730 · uOttawa",
+      "course": "CHM 2730 · UV-Vis Lab · uOttawa",
       "disciplines": {
         "en": "Analytical Chemistry",
         "fr": "Chimie analytique"
@@ -162,6 +219,7 @@
       "fr": {
         "title": "Validation de la loi de Beer-Lambert et dosage UV-Vis du cuivre",
         "discipline": "Chimie analytique",
+        "course": "CHM 2730 · Labo UV-Vis · uOttawa",
         "date_label": "Hiver 2026",
         "summary": "Travail en binôme (partage égal des manipulations, analyse des données et révision croisée). Étalonnage UV-Vis de [Cu(NH₃)₄]²⁺ à ~615 nm (R² = 0,9977 ; ε = 60,79 ± 1,47 L·mol⁻¹·cm⁻¹), audit LOD/LOQ (S4–S6 sous LOQ) et hypothèse CAPA sur les dosages invalides de centimes.",
         "tags": [
@@ -181,6 +239,7 @@
       "en": {
         "title": "Beer-Lambert Law Validation & UV-Vis Copper Quantification",
         "discipline": "Analytical Chemistry",
+        "course": "CHM 2730 · UV-Vis Lab · uOttawa",
         "date_label": "Winter 2026",
         "summary": "Lab partner work (equal split of execution, data analysis & peer review). UV-Vis calibration of [Cu(NH₃)₄]²⁺ at ~615 nm (R² = 0.9977; ε = 60.79 ± 1.47 L·mol⁻¹·cm⁻¹), LOD/LOQ audit (S4–S6 below LOQ), and CAPA hypothesis for invalid sub-LOQ coin readings.",
         "tags": [
@@ -209,6 +268,7 @@
       "fr": {
         "title": "Conception thermique d’un stockage sec de combustible nucléaire usé",
         "discipline": "Génie chimique",
+        "course": "CHG 2714 · uOttawa",
         "date_label": "Hiver 2026",
         "summary": "Projet en équipe (co-auteur de l’ensemble de l’étude : calculs thermiques, analyse de données et rédaction). Dimensionnement thermique passif de 200 m³ sur 40 × 20 m : ailettes annulaires (Bessel I/K), optimisation C1 vs C2 (63 fûts en marge libre ; 55 fûts / ~176 m³ en recul strict) et repères CSA N292.2 / AIEA SSG-15.",
         "tags": [
@@ -228,6 +288,7 @@
       "en": {
         "title": "Passive Thermal Design of a Dry-Cask Spent Nuclear Fuel Storage System",
         "discipline": "Chemical Engineering",
+        "course": "CHG 2714 · uOttawa",
         "date_label": "Winter 2026",
         "summary": "Team project (co-authored end-to-end: thermal calculations, data analysis & reporting). Passive dry-cask thermal design for 200 m³ on 40 × 20 m: annular fins (Bessel I/K), C1 vs C2 optimization (63 casks loose clearance; 55 casks / ~176 m³ strict setback), and CSA N292.2 / IAEA SSG-15 benchmarks.",
         "tags": [
@@ -248,7 +309,7 @@
     {
       "id": "chm2730-saccharose",
       "date": "2026-03",
-      "course": "CHM 2730 · uOttawa",
+      "course": "CHM 2730 · Labo Polarimétrie · uOttawa",
       "disciplines": {
         "fr": "Chimie physique",
         "en": "Physical Chemistry"
@@ -256,8 +317,9 @@
       "fr": {
         "title": "Cinétique d’hydrolyse acide du saccharose par polarimétrie",
         "discipline": "Chimie physique",
+        "course": "CHM 2730 · Labo Polarimétrie · uOttawa",
         "date_label": "Hiver 2026",
-        "summary": "Travail en binôme (partage égal des manipulations, de l’analyse des données et de la révision croisée) (partage égal des manipulations, analyse des données et révision croisée). Suivi polarimétrique (589 nm) de 6 essais cinétiques, vérification de la loi de Biot (validée sur S1 20 %, légère sous-estimation sur S2 40 %), effet d’acidité de Hammett H₀ et diagnostic CAPA.",
+        "summary": "Travail en binôme (partage égal des manipulations, de l’analyse des données et de la révision croisée). Suivi polarimétrique (589 nm) de 6 essais cinétiques, vérification de la loi de Biot (validée sur S1 20 %, légère sous-estimation sur S2 40 %), effet d’acidité de Hammett H₀ et diagnostic CAPA.",
         "tags": [
           "Polarimétrie",
           "Cinétique 1er ordre",
@@ -275,6 +337,7 @@
       "en": {
         "title": "Acid-Catalyzed Sucrose Hydrolysis Kinetics by Polarimetry",
         "discipline": "Physical Chemistry",
+        "course": "CHM 2730 · Polarimetry Lab · uOttawa",
         "date_label": "Winter 2026",
         "summary": "Lab partner work (equal split of execution, data analysis & peer review). Polarimetric tracking (589 nm) across 6 kinetic runs, Biot's law check (validated for 20% S1; 40% S2 slightly below +66.5°), Hammett H₀ acidity effect, and CAPA diagnostics.",
         "tags": [
@@ -303,6 +366,7 @@
       "fr": {
         "title": "Conception hydraulique d’un réacteur catalytique à lit fixe multitubulaire",
         "discipline": "Mécanique des fluides",
+        "course": "CHG 2712 · uOttawa",
         "date_label": "Automne 2025",
         "summary": "Projet en équipe (rôle : responsable réservoirs & tuyauterie, co-responsable résultats & bilans). Dimensionnement hydraulique d’un réacteur multitubulaire (149 tubes BWG 20, ΔP −86 %), sélection pompe Goulds NPE, tension mécanique en écoulement ascendant (1,76× U_mf) et borne adiabatique (≤ 4,6 K).",
         "tags": [
@@ -323,6 +387,7 @@
       "en": {
         "title": "Hydraulic Design of a Multitubular Catalytic Fixed-Bed Reactor",
         "discipline": "Fluid Mechanics",
+        "course": "CHG 2712 · uOttawa",
         "date_label": "Fall 2025",
         "summary": "Team project (role: lead on tanks & piping, co-lead on results & stream balances). Hydraulic sizing of a 149-tube catalytic reactor (ΔP −86%), Goulds NPE pump selection, upflow mechanical tension (1.76× U_mf), and adiabatic runaway bound (≤ 4.6 K).",
         "tags": [
