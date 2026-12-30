@@ -8,11 +8,11 @@
   <meta name="portfolio:discipline" content="Contrôle des procédés">
   <meta name="portfolio:discipline_en" content="Process Control">
   <meta name="portfolio:course" content="CHG 3335 · uOttawa">
-  <meta name="portfolio:date" content="2026-04">
-  <meta name="portfolio:date_label" content="Hiver 2026">
-  <meta name="portfolio:summary" content="Modèle dynamique non linéaire (84 variables, 79 équations, 5 DDL) sous Altair Embed d’un absorbeur de CO₂ à 6 étages avec recyclage d’ammoniac : identification FOPDT, synthèse directe de 3 boucles PI, rejet de perturbations (+33 % CO₂, +25 % débit) et analyse de saturation de vanne.">
+  <meta name="portfolio:date" content="2026-12">
+  <meta name="portfolio:date_label" content="Automne 2026">
+  <meta name="portfolio:summary" content="Projet en équipe (rôle : réglage PI, description du modèle et analyse de saturation). Modèle dynamique non linéaire (84 variables, 5 DDL) sous Altair Embed d’un absorbeur de CO₂ à 6 étages : 3 boucles PI ramenant la capture à ≥ 90 % en régime permanent (creux transitoire à 86,9 % sous +25 % de débit).">
   <meta name="portfolio:tags" content="Contrôle des procédés, Régulation PI, Synthèse directe, Capture de CO2, Altair Embed, FOPDT">
-  <meta name="portfolio:metrics" content="Capture CO₂ ≥ 90,0 %|3 boucles PI · 5 DDL|Pic CO₂ −43 % en BF">
+  <meta name="portfolio:metrics" content="Capture rétablie ≥ 90,0 % (min 86,9 %)|3 boucles PI · 5 DDL|Pic CO₂ −43 % en BF">
   <title>Armand Fankoua · Modélisation dynamique et commande PI d’une capture de CO₂ à l’ammoniac aqueux</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -262,9 +262,9 @@ ol.refs li { margin-bottom: 10px; font-size: 14.5px; color: var(--ink2); line-he
   <main>
     <header class="grid hero">
       <div class="hero-main">
-        <h1>Trois boucles PI maintiennent ≥ 90 % de capture du CO₂, mais la vanne d’appoint sature aux extrêmes</h1>
+        <h1>Trois boucles PI ramènent la capture du CO₂ à ≥ 90 % (creux à 86,9 %), mais la vanne d’appoint sature aux extrêmes</h1>
         <p class="deck">Modélisation dynamique non linéaire sous Altair Embed (RK4, Δ<em>t</em> = 0,01 h) d’un procédé de capture du CO₂ par ammoniac aqueux à 6 étages avec boucle de recyclage, identification FOPDT et synthèse directe des régulateurs PI pour rejeter des perturbations d’entrée de +33 % en concentration et +25 % en débit gazeux.</p>
-        <p class="byline">Projet en équipe (CHG 3335, Université d’Ottawa, Hiver 2026) · Armand Fankoua — responsable du réglage des régulateurs PI, de la description du modèle et de la synthèse exécutive.</p>
+        <p class="byline">Projet en équipe (CHG 3335, Université d’Ottawa, Automne 2026) · Armand Fankoua — responsable du réglage des régulateurs PI, de la description du modèle et de la synthèse exécutive.</p>
       </div>
       <div class="hero-num">
         <p class="big-num">−43 %</p>
@@ -297,7 +297,7 @@ ol.refs li { margin-bottom: 10px; font-size: 14.5px; color: var(--ink2); line-he
       </div>
       <div class="split-right measure">
         <p>Le procédé modélisé représente une unité laboratoire de capture post-combustion par solution aqueuse d’ammoniac (NH₃), alternative à faible enthalpie de régénération face aux amines classiques (<a href="https://doi.org/10.1021/ie101821b" target="_blank" rel="noopener noreferrer">Zeng et al., 2011</a>; <a href="https://doi.org/10.2516/ogst/2013160" target="_blank" rel="noopener noreferrer">Yang et al., 2014</a>). Le gaz chargé en CO₂ (<em>G</em><sub>in</sub> = 0,010 kmol/h, <em>y</em><sub>in</sub> = 0,30) traverse à contre-courant un absorbeur garni à 6 étages (retenue liquide <em>m</em><sub>s</sub> = 0,4208 kmol/étage, retenue gaz <em>m</em><sub>g</sub> = 0,001075 kmol/étage), puis le solvant riche passe par le réservoir tampon V1 (<em>H</em> = 1,000 kmol), un régénérateur stationnaire supposé idéal (<em>η</em> = 100 %) et un grand réservoir de recyclage V3 (<em>m</em><sub>3</sub> = 10,000 kmol, <em>x</em><sub>NH3,V3</sub> = 0,0500).</p>
-        <p>L’analyse des degrés de liberté recense exactement 84 variables pour 79 équations algébro-différentielles, laissant 5 entrées libres : deux perturbations non mesurées (<em>G</em><sub>in</sub> et <em>y</em><sub>in</sub>) et trois ouvertures de vannes manipulées (<em>f</em>₁ pour le débit de solvant vers l’absorbeur, <em>f</em>₂ pour la soutirage de V1, et <em>f</em>₃ pour l’eau d’appoint dans V3, avec <em>k</em>₁ = <em>k</em>₂ = 0,48 kmol/h et <em>k</em>₃ = 0,161933 kmol/h). La vérification numérique sous Altair Embed confirme la conservation exacte de l’inventaire total d’azote (<em>N</em><sub>col</sub> = 0,12624 kmol, <em>N</em><sub>réservoirs</sub> = 0,55000 kmol, soit <em>N</em><sub>total</sub> = 0,67624 kmol constant à moins de 10<sup>−6</sup> kmol sur 1000 h).</p>
+        <p>L’analyse des degrés de liberté recense exactement 84 variables pour 79 équations algébro-différentielles, laissant 5 entrées libres : deux perturbations non mesurées (<em>G</em><sub>in</sub> et <em>y</em><sub>in</sub>) et trois ouvertures de vannes manipulées (<em>f</em>₁ pour le débit de solvant vers l’absorbeur, <em>f</em>₂ pour le soutirage de V1, et <em>f</em>₃ pour l’eau d’appoint dans V3, avec <em>k</em>₁ = <em>k</em>₂ = 0,48 kmol/h et <em>k</em>₃ = 0,161933 kmol/h). La vérification numérique sous Altair Embed confirme la conservation exacte de l’inventaire total d’azote (<em>N</em><sub>col</sub> = 0,12624 kmol, <em>N</em><sub>réservoirs</sub> = 0,55000 kmol, soit <em>N</em><sub>total</sub> = 0,67624 kmol constant à moins de 10<sup>−6</sup> kmol sur 1000 h).</p>
       </div>
       <div class="full">
         <figure>
@@ -457,7 +457,7 @@ ol.refs li { margin-bottom: 10px; font-size: 14.5px; color: var(--ink2); line-he
         </table>
       </div>
 
-      <p class="measure">Le coefficient <em>R</em>² = 0,76 de la boucle absorbeur ne reflète pas une erreur d’ajustement, mais une dynamique physique réelle : l’augmentation de <em>f</em>₁ fait d’abord chuter <em>y</em><sub>CO2,out</sub> rapidement (<em>τ</em><sub>P</sub> = 4,74 h), puis le retour du solvant plus chargé à travers V3 provoque une légère remontée lente (couplage multivariable par le recyclage). En boucle fermée, l’action intégrale absorbe ce couplage et ramène <em>y</em><sub>CO2,out</sub> dans la bande ±2 % en 13 h.</p>
+      <p class="measure">Le coefficient <em>R</em>² = 0,76 traduit un ajustement du premier ordre (FOPDT) faible, expliqué par le couplage multivariable de la boucle de recyclage : l’augmentation de <em>f</em>₁ fait d’abord chuter <em>y</em><sub>CO2,out</sub> rapidement (<em>τ</em><sub>P</sub> = 4,74 h), puis le retour du solvant plus chargé à travers V3 provoque une légère remontée lente (couplage multivariable par le recyclage). En boucle fermée, l’action intégrale absorbe ce couplage et ramène <em>y</em><sub>CO2,out</sub> dans la bande ±2 % en 13 h.</p>
     </section>
 
     <section class="sec-s">

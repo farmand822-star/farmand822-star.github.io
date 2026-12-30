@@ -10,9 +10,9 @@
   <meta name="portfolio:course" content="CHG 3527 · uOttawa">
   <meta name="portfolio:date" content="2026-12">
   <meta name="portfolio:date_label" content="Automne 2026">
-  <meta name="portfolio:summary" content="Simulateur Python modulaire (10 EDOs couplées LSODA, 193 tests pytest, > 3 360 simulations) optimisant un train de 3 lits adiabatiques avec séparation inter-étages de D : 93 200 t/an de F (1,86× cible), 0,016 % de C toxique et 1 388,7 M$/an de profit estimé.">
+  <meta name="portfolio:summary" content="Projet en équipe (rôle : conception préliminaire, études paramétriques, revue du simulateur Python et rédaction). Train de 3 lits adiabatiques avec séparation inter-étages de D : 93 200 t/an de F (1,86× cible), X_A = 99,86 %, y_C = 0,016 % et marge brute simplifiée (base du cours) de 1 388,7 M$/an.">
   <meta name="portfolio:tags" content="Génie des réactions, Python SciPy LSODA, EDO couplées, Réacteur lit fixe, Optimisation technico-économique, Pytest">
-  <meta name="portfolio:metrics" content="Profit 1 388,7 M$/an|X_A = 99,86 % · Y_F = 0,904|y_C = 0,016 % (&lt; 1 %)">
+  <meta name="portfolio:metrics" content="X_A = 99,86 % · Y_F = 0,904|y_C = 0,016 % (&lt; 1 %)|Marge brute (cours) : 1 388,7 M$/an">
   <title>Armand Fankoua · Optimisation d’un système de réacteurs catalytiques en phase gazeuse</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -221,13 +221,13 @@ ol.refs li { margin-bottom: 10px; font-size: 14.5px; color: var(--ink2); line-he
   <main>
     <header class="grid hero">
       <div class="hero-main">
-        <h1>Trois lits adiabatiques avec séparation inter-étages de D maximisent le profit à 1,39 G$/an</h1>
+        <h1>Trois lits adiabatiques avec séparation de D atteignent 99,86 % de conversion et 0,016 % de C toxique</h1>
         <p class="deck">Modélisation par 10 équations différentielles couplées (SciPy LSODA, 193 tests unitaires pytest) et criblage de plus de 3 360 configurations pour un réseau catalytique gaz-solide à intermédiaire toxique C : la séparation de D entre lits relance l’équilibre R1 et génère +185,7 M$/an.</p>
         <p class="byline">Projet en équipe (CHG 3527, Université d’Ottawa) · Armand Fankoua — conception préliminaire, études de cas paramétriques, revue du simulateur Python et rédaction du rapport · <a href="https://github.com/rcserban07/chg3527-simulator" target="_blank" rel="noopener noreferrer">Code du simulateur Python (GitHub)</a></p>
       </div>
       <div class="hero-num">
-        <p class="big-num">1 388,7 M$</p>
-        <p class="big-cap">Profit annuel estimé (8 760 h/an) pour 1,06 M$ de CAPEX : 93 200 t/an de F (1,86× la cible), 0,016 % de C toxique en sortie et 93 K de marge thermique.</p>
+        <p class="big-num">99,86 %</p>
+        <p class="big-cap">Conversion globale de A (Y_F = 0,904 · 93 200 t/an de F · marge brute simplifiée base du cours : 1 388,7 M$/an hors utilités, séparations et main-d’œuvre) : 93 200 t/an de F (1,86× la cible), 0,016 % de C toxique en sortie et 93 K de marge thermique.</p>
       </div>
     </header>
 
@@ -441,7 +441,7 @@ ol.refs li { margin-bottom: 10px; font-size: 14.5px; color: var(--ink2); line-he
       <h2>Bilan technico-économique et audit critique (point de rosée et limites)</h2>
       <blockquote class="verdict">La vente de D séparé entre étages rapporte <span>429,6 M$/an</span> — couvrant à elle seule 99 % du coût des matières premières (435,5 M$/an) — mais le point de rosée estimé à <span>~523 K</span> impose une vérification flash Peng–Robinson avant l’ingénierie de détail.</blockquote>
 
-      <p class="measure">Le produit F assure 76 % des revenus (+1 383,7 M$/an pour 92 250 t/an récupérées à 99 %). Le catalyseur b (6 000 kg, 0,60 M$) offre le plus faible CAPEX total (1,06 M$, contre 2,26 M$ pour a et 1,68 M$ pour c) pour un profit identique à &lt; 0,05 %. Avec un facteur de marche réaliste de 8 000 h/an, le profit passe à 1 268,3 M$/an (−8,7 %) et la production reste à 85 100 t/an (1,70× la cible). L’audit thermodynamique (règle de Trouton + Clausius–Clapeyron + Raoult) montre que la pression partielle de F dans le lit 3 (26,6 bar à 400 K) dépasse <em>P</em><sup>sat</sup><sub>F</sub> (3,65 bar), donnant un point de rosée estimé à 523 K : relever toutes les entrées à 450 K maintient la faisabilité à 1 343,0 M$/an (−3,3 %).</p>
+      <p class="measure">Le produit F assure 76 % des revenus (+1 383,7 M$/an pour 92 250 t/an récupérées à 99 %). Le catalyseur b (6 000 kg, 0,60 M$) offre le plus faible CAPEX total (1,06 M$, contre 2,26 M$ pour a et 1,68 M$ pour c) pour un profit identique à &lt; 0,05 %. Avec un facteur de marche réaliste de 8 000 h/an, le profit passe à 1 268,3 M$/an (−8,7 %) et la production reste à 85 100 t/an (1,70× la cible). L’audit thermodynamique (règle de Trouton + Clausius–Clapeyron + Raoult) montre que la pression partielle de F dans le lit 3 (26,6 bar à 400 K) dépasse <em>P</em><sup>sat</sup><sub>F</sub> (3,65 bar), donnant un point de rosée estimé à ~523 K : l’opération strictement en phase gazeuse dans les lits 2–3 reste donc non confirmée tant qu’un calcul de flash ELV (Peng–Robinson) n’est pas réalisé. Une analyse de sensibilité cinétique relevant les entrées à 450 K (toujours sous 523 K) n’entraîne qu’une baisse de 3,3 % de marge (1 343,0 M$/an), mais ne règle pas le risque de condensation.</p>
 
       <div class="table-wrap">
         <table>
@@ -489,7 +489,7 @@ ol.refs li { margin-bottom: 10px; font-size: 14.5px; color: var(--ink2); line-he
           <tbody>
             <tr>
               <td>Hypothèse gaz parfait à 50 bar</td>
-              <td>Point de rosée estimé ~522–528 K &gt; 400–476 K (lits 2–3) ; entrée à 450 K coûte −3,3 %</td>
+              <td>Point de rosée ~523 K &gt; 400–476 K (lits 2–3) : phase gaz non confirmée sans flash Peng–Robinson (sensibilité cinétique 450 K : −3,3 %)</td>
               <td>Calcul flash Peng–Robinson dès obtention des propriétés critiques</td>
             </tr>
             <tr>

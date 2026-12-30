@@ -10,7 +10,7 @@
   <meta name="portfolio:course" content="CHG 2712 · uOttawa">
   <meta name="portfolio:date" content="2025-12">
   <meta name="portfolio:date_label" content="Fall 2025">
-  <meta name="portfolio:summary" content="End-to-end hydraulic and mechanical sizing of an isothermal liquid-phase catalytic reactor (95% global conversion, 95% recycle): iterative 149-tube bundle optimization, Ergun and Darcy-Weisbach head-loss modelling, Goulds NPE pump selection, and fluidization audit.">
+  <meta name="portfolio:summary" content="Team project (role: lead on tanks &amp; piping, co-lead on results &amp; stream balances). Hydraulic sizing of a 149-tube catalytic reactor (ΔP −86%), Goulds NPE pump selection, upflow mechanical tension (1.76× U_mf), and adiabatic runaway bound (≤ 4.6 K).">
   <meta name="portfolio:tags" content="Fluid Mechanics, Ergun Equation, Darcy-Weisbach, Centrifugal Pumps, SCH 40 Piping, Fluidization">
   <meta name="portfolio:metrics" content="149 tubes · ΔP −86%|Pump 1: 4.56 m (Imp. D)|95% conv. · R = 95%">
   <title>Armand Fankoua · Hydraulic Design of a Multitubular Catalytic Fixed-Bed Reactor</title>
@@ -380,7 +380,7 @@ ol.refs li { margin-bottom: 10px; font-size: 14.5px; color: var(--ink2); line-he
 
   <text x="389.0" y="322" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13.5" fill="#475569">Total dynamic head required for Pump 1 at 4 m³/h (meters of liquid)</text>
 </svg>
-        <figcaption>Total dynamic head breakdown for Pump 1 at 4 m³/h (Ergun + 20% screen allowance, Darcy-Weisbach with stainless steel roughness ε = 1.5 × 10⁻⁶ m and K<sub>L</sub> = 0.13 per gate valve).</figcaption>
+        <figcaption>Total dynamic head breakdown for Pump 1 at 4 m³/h (Ergun + 20% screen allowance, Darcy-Weisbach with stainless steel roughness ε = 1.5 × 10⁻⁶ m (commercial steel/SS roughness 1.5–4.6 × 10⁻⁵ m adds ~0.4–1.0 m to H_P1, still under 6.2 m) and K<sub>L</sub> = 0.13 per gate valve).</figcaption>
       </figure>
 
       <div class="table-wrap">
@@ -493,9 +493,9 @@ ol.refs li { margin-bottom: 10px; font-size: 14.5px; color: var(--ink2); line-he
 
     <section class="sec-s">
       <h2>Thermal stability and critical engineering audit</h2>
-      <blockquote class="verdict">Adiabatic temperature rise is only <span>0.22 K per pass</span> under 95% recycle, yet reaches <span>4.35 K at adiabatic steady state</span> across the closed loop — still well clear of thermal runaway.</blockquote>
+      <blockquote class="verdict">Adiabatic temperature rise is only <span>0.22 K per pass</span> under 95% recycle, yet reaches <span>4.35 K (absolute adiabatic ceiling ≤ 4.6 K at 100% conversion: 1.927 kmol/h × 35,000 kJ/kmol ≈ 18.7 kW / 4.09 kW·K⁻¹) at adiabatic steady state</span> across the closed loop — still well clear of thermal runaway.</blockquote>
 
-      <p class="measure">The exothermic reaction (Δ<em>H</em><sub>r</sub> = −35,000 kJ/kmol A) releases <em>Q</em><sub>G</sub> = 1,067.8 kJ/min (17.80 kW). Absorbed by the 80 m³/h reactor stream (<em>ṁ</em>₂ = 70,960 kg/h, <em>C</em><sub>p,S</sub> = 4.153 kJ/(kg·K)), the single-pass adiabatic rise is 0.217 K. However, if cooling fails permanently, all 17.80 kW must exit through the 4 m³/h net product stream (20× smaller), raising steady-state loop temperature by 4.35 K — confirming inherent thermal safety at 4.5 vol% feed while warranting a cooling-loss interlock.</p>
+      <p class="measure">The exothermic reaction (Δ<em>H</em><sub>r</sub> = −35,000 kJ/kmol A) releases <em>Q</em><sub>G</sub> = 1,067.8 kJ/min (17.80 kW). Absorbed by the 80 m³/h reactor stream (<em>ṁ</em>₂ = 70,960 kg/h, <em>C</em><sub>p,S</sub> = 4.153 kJ/(kg·K)), the single-pass adiabatic rise is 0.217 K. However, if cooling fails permanently, all 17.80 kW must exit through the 4 m³/h net product stream (20× smaller), raising steady-state loop temperature by 4.35 K (absolute adiabatic ceiling ≤ 4.6 K at 100% conversion: 1.927 kmol/h × 35,000 kJ/kmol ≈ 18.7 kW / 4.09 kW·K⁻¹) — confirming inherent thermal safety at 4.5 vol% feed while warranting a cooling-loss interlock.</p>
 
       <div class="table-wrap">
         <table>
@@ -514,7 +514,7 @@ ol.refs li { margin-bottom: 10px; font-size: 14.5px; color: var(--ink2); line-he
             </tr>
             <tr>
               <td>Closed-loop adiabatic heat balance</td>
-              <td>Distinguish single-pass Δ<em>T</em><sub>ad</sub> (0.22 K on 80 m³/h) from steady-state loop Δ<em>T</em><sub>ad</sub> (4.35 K on 4 m³/h)</td>
+              <td>Distinguish single-pass Δ<em>T</em><sub>ad</sub> (0.22 K on 80 m³/h) from steady-state loop Δ<em>T</em><sub>ad</sub> (4.35 K (absolute adiabatic ceiling ≤ 4.6 K at 100% conversion: 1.927 kmol/h × 35,000 kJ/kmol ≈ 18.7 kW / 4.09 kW·K⁻¹) on 4 m³/h)</td>
               <td>No thermal runaway, though prolonged cooling loss would drift conversion slightly</td>
             </tr>
             <tr>

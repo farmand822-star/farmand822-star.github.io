@@ -10,9 +10,9 @@
   <meta name="portfolio:course" content="CHG 3527 · uOttawa">
   <meta name="portfolio:date" content="2026-12">
   <meta name="portfolio:date_label" content="Fall 2026">
-  <meta name="portfolio:summary" content="Modular Python simulator (10 coupled ODEs via SciPy LSODA, 193 pytest unit tests, >3,360 screening runs) optimizing a 3-bed adiabatic reactor train with interstage D separation: 93,200 t/yr F (1.86× target), 0.016% toxic C, and $1,388.7M/yr estimated profit.">
+  <meta name="portfolio:summary" content="Team project (role: preliminary design, parametric case studies, Python simulator review &amp; report). 3-bed adiabatic reactor train with interstage D separation: 93,200 t/yr F (1.86× target), X_A = 99.86%, y_C = 0.016%, and $1,388.7M/yr simplified gross margin (course basis).">
   <meta name="portfolio:tags" content="Reaction Engineering, Python SciPy LSODA, Coupled ODEs, Packed-Bed Reactor, Techno-Economic Optimization, Pytest">
-  <meta name="portfolio:metrics" content="Profit $1,388.7M/yr|X_A = 99.86% · Y_F = 0.904|y_C = 0.016% (&lt; 1%)">
+  <meta name="portfolio:metrics" content="X_A = 99.86% · Y_F = 0.904|y_C = 0.016% (&lt; 1%)|Gross margin (course): $1,388.7M/yr">
   <title>Armand Fankoua · Optimization of a Gas-Phase Catalytic Reactor System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -221,13 +221,13 @@ ol.refs li { margin-bottom: 10px; font-size: 14.5px; color: var(--ink2); line-he
   <main>
     <header class="grid hero">
       <div class="hero-main">
-        <h1>Three adiabatic beds with interstage D separation maximize annual profit at $1.39B/yr</h1>
+        <h1>Three adiabatic beds with interstage D separation achieve 99.86% conversion and 0.016% toxic C</h1>
         <p class="deck">Ten coupled nonlinear ODEs (SciPy LSODA, 193 automated pytest unit tests) and >3,360 grid simulations for a gas-phase catalytic network with toxic intermediate C: removing co-product D between beds restarts equilibrium R1 and adds +$185.7M/yr.</p>
         <p class="byline">Team project (CHG 3527, University of Ottawa) · Armand Fankoua — individual preliminary design, parametric case studies, Python simulator review, and report drafting · <a href="https://github.com/rcserban07/chg3527-simulator" target="_blank" rel="noopener noreferrer">Python Simulator Source (GitHub)</a></p>
       </div>
       <div class="hero-num">
-        <p class="big-num">$1,388.7M</p>
-        <p class="big-cap">Estimated annual profit (8,760 h/yr) at $1.06M CAPEX: 93,200 t/yr of F (1.86× target), 0.016% outlet toxic C, and 93 K thermal margin.</p>
+        <p class="big-num">99.86%</p>
+        <p class="big-cap">Global A conversion (Y_F = 0.904 · simplified gross margin on course basis: $1,388.7M/yr excluding utilities, separation CAPEX/OPEX &amp; labor): 93,200 t/yr of F (1.86× target), 0.016% outlet toxic C, and 93 K thermal margin.</p>
       </div>
     </header>
 
@@ -441,7 +441,7 @@ ol.refs li { margin-bottom: 10px; font-size: 14.5px; color: var(--ink2); line-he
       <h2>Techno-economic balance and critical dew-point audit</h2>
       <blockquote class="verdict">Selling interstage-recovered D generates <span>$429.6M/yr</span> — covering 99% of raw-material costs ($435.5M/yr) — while an estimated <span>~523 K dew point</span> requires a Peng–Robinson flash check before detailed design.</blockquote>
 
-      <p class="measure">Product F drives 76% of revenue (+$1,383.7M/yr on 92,250 t/yr recovered at 99%). Catalyst b (6,000 kg, $0.60M) delivers the lowest CAPEX ($1.06M vs $2.26M for a and $1.68M for c) with profit within &lt; 0.05%. At a realistic 8,000 h/yr on-stream factor, profit is $1,268.3M/yr (−8.7%) and output remains 85,100 t/yr (1.70× target). Our thermodynamic audit (Trouton + Clausius–Clapeyron + Raoult’s law) flags that F’s partial pressure at bed 3 inlet (26.6 bar at 400 K) exceeds <em>P</em><sup>sat</sup><sub>F</sub> (3.65 bar), placing the dew point near 523 K; raising all inlets to 450 K keeps the process feasible at $1,343.0M/yr (−3.3%).</p>
+      <p class="measure">Product F drives 76% of revenue (+$1,383.7M/yr on 92,250 t/yr recovered at 99%). Catalyst b (6,000 kg, $0.60M) delivers the lowest CAPEX ($1.06M vs $2.26M for a and $1.68M for c) with profit within &lt; 0.05%. At a realistic 8,000 h/yr on-stream factor, profit is $1,268.3M/yr (−8.7%) and output remains 85,100 t/yr (1.70× target). Our thermodynamic audit (Trouton + Clausius–Clapeyron + Raoult’s law) flags that F’s partial pressure at bed 3 inlet (26.6 bar at 400 K) exceeds <em>P</em><sup>sat</sup><sub>F</sub> (3.65 bar), placing the dew point near ~523 K: strictly gas-phase operation across beds 2–3 therefore remains unconfirmed until a rigorous Peng–Robinson VLE flash calculation is performed. A kinetic sensitivity check raising inlets to 450 K (still below 523 K) trims margin by 3.3% ($1,343.0M/yr) but does not eliminate condensation risk.</p>
 
       <div class="table-wrap">
         <table>
@@ -489,7 +489,7 @@ ol.refs li { margin-bottom: 10px; font-size: 14.5px; color: var(--ink2); line-he
           <tbody>
             <tr>
               <td>Ideal gas assumption at 50 bar</td>
-              <td>Estimated dew point ~522–528 K &gt; 400–476 K (beds 2–3); 450 K inlets cost −3.3%</td>
+              <td>Estimated dew point ~523 K &gt; 400–476 K (beds 2–3): gas-phase feasibility unconfirmed without Peng–Robinson flash (450 K kinetic check: −3.3%)</td>
               <td>Run Peng–Robinson flash once critical properties are obtained</td>
             </tr>
             <tr>

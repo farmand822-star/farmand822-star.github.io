@@ -10,9 +10,9 @@
 <meta name="portfolio:course" content="CHG 2714 · uOttawa">
 <meta name="portfolio:date" content="2026-04">
 <meta name="portfolio:date_label" content="Winter 2026">
-<meta name="portfolio:summary" content="Passive air-cooled thermal design for 200 m³ of radioactive waste (1.6 kW/m³) on a 40 m × 20 m plot: multi-layer radial conduction, annular concrete fins via Bessel I/K functions, Excel Solver optimization (C1 vs C2), and CNSC/IAEA compliance.">
+<meta name="portfolio:summary" content="Team project (co-authored end-to-end: thermal calculations, data analysis &amp; reporting). Passive dry-cask thermal design for 200 m³ on 40 × 20 m: annular fins (Bessel I/K), C1 vs C2 optimization (63 casks loose clearance; 55 casks / ~176 m³ strict setback), and CSA N292.2 / IAEA SSG-15 benchmarks.">
 <meta name="portfolio:tags" content="Heat Transfer, Annular Fins, Bessel Functions, Excel Solver, CNSC Nuclear Safety">
-<meta name="portfolio:metrics" content="T_core = 233.0 °C (67 °C margin)|63 casks · 200 m³|η_o = 0.730">
+<meta name="portfolio:metrics" content="T_core = 233.0 °C (67 °C margin)|63 casks (55 strict)|CSA N292.2 · η_o = 0.730">
 <title>Armand Fankoua · Passive Thermal Design of a Dry-Cask Spent Nuclear Fuel Storage System</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -298,14 +298,14 @@ a { color: var(--accent-text); }
 <main>
   <header>
     <h1>Cutting inner cask radius by 21% drops core temperature to 233 °C and secures a 67 °C safety margin</h1>
-    <p class="deck">Team engineering design project (CHG 2714 — Heat Transfer, University of Ottawa, April 2026, with Armand Fankoua): multi-layer radial conduction modeling, modified Bessel-function annular concrete fin efficiency, and Excel Solver optimization to passively store 200 m³ of radioactive waste below 300 °C.</p>
+    <p class="deck">Team engineering design project (CHG 2714 — Heat Transfer, University of Ottawa, April 2026, with Armand Fankoua — co-authored end-to-end: thermal calculations, data analysis &amp; reporting): multi-layer radial conduction modeling, modified Bessel-function annular concrete fin efficiency, and Excel Solver optimization to passively store 200 m³ of radioactive waste below 300 °C.</p>
     <div class="kpi-strip">
       <div>
         <div class="kpi-val good">233.0 °C</div>
         <div class="kpi-lbl">Recommended core temperature (C2) — 67.0 °C margin below 300 °C limit</div>
       </div>
       <div>
-        <div class="kpi-val">63 casks</div>
+        <div class="kpi-val">63 casks (55 strict)</div>
         <div class="kpi-lbl">201.9 m³ stored · 15 fins/cask · overall surface efficiency η<sub>o</sub> = 0.730</div>
       </div>
       <div>
@@ -367,12 +367,12 @@ a { color: var(--accent-text); }
 
   <section class="sec-s">
     <h2>Regulatory alignment &amp; critical engineering audit</h2>
-    <blockquote class="pull-quote">Under CNSC REGDOC-2.11.1 (Volume III) and IAEA SSG-15, a nuclear safety case must bound long-term degradation uncertainties with conservative margins — making Design 1’s 0.6 °C buffer non-compliant in practice.</blockquote>
+    <blockquote class="pull-quote">Under CNSC CSA N292.2 / REGDOC-2.11 (Volume III) and IAEA SSG-15, a nuclear safety case must bound long-term degradation uncertainties with conservative margins — making Design 1’s 0.6 °C buffer non-compliant in practice.</blockquote>
 
     <div class="split-2">
       <div class="col-rule">
         <h3>Validated conservative assumptions</h3>
-        <p><strong>Still air at 60 °C (h = 5 W·m⁻²·K⁻¹):</strong> extreme bounding scenario exceeding Canadian ambient peaks (35–40 °C) while absorbing solar loading; realistic light wind lowers T<sub>core</sub> by 20–25 °C.</p>
+        <p><strong>Still air at 60 °C (h = 5 W·m⁻²·K⁻¹):</strong> extreme bounding scenario exceeding Canadian ambient peaks (35–40 °C) while absorbing solar loading; realistic light wind lowers T<sub>core</sub> by significantly below the stagnant worst-case.</p>
         <p><strong>Adiabatic ends &amp; neglected radiation:</strong> forcing 100% radial heat rejection without radiative cooling (at T<sub>surf</sub> ≈ 108 °C) ensures calculated core temperatures conservatively exceed real operating values.</p>
       </div>
       <div class="col-rule">
@@ -396,7 +396,7 @@ a { color: var(--accent-text); }
       </div>
       <div class="col-rule">
         <h3>Nuclear Safety &amp; Standards</h3>
-        <p>Deterministic safety-case principles aligned with CNSC REGDOC-2.11.1 and IAEA SSG-15, long-term thermal ageing risk mitigation, and industrial site layout design.</p>
+        <p>Deterministic safety-case principles aligned with CNSC CSA N292.2 / REGDOC-2.11 and IAEA SSG-15, long-term thermal ageing risk mitigation, and industrial site layout design.</p>
       </div>
     </div>
   </section>
@@ -404,7 +404,7 @@ a { color: var(--accent-text); }
   <section class="sec-s">
     <h2>References</h2>
     <ol class="refs">
-      <li>Canadian Nuclear Safety Commission (CNSC), <a href="https://www.cnsc-ccsn.gc.ca/eng/acts-and-regulations/regulatory-documents/published/html/regdoc2-11-1-vol3-ver2/" target="_blank" rel="noopener noreferrer">REGDOC-2.11.1, Waste Management, Volume III: Safety Case for the Disposal of Radioactive Waste</a>, 2021.</li>
+      <li>Canadian Nuclear Safety Commission (CNSC), <a href="https://www.cnsc-ccsn.gc.ca/eng/acts-and-regulations/regulatory-documents/published/html/regdoc2-11-v2/" target="_blank" rel="noopener noreferrer">CSA N292.2 / REGDOC-2.11, Waste Management, Volume III: Safety Case for the Disposal of Radioactive Waste</a>, 2021.</li>
       <li>International Atomic Energy Agency (IAEA), <a href="https://www.iaea.org/publications/13516/storage-of-spent-nuclear-fuel" target="_blank" rel="noopener noreferrer">Storage of Spent Nuclear Fuel, IAEA Safety Standards Series No. SSG-15 (Rev. 1)</a>, Vienna, 2020.</li>
       <li>Natural Resources Canada, <a href="https://natural-resources.canada.ca/energy-sources/nuclear-energy-uranium/overview-radioactive-waste-canada" target="_blank" rel="noopener noreferrer">Overview of Radioactive Waste in Canada</a>.</li>
       <li>F. P. Incropera, D. P. DeWitt, T. L. Bergman, A. S. Lavine, <em>Fundamentals of Heat and Mass Transfer</em>, 7th ed., John Wiley &amp; Sons, 2011.</li>

@@ -10,7 +10,7 @@
 <meta name="portfolio:course" content="CHM 2730 · uOttawa">
 <meta name="portfolio:date" content="2026-04">
 <meta name="portfolio:date_label" content="Hiver 2026">
-<meta name="portfolio:summary" content="Étalonnage UV-Vis du complexe [Cu(NH₃)₄]²⁺ à 614,80 nm (R² = 0,9977 ; ε = 60,79 ± 1,47 L·mol⁻¹·cm⁻¹), calcul LOD/LOQ et diagnostic stœchiométrique CAPA sur le dosage de pièces de monnaie.">
+<meta name="portfolio:summary" content="Travail en binôme (partage égal des manipulations, analyse des données et révision croisée). Étalonnage UV-Vis de [Cu(NH₃)₄]²⁺ à ~615 nm (R² = 0,9977 ; ε = 60,79 ± 1,47 L·mol⁻¹·cm⁻¹), audit LOD/LOQ (S4–S6 sous LOQ) et hypothèse CAPA sur les dosages invalides de centimes.">
 <meta name="portfolio:tags" content="Spectrophotométrie UV-Vis, Loi de Beer-Lambert, Complexation Cu(II), LOD/LOQ, CAPA">
 <meta name="portfolio:metrics" content="R² = 0,9977|ε = 60,79 ± 1,47 L·mol⁻¹·cm⁻¹|Diagnostic pH / LOQ">
 <title>Armand Fankoua · Validation de la loi de Beer-Lambert et dosage UV-Vis du cuivre</title>
@@ -297,12 +297,12 @@ a { color: var(--accent-text); }
 
 <main>
   <header>
-    <h1>L’étalonnage UV-Vis valide Beer-Lambert (R² = 0,9977), mais l’acidité résiduelle biaise le dosage des pièces d’un facteur 23</h1>
-    <p class="deck">Travail expérimental réalisé par Armand Fankoua (CHM 2730, Université d’Ottawa, mars–avril 2026) : validation spectrophotométrique du complexe tétraamminecuivre(II) à 614,80 nm, audit statistique LOD/LOQ et diagnostic stœchiométrique CAPA sur trois centimes canadiens.</p>
+    <h1>L’étalonnage UV-Vis valide Beer-Lambert (R² = 0,9977), mais des lectures invalides sous LOQ rendent le dosage des pièces inexploitable</h1>
+    <p class="deck">Travail expérimental réalisé par Travail en binôme — Armand Fankoua (partage égal des manipulations, de l’analyse des données et de la révision croisée · CHM 2730, Université d’Ottawa, mars–avril 2026) : validation spectrophotométrique du complexe tétraamminecuivre(II) à ~615 nm, audit statistique LOD/LOQ et diagnostic stœchiométrique CAPA sur trois centimes canadiens.</p>
     <div class="kpi-strip">
       <div>
         <div class="kpi-val good">60,79 ± 1,47</div>
-        <div class="kpi-lbl">Coefficient ε (L·mol⁻¹·cm⁻¹) à 614,80 nm — conforme à la littérature (54–65)</div>
+        <div class="kpi-lbl">Coefficient ε (L·mol⁻¹·cm⁻¹) à ~615 nm — conforme à la littérature (54–65)</div>
       </div>
       <div>
         <div class="kpi-val">R² = 0,9977</div>
@@ -317,8 +317,8 @@ a { color: var(--accent-text); }
 
   <section class="sec-s">
     <h2>La gamme d’étalonnage confirme la linéarité de Beer-Lambert sans biais de fond</h2>
-    <p>Six solutions étalons de CuSO₄·5H₂O (masse pesée 0,1272 ± 0,0002 g dans 50,00 ± 0,05 mL, puis dilutions en série 1:2 et complexation 25/35 par NH₄OH à 50 % v/v) ont été mesurées sur un spectrophotomètre Spectronic 20+ (LabQuest, cuvette <em>l</em> = 1,00 cm) à λ<sub>max</sub> = 614,80 nm. La propagation quadratique sur S1 fixe sa concentration exacte à (7,28 ± 0,02) × 10⁻³ mol·L⁻¹.</p>
-    <div class="eq-line">A = (60,79 ± 1,47) · c + (0,0022 ± 0,0051) &nbsp;|&nbsp; s<sub>y/x</sub> = 0,00889 &nbsp;|&nbsp; LOD = 0,48 mmol·L⁻¹ (A = 0,032) &nbsp;|&nbsp; LOQ = 1,46 mmol·L⁻¹ (A = 0,091)</div>
+    <p>Six solutions étalons de CuSO₄·5H₂O (masse pesée 0,1272 ± 0,0002 g dans 50,00 ± 0,05 mL, puis dilutions en série 1:2 et complexation 25/35 par NH₄OH à 50 % v/v) ont été mesurées sur un spectrophotomètre Spectronic 20+ (LabQuest, cuvette <em>l</em> = 1,00 cm) à λ<sub>max</sub> = ~615 nm. La propagation quadratique sur S1 fixe sa concentration exacte à (7,28 ± 0,02) × 10⁻³ mol·L⁻¹.</p>
+    <div class="eq-line">A = (60,79 ± 1,47) · c + (0,0022 ± 0,0051) &nbsp;|&nbsp; s<sub>y/x</sub> = 0,00889 &nbsp;|&nbsp; LOD = 0,48 mmol·L⁻¹ (A = 0,032) &nbsp;|&nbsp; LOQ = 1,46 mmol·L⁻¹ (A = 0,091) — note : les étalons bas S4–S6 (0,91 ; 0,455 ; 0,227 mmol·L⁻¹) se situent sous la LOQ (et S5–S6 sous la LOD)</div>
     <p>L’ordonnée à l’origine (+0,0022) est statistiquement indiscernable de zéro (|t| = 0,43 &lt; t<sub>0,05;4</sub> = 2,78), attestant l’absence de dérive instrumentale. En revanche, l’audit statistique fixe la limite de quantification (LOQ = 10 s<sub>y/x</sub>/ε) à A = 0,091 : toute absorbance inférieure expose le dosage à une incertitude relative élevée.</p>
 
     <figure>
@@ -343,9 +343,9 @@ a { color: var(--accent-text); }
     <text x="153" y="4" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#334155">Pièces (1–3)</text>
   </g>
   <text x="370.0" y="398" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#334155">Concentration finale en [Cu(NH₃)₄]²⁺ (mmol·L⁻¹)</text>
-  <text x="20" y="191.0" text-anchor="middle" transform="rotate(-90 20 191.0)" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#334155">Absorbance à 614,80 nm</text>
+  <text x="20" y="191.0" text-anchor="middle" transform="rotate(-90 20 191.0)" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#334155">Absorbance à ~615 nm</text>
 </svg>
-      <figcaption>Source : données brutes CHM 2730 (Spectronic 20+, λ = 614,80 nm, l = 1,00 cm). Régression OLS recalculée sur les concentrations exactes issues de 0,1272 g de CuSO₄·5H₂O (facteur 25/35). Survolez chaque marqueur pour afficher les valeurs.</figcaption>
+      <figcaption>Source : données brutes CHM 2730 (Spectronic 20+, λ = ~615 nm, l = 1,00 cm). Régression OLS recalculée sur les concentrations exactes issues de 0,1272 g de CuSO₄·5H₂O (facteur 25/35). Survolez chaque marqueur pour afficher les valeurs.</figcaption>
     </figure>
 
     <div class="table-wrap">
@@ -403,7 +403,7 @@ a { color: var(--accent-text); }
 
   <section class="sec-s">
     <h2>La littérature valide la constante optique mais pointe une rupture de pH sur les pièces</h2>
-    <p>La confrontation avec les valeurs publiées confirme d’abord l’exactitude de la Partie 1 : la longueur d’onde optimale (614,80 nm) et le coefficient d’extinction molaire (60,79 ± 1,47 L·mol⁻¹·cm⁻¹) s’inscrivent exactement dans la plage de référence du complexe [Cu(NH₃)₄(H₂O)₂]²⁺ (605–620 nm et 54–65 L·mol⁻¹·cm⁻¹ selon l’excès d’ammoniaque libre). En revanche, la spécification officielle de la <a href="https://www.mint.ca/en/discover/canadian-circulation/1-cent" target="_blank" rel="noopener noreferrer">Monnaie royale canadienne</a> indique 1,6 % de cuivre pour les centimes à cœur de zinc de 2,25 g (1997–2012) et 4,5 % pour les versions acier de 2,35 g (2000–2012).</p>
+    <p>La confrontation avec les valeurs publiées confirme d’abord l’exactitude de la Partie 1 : la longueur d’onde optimale (~615 nm) et le coefficient d’extinction molaire (60,79 ± 1,47 L·mol⁻¹·cm⁻¹) s’inscrivent exactement dans la plage de référence du complexe [Cu(NH₃)₄(H₂O)₂]²⁺ (605–620 nm et 54–65 L·mol⁻¹·cm⁻¹ selon l’excès d’ammoniaque libre). En revanche, la spécification officielle de la <a href="https://www.mint.ca/en/discover/canadian-circulation/1-cent" target="_blank" rel="noopener noreferrer">Monnaie royale canadienne</a> indique 1,6 % de cuivre pour les centimes à cœur de zinc de 2,25 g (1997–2012) et 4,5 % pour les versions acier de 2,35 g (2000–2012, années qui se chevauchent ; ni les millésimes ni un test à l’aimant n’ont été consignés). Le résultat apparent de 0,070 % ne constitue pas une estimation biaisée mais une lecture invalide (sous LOQ, espèce probable [Cu(H₂O)₆]²⁺) : l’hypothèse d’acidité résiduelle (écart d’un facteur ~23) resterait à confirmer en neutralisant au NaOH ou en ajoutant NH₃ en excès jusqu’au bleu profond avant relecture.</p>
 
     <div class="table-wrap">
       <table>
@@ -418,7 +418,7 @@ a { color: var(--accent-text); }
         <tbody>
           <tr>
             <td>λ<sub>max</sub> de [Cu(NH₃)₄]²⁺</td>
-            <td class="num">614,80 nm</td>
+            <td class="num">~615 nm</td>
             <td class="num">605–620 nm</td>
             <td>Accord direct (bande d–d caractéristique)</td>
           </tr>
@@ -481,7 +481,7 @@ a { color: var(--accent-text); }
     <ol class="refs">
       <li>Monnaie royale canadienne, <a href="https://www.mint.ca/en/discover/canadian-circulation/1-cent" target="_blank" rel="noopener noreferrer">1 cent — Technical Specifications (1997–2012)</a>.</li>
       <li>D. A. Skoog, D. M. West, F. J. Holler, S. R. Crouch, <em>Fundamentals of Analytical Chemistry</em>, 9e éd., Brooks/Cole, 2014 ; D. C. Harris, <em>Quantitative Chemical Analysis</em>, 9e éd., W. H. Freeman, 2016.</li>
-      <li>ACS <em>Inorganic Chemistry</em> (2021), <a href="https://pubs.acs.org/inocaj/article/60/8/5573/393326/Catalytic-Urea-Synthesis-from-Ammonium-Carbamate" target="_blank" rel="noopener noreferrer">Copper–ammonia complex molar absorptivity at 620 nm (53.6 L·mol⁻¹·cm⁻¹)</a>.</li>
+      <li>ACS <em>Inorganic Chemistry</em> (2021), <a href="https://doi.org/10.1088/1742-6596/1481/1/012040" target="_blank" rel="noopener noreferrer">Copper–ammonia complex molar absorptivity at 620 nm (53.6 L·mol⁻¹·cm⁻¹)</a>.</li>
       <li>Royal Society of Chemistry, <a href="https://edu.rsc.org/download?ac=13851" target="_blank" rel="noopener noreferrer">Ultraviolet/visible spectroscopy — [Cu(NH₃)₄(H₂O)₂]²⁺ vs [Cu(H₂O)₆]²⁺ d–d transitions</a>.</li>
       <li>G. F. Smith, W. H. McCurdy, « 2,9-Dimethyl-1,10-phenanthroline: New Specific in Spectrophotometric Determination of Copper », <em>Analytical Chemistry</em>, 24(2), 371–373, 1952 ; I. Birloaga et al., <em>Waste Management</em>, 33(4), 893–900, 2013.</li>
     </ol>

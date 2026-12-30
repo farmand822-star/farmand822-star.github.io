@@ -10,9 +10,9 @@
 <meta name="portfolio:course" content="CHG 2714 · uOttawa">
 <meta name="portfolio:date" content="2026-04">
 <meta name="portfolio:date_label" content="Hiver 2026">
-<meta name="portfolio:summary" content="Dimensionnement thermique passif de 200 m³ de déchets radioactifs (1,6 kW/m³) sur 40 m × 20 m : conduction multicouche, ailettes annulaires (fonctions de Bessel I/K), optimisation Solver (C1 vs C2) et conformité CCSN/AIEA.">
+<meta name="portfolio:summary" content="Projet en équipe (co-auteur de l’ensemble de l’étude : calculs thermiques, analyse de données et rédaction). Dimensionnement thermique passif de 200 m³ sur 40 × 20 m : ailettes annulaires (Bessel I/K), optimisation C1 vs C2 (63 fûts en marge libre ; 55 fûts / ~176 m³ en recul strict) et repères CSA N292.2 / AIEA SSG-15.">
 <meta name="portfolio:tags" content="Transfert de chaleur, Ailettes annulaires, Fonctions de Bessel, Excel Solver, Sûreté nucléaire CCSN">
-<meta name="portfolio:metrics" content="T_cœur = 233,0 °C (marge 67 °C)|63 conteneurs · 200 m³|η_o = 0,730">
+<meta name="portfolio:metrics" content="T_cœur = 233,0 °C (marge 67 °C)|63 fûts (55 en recul strict)|CSA N292.2 · η_o = 0,730">
 <title>Armand Fankoua · Conception thermique d’un stockage sec de combustible nucléaire usé</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -298,14 +298,14 @@ a { color: var(--accent-text); }
 <main>
   <header>
     <h1>Réduire le rayon interne de 21 % abaisse le cœur nucléaire à 233 °C et crée une marge de sûreté de 67 °C</h1>
-    <p class="deck">Projet de conception en équipe (CHG 2714 — Transfert de chaleur, Université d’Ottawa, avril 2026, avec Armand Fankoua) : modélisation thermique radiale (conduction multicouche acier/béton, ailettes annulaires par fonctions de Bessel modifiées) et optimisation sous Excel Solver pour stocker passivement 200 m³ de déchets radioactifs sous 300 °C.</p>
+    <p class="deck">Projet de conception en équipe (CHG 2714 — Transfert de chaleur, Université d’Ottawa, avril 2026, avec Armand Fankoua — co-auteur de l’ensemble de l’étude : calculs thermiques, analyse de données et rédaction) : modélisation thermique radiale (conduction multicouche acier/béton, ailettes annulaires par fonctions de Bessel modifiées) et optimisation sous Excel Solver pour stocker passivement 200 m³ de déchets radioactifs sous 300 °C.</p>
     <div class="kpi-strip">
       <div>
         <div class="kpi-val good">233,0 °C</div>
         <div class="kpi-lbl">Température cœur retenue (C2) — marge de 67,0 °C sous la limite de 300 °C</div>
       </div>
       <div>
-        <div class="kpi-val">63 conteneurs</div>
+        <div class="kpi-val">63 fûts (55 strict)</div>
         <div class="kpi-lbl">201,9 m³ stockés · 15 ailettes/fût · efficacité globale η<sub>o</sub> = 0,730</div>
       </div>
       <div>
@@ -367,12 +367,12 @@ a { color: var(--accent-text); }
 
   <section class="sec-s">
     <h2>Conformité réglementaire et audit critique d’ingénierie</h2>
-    <blockquote class="pull-quote">Selon le document REGDOC-2.11.1 (Tome III) de la CCSN et le guide SSG-15 de l’AIEA, un dossier de sûreté doit démontrer une marge déterministe suffisante face aux incertitudes de vieillissement — une marge de 0,6 °C (C1) est réglementairement irrecevable.</blockquote>
+    <blockquote class="pull-quote">Selon le document CSA N292.2 (stockage provisoire) de la CCSN et le guide SSG-15 de l’AIEA, un dossier de sûreté doit démontrer une marge déterministe suffisante face aux incertitudes de vieillissement — une marge de 0,6 °C (C1) est réglementairement irrecevable.</blockquote>
 
     <div class="split-2">
       <div class="col-rule">
         <h3>Hypothèses conservatives validées</h3>
-        <p><strong>Air immobile à 60 °C (h = 5 W·m⁻²·K⁻¹) :</strong> borne supérieure extrême dépassant le climat canadien (35–40 °C max) et intégrant l’ensoleillement sans brise ; une ventilation naturelle réelle abaisse T<sub>cœur</sub> de 20–25 °C.</p>
+        <p><strong>Air immobile à 60 °C (h = 5 W·m⁻²·K⁻¹) :</strong> borne supérieure extrême dépassant le climat canadien (35–40 °C max) et intégrant l’ensoleillement sans brise ; une ventilation naturelle réelle abaisse la température de paroi par rapport au cas conservateur sans vent.</p>
         <p><strong>Faces adiabatiques et rayonnement négligé :</strong> forcer 100 % du flux radialement sans perte radiative (à T<sub>surf</sub> ≈ 108 °C) garantit une température calculée supérieure à la température réelle.</p>
       </div>
       <div class="col-rule">
@@ -396,7 +396,7 @@ a { color: var(--accent-text); }
       </div>
       <div class="col-rule">
         <h3>Sûreté &amp; Cadre réglementaire</h3>
-        <p>Application des principes déterministes de la CCSN (REGDOC-2.11.1) et de l’AIEA (SSG-15), gestion du vieillissement thermique et conception d’implantation de site.</p>
+        <p>Application des principes déterministes de la CCSN (CSA N292.2 / REGDOC-2.11) et de l’AIEA (SSG-15), gestion du vieillissement thermique et conception d’implantation de site.</p>
       </div>
     </div>
   </section>
@@ -404,7 +404,7 @@ a { color: var(--accent-text); }
   <section class="sec-s">
     <h2>Références</h2>
     <ol class="refs">
-      <li>Commission canadienne de sûreté nucléaire (CCSN), <a href="https://www.cnsc-ccsn.gc.ca/eng/acts-and-regulations/regulatory-documents/published/html/regdoc2-11-1-vol3-ver2/" target="_blank" rel="noopener noreferrer">REGDOC-2.11.1, Gestion des déchets, tome III : Dossier de sûreté pour le stockage définitif des déchets radioactifs</a>, 2021.</li>
+      <li>Commission canadienne de sûreté nucléaire (CCSN), <a href="https://www.cnsc-ccsn.gc.ca/eng/acts-and-regulations/regulatory-documents/published/html/regdoc2-11-v2/" target="_blank" rel="noopener noreferrer">CSA N292.2 / REGDOC-2.11, Gestion des déchets, tome III : Dossier de sûreté pour le stockage définitif des déchets radioactifs</a>, 2021.</li>
       <li>Agence internationale de l’énergie atomique (AIEA), <a href="https://www.iaea.org/publications/13516/storage-of-spent-nuclear-fuel" target="_blank" rel="noopener noreferrer">Storage of Spent Nuclear Fuel, IAEA Safety Standards Series No. SSG-15 (Rev. 1)</a>, Vienne, 2020.</li>
       <li>Ressources naturelles Canada, <a href="https://natural-resources.canada.ca/energy-sources/nuclear-energy-uranium/overview-radioactive-waste-canada" target="_blank" rel="noopener noreferrer">Aperçu des déchets radioactifs au Canada</a>.</li>
       <li>F. P. Incropera, D. P. DeWitt, T. L. Bergman, A. S. Lavine, <em>Fundamentals of Heat and Mass Transfer</em>, 7e éd., John Wiley &amp; Sons, 2011.</li>
